@@ -898,6 +898,12 @@ each with a regression test.
 
 ### Interactive app
 
+- Diagnose page: a CURE plot can be switched back to the fitted values
+  after a covariate has been chosen. “Fitted values” is now a choice of
+  its own in the “Plot against” menu (it was the menu’s empty
+  placeholder, which could not be selected again), and the covariates
+  are listed under it; the choice is kept when the list of variables
+  changes.
 - The app opens on a Start page that orients new users: a diagram of the
   workflow (Data, Build, Fit, Diagnose and Compare, Predict, Export,
   with every step recorded in the session script), in which each step

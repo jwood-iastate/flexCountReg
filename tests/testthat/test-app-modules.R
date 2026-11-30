@@ -85,3 +85,18 @@ test_that("typical scenario rows contain every column the model needs", {
   s2 <- app_spec(recipe = list(response = "rings", predictors = "txt"))
   expect_silent(typical_row(s2, d))
 })
+
+test_that("a CURE plot can go back to the fitted values", {
+  # the fitted values have a value of their own (not the empty placeholder)
+  ch <- cure_var_choices(c("lnaadt", "speed50"))
+  expect_identical(ch[["Fitted values"]], .app_cure_fitted)
+  expect_true(nzchar(.app_cure_fitted))
+  expect_setequal(unlist(ch$Covariates), c("lnaadt", "speed50"))
+  expect_null(cure_var_request(.app_cure_fitted))
+  expect_null(cure_var_request(""))
+  expect_null(cure_var_request(NULL))
+  expect_identical(cure_var_request("lnaadt"), "lnaadt")
+  # a dataset column named like broom's .fitted is an ordinary covariate
+  expect_identical(cure_var_request(".fitted"), ".fitted")
+  expect_true(".fitted" %in% unlist(cure_var_choices(".fitted")$Covariates))
+})

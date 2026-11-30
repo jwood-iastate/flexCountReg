@@ -22,8 +22,8 @@ mod_diagnose_ui <- function(id) {
                   "the tail Y > largest count shown.")),
       shiny::conditionalPanel(
         "input.diag == 'cure'", ns = ns,
-        shiny::selectInput(ns("cure_var"), "Covariate (empty: fitted values)",
-                           character()),
+        shiny::selectInput(ns("cure_var"), "Plot against",
+                           c("Fitted values" = .app_cure_fitted)),
         help_text("The red limits drawn by cureplots are a descriptive ",
                   "reference, not a calibrated band for this model.")),
       shiny::uiOutput(ns("unavailable")),
@@ -82,8 +82,12 @@ mod_diagnose_server <- function(id, state) {
     shiny::observe({
       d <- state$data
       num <- names(d)[vapply(d, is.numeric, logical(1))]
-      shiny::updateSelectInput(session, "cure_var",
-                               choices = c("(fitted values)" = "", num))
+      # keep the current choice when it is still available
+      cur <- shiny::isolate(input$cure_var) %||% .app_cure_fitted
+      shiny::updateSelectInput(
+        session, "cure_var",
+        choices = cure_var_choices(num),
+        selected = if (cur %in% num) cur else .app_cure_fitted)
     })
     support <- shiny::reactive({
       f <- app_fit_object(state, fit_id() %||% "")
@@ -108,8 +112,7 @@ mod_diagnose_server <- function(id, state) {
                          max_count = if (!is.na(input$max_count))
                            input$max_count),
         quantile = list(type = "quantile"),
-        cure = list(type = "cure",
-                    var = if (nzchar(input$cure_var %||% "")) input$cure_var),
+        cure = list(type = "cure", var = cure_var_request(input$cure_var)),
         smooths = list(type = "smooths"))
       res <- app_run_output(state, req, id)
       res$type <- input$diag
@@ -180,4 +183,23 @@ mod_diagnose_server <- function(id, state) {
     # The button sits in a collapsed panel at first; keep it ready
     shiny::outputOptions(output, "download_jpg", suspendWhenHidden = FALSE)
   })
+}
+
+# The CURE plot's x-axis: the fitted values or a numeric covariate. The
+# fitted values get a value of their own: an empty value would be the
+# selectize placeholder, which cannot be selected again once a covariate
+# has been chosen.
+.app_cure_fitted <- ".fcr_fitted_values"
+
+cure_var_choices <- function(numeric_vars) {
+  vars <- setdiff(numeric_vars, .app_cure_fitted)
+  c(list("Fitted values" = .app_cure_fitted),
+    if (length(vars)) list(Covariates = as.list(stats::setNames(vars, vars))))
+}
+
+# The covariate requested for a CURE plot (NULL: the fitted values)
+cure_var_request <- function(value) {
+  if (is.null(value) || !nzchar(value) || identical(value, .app_cure_fitted)) {
+    NULL
+  } else value
 }

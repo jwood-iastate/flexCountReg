@@ -10,7 +10,9 @@
 #' Interactive analysis app
 #'
 #' `launch_app()` opens an interactive interface to flexCountReg in a web
-#' browser, with a tab for each step: load data (a bundled example or a CSV
+#' browser. It opens on a Start page with a diagram of the workflow (each
+#' step opens its page), a description of each page and a suggested next
+#' step. There is a tab for each step: load data (a bundled example or a CSV
 #' file) and create new variables (logs, powers, standardized values,
 #' indicators, products, ratios, categories, factors); specify and estimate
 #' count regression ([countreg()]), random-parameter ([countreg_rp()]),
@@ -96,6 +98,7 @@ app_ui <- function() {
        #page.nav-tabs .nav-link { white-space: nowrap; }")),
     bslib::navset_tab(
       id = "page",
+      bslib::nav_panel("Start", mod_start_ui("start")),
       bslib::nav_panel("Data", mod_data_ui("data")),
       bslib::nav_panel("Build", mod_build_ui("build")),
       bslib::nav_panel("Fit", mod_fit_ui("fit")),

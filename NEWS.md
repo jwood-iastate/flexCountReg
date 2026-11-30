@@ -618,6 +618,11 @@ each with a regression test.
 
 ## Interactive app
 
+* The app opens on a Start page that orients new users: a diagram of the
+  workflow (Data, Build, Fit, Diagnose and Compare, Predict, Export, with
+  every step recorded in the session script), in which each step opens its
+  page; a card for each page saying what it does and what it needs; and a
+  suggested next step that follows the session's progress.
 * New `launch_app()` opens an interactive interface to flexCountReg in a
   web browser, with a tab for each step: load a bundled example or a CSV
   file and create new variables (logs, powers, standardized values,

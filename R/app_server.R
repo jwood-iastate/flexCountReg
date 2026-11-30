@@ -7,6 +7,7 @@ app_server <- function(input, output, session) {
   state <- new_app_state()
   dir.create(shiny::isolate(state$session_dir), showWarnings = FALSE)
 
+  mod_start_server("start", state)
   mod_data_server("data", state)
   mod_build_server("build", state)
   mod_fit_server("fit", state)

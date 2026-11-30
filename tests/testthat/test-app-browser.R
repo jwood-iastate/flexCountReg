@@ -41,6 +41,19 @@ test_that("a user can run an analysis and download a working script", {
       ".includes('Selected fit: ", label, "')"), timeout = 120000)
   }
 
+  # The app opens on the Start page; its next step leads to the Data page
+  active_page <- function() {
+    app$get_js("document.querySelector('#page .nav-link.active').innerText")
+  }
+  expect_identical(active_page(), "Start")
+  # the next-step button is rendered by the server after the page loads
+  app$wait_for_js("document.querySelector('#start-next_go') !== null",
+                  timeout = 30000)
+  app$wait_for_idle()
+  app$click("start-next_go")
+  app$wait_for_idle()
+  expect_identical(active_page(), "Data")
+
   app$set_inputs(`data-source` = "bundled",
                  `data-bundled` = "washington_roads")
   app$click("data-use")

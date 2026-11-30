@@ -23,7 +23,9 @@ deployment or testing.
 }
 \description{
 \code{launch_app()} opens an interactive interface to flexCountReg in a web
-browser, with a tab for each step: load data (a bundled example or a CSV
+browser. It opens on a Start page with a diagram of the workflow (each
+step opens its page), a description of each page and a suggested next
+step. There is a tab for each step: load data (a bundled example or a CSV
 file) and create new variables (logs, powers, standardized values,
 indicators, products, ratios, categories, factors); specify and estimate
 count regression (\code{\link[=countreg]{countreg()}}), random-parameter (\code{\link[=countreg_rp]{countreg_rp()}}),

@@ -228,6 +228,14 @@ NULL
 .fcr_set_final_hessian <- function(fit, fn, grad, method) {
   if (identical(method, "BHHH")) return(fit)
   theta <- fit$estimate
+  if (isTRUE(getOption("flexCountReg.skip_final_hessian"))) {
+    # Internal: bootstrap refits (R/zero_tests.R) use only the estimates and
+    # the log-likelihood, so the costly Hessian is replaced by a placeholder
+    # (the standard errors of such a fit are not meaningful)
+    fit$hessian <- -diag(length(theta))
+    dimnames(fit$hessian) <- list(names(theta), names(theta))
+    return(fit)
+  }
   H <- tryCatch(.fcr_final_hessian(fn, theta, grad),
                 error = function(e) NULL)
   if (is.null(H)) {

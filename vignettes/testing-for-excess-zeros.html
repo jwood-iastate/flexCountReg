@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Testing for excess zeros (and why not the Vuong test)</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Testing for excess zeros (and why not the
+Vuong test)</h1>
+
+
+
+<p><code>vignette(&quot;zeros-hurdles-and-sampling&quot;, package = &quot;flexCountReg&quot;)</code>
+explains what zero-inflated and hurdle models assume and stresses that a
+separate zero process needs a substantive justification. This vignette
+covers the complementary, statistical question: <strong>does a fitted
+count model reproduce the number of zeros in the data, and does adding a
+zero-inflation component improve the fit by more than chance?</strong>
+It shows:</p>
+<ul>
+<li>why the Vuong test, still the most common “test for zero inflation”,
+is not valid for that purpose;</li>
+<li><code>zero_test()</code>, a count-of-zeros test that needs no
+zero-inflated model and works with any count family;</li>
+<li>the boundary-corrected likelihood-ratio test that
+<code>regCompTest()</code> reports for a constant zero-inflation
+component;</li>
+<li><code>bootstrap_lrtest()</code>, a parametric bootstrap
+likelihood-ratio test for cases with no valid closed-form reference
+distribution;</li>
+<li>how to read the results without over-interpreting them.</li>
+</ul>
+<p>A statistical test can say that a model has too many (or too few)
+zeros, or that a zero component fits better. It cannot say <em>why</em>.
+Excess zeros relative to a Poisson model are often explained by
+overdispersion (Warton, 2005), and excess zeros relative to any model
+can come from a misspecified mean. Read every result below as evidence
+about fit, not about mechanism.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(flexCountReg)</span></code></pre></div>
+<div id="why-not-the-vuong-test" class="section level2">
+<h2>Why not the Vuong test</h2>
+<p>Vuong’s (1989) test compares two models by the mean of the pointwise
+log-likelihood differences <span class="math inline">\(m_i = \log
+f_1(y_i) - \log f_2(y_i)\)</span>, scaled by their standard deviation.
+It is widely used to compare a zero-inflated model with its non-inflated
+counterpart, but the literature identifies three problems.</p>
+<ol style="list-style-type: decimal">
+<li><strong>The models are nested, not non-nested.</strong> NB2 is
+zero-inflated NB2 with <span class="math inline">\(\pi = 0\)</span>.
+Vuong’s asymptotic results are for <em>strictly non-nested</em> or
+<em>overlapping</em> models, and Wilson (2015) shows that a model and
+its zero-inflated counterpart are neither. The null value <span class="math inline">\(\pi = 0\)</span> is also on the boundary of the
+parameter space, so the usual normal theory does not apply. A
+significant Vuong statistic says only that one model fits closer in
+Kullback-Leibler terms, not that zero inflation is present, and the test
+cannot detect zero <em>deflation</em>.</li>
+<li><strong>The statistic is degenerate exactly under the null.</strong>
+When there is no zero inflation, the fitted <span class="math inline">\(\hat\pi\)</span> is at or near 0, the two fitted
+models nearly coincide, every <span class="math inline">\(m_i\)</span>
+is near 0, and the standardized statistic divides one near-zero quantity
+by another.</li>
+<li><strong>The uncorrected statistic favors the larger model.</strong>
+Without Vuong’s own penalty for the extra parameters, the test leans
+toward the zero-inflated model even when the data contain no zero
+inflation (Desmarais and Harden, 2013). The AIC/BIC-corrected versions
+they propose fix the bias but not problems 1 and 2. He et al. (2019) add
+that the result depends on how the zero component is specified (which
+covariates enter it).</li>
+</ol>
+<p>flexCountReg deliberately provides no Vuong test. The degeneracy in
+point 2 is easy to see: simulate NB2 data with no zero inflation, fit
+NB2 and zero-inflated NB2, and look at the pointwise differences.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2024</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">1000</span></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>mu <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="dv">1</span> <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> x)</span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>d0 <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x =</span> x, <span class="at">y =</span> <span class="fu">rnbinom</span>(n, <span class="at">size =</span> <span class="dv">4</span>, <span class="at">mu =</span> mu))</span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a>nb2_0 <span class="ot">&lt;-</span> <span class="fu">countreg</span>(y <span class="sc">~</span> x, <span class="at">data =</span> d0, <span class="at">family =</span> <span class="st">&quot;NB2&quot;</span>, <span class="at">method =</span> <span class="st">&quot;BFGS&quot;</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a>zinb_0 <span class="ot">&lt;-</span> <span class="fu">suppressWarnings</span>(</span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a>  <span class="fu">countreg</span>(y <span class="sc">~</span> x, <span class="at">data =</span> d0, <span class="at">family =</span> <span class="st">&quot;NB2&quot;</span>, <span class="at">zero_formula =</span> <span class="sc">~</span> <span class="dv">1</span>,</span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a>           <span class="at">method =</span> <span class="st">&quot;BFGS&quot;</span>))</span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="co"># Pointwise log-likelihood: log P(Y_i = y_i) from type = &quot;prob&quot;</span></span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a>pointwise_ll <span class="ot">&lt;-</span> <span class="cf">function</span>(m, y) {</span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a>  P <span class="ot">&lt;-</span> <span class="fu">predict</span>(m, <span class="at">type =</span> <span class="st">&quot;prob&quot;</span>, <span class="at">max_count =</span> <span class="fu">max</span>(y))</span>
+<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a>  <span class="fu">log</span>(P[<span class="fu">cbind</span>(<span class="fu">seq_along</span>(y), y <span class="sc">+</span> <span class="dv">1</span>)])</span>
+<span id="cb2-16"><a href="#cb2-16" tabindex="-1"></a>}</span>
+<span id="cb2-17"><a href="#cb2-17" tabindex="-1"></a>ll_nb2 <span class="ot">&lt;-</span> <span class="fu">pointwise_ll</span>(nb2_0, d0<span class="sc">$</span>y)</span>
+<span id="cb2-18"><a href="#cb2-18" tabindex="-1"></a>m_i <span class="ot">&lt;-</span> <span class="fu">pointwise_ll</span>(zinb_0, d0<span class="sc">$</span>y) <span class="sc">-</span> ll_nb2</span>
+<span id="cb2-19"><a href="#cb2-19" tabindex="-1"></a>vuong <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">pi_hat =</span> <span class="fu">plogis</span>(<span class="fu">coef</span>(zinb_0)[[<span class="st">&quot;Zero:(Intercept)&quot;</span>]]),</span>
+<span id="cb2-20"><a href="#cb2-20" tabindex="-1"></a>           <span class="at">mean_m =</span> <span class="fu">mean</span>(m_i), <span class="at">sd_m =</span> <span class="fu">sd</span>(m_i),</span>
+<span id="cb2-21"><a href="#cb2-21" tabindex="-1"></a>           <span class="at">vuong_z =</span> <span class="fu">sqrt</span>(n) <span class="sc">*</span> <span class="fu">mean</span>(m_i) <span class="sc">/</span> <span class="fu">sd</span>(m_i))</span>
+<span id="cb2-22"><a href="#cb2-22" tabindex="-1"></a><span class="fu">round</span>(vuong, <span class="dv">4</span>)</span>
+<span id="cb2-23"><a href="#cb2-23" tabindex="-1"></a><span class="co">#&gt;  pi_hat  mean_m    sd_m vuong_z </span></span>
+<span id="cb2-24"><a href="#cb2-24" tabindex="-1"></a><span class="co">#&gt;  0.0202  0.0013  0.0526  0.8069</span></span></code></pre></div>
+<p>The estimated zero-inflation probability is 0.02, and the pointwise
+differences have mean 0.0013 and standard deviation 0.053, against an
+average pointwise log-likelihood of -2.07. The two fitted models barely
+differ, and the <span class="math inline">\(z\)</span> statistic is a
+ratio of two small quantities. When <span class="math inline">\(\hat\pi\)</span> reaches 0, which happens often
+when there is no zero inflation, every <span class="math inline">\(m_i\)</span> is 0 and the statistic is not defined
+at all. The tests below avoid these problems.</p>
+</div>
+<div id="data-with-a-known-answer" class="section level2">
+<h2>Data with a known answer</h2>
+<p>Two datasets with the same covariate and mean: one ordinary NB2 count
+(the <code>d0</code> above) and one in which 20% of the observations are
+structural zeros.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2025</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>d1 <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x =</span> x,</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>                 <span class="at">y =</span> <span class="fu">ifelse</span>(<span class="fu">runif</span>(n) <span class="sc">&lt;</span> <span class="fl">0.2</span>, <span class="dv">0</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>                            <span class="fu">rnbinom</span>(n, <span class="at">size =</span> <span class="dv">4</span>, <span class="at">mu =</span> mu)))</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="fu">c</span>(<span class="at">zeros_nb2_data =</span> <span class="fu">mean</span>(d0<span class="sc">$</span>y <span class="sc">==</span> <span class="dv">0</span>), <span class="at">zeros_zinb_data =</span> <span class="fu">mean</span>(d1<span class="sc">$</span>y <span class="sc">==</span> <span class="dv">0</span>))</span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co">#&gt;  zeros_nb2_data zeros_zinb_data </span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">#&gt;           0.145           0.313</span></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a>nb2_1 <span class="ot">&lt;-</span> <span class="fu">countreg</span>(y <span class="sc">~</span> x, <span class="at">data =</span> d1, <span class="at">family =</span> <span class="st">&quot;NB2&quot;</span>, <span class="at">method =</span> <span class="st">&quot;BFGS&quot;</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a>zinb_1 <span class="ot">&lt;-</span> <span class="fu">suppressWarnings</span>(</span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a>  <span class="fu">countreg</span>(y <span class="sc">~</span> x, <span class="at">data =</span> d1, <span class="at">family =</span> <span class="st">&quot;NB2&quot;</span>, <span class="at">zero_formula =</span> <span class="sc">~</span> <span class="dv">1</span>,</span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a>           <span class="at">method =</span> <span class="st">&quot;BFGS&quot;</span>))</span></code></pre></div>
+<p>How easily zero inflation can be detected depends on the count
+distribution, not only on the share of structural zeros. With strongly
+overdispersed small counts (for example size 1 and a mean near 1.5,
+where about 45% of the counts are zero anyway), NB2 absorbs much of a
+15% zero inflation through a larger dispersion, and every test below
+loses much of its power at this sample size. The data here are
+moderately overdispersed (size 4) with a mean near 3.</p>
+</div>
+<div id="step-1-choose-the-baseline-before-testing-for-zeros" class="section level2">
+<h2>Step 1: choose the baseline before testing for zeros</h2>
+<p>Zero inflation is always <em>relative to a model</em>. Testing a zero
+component against Poisson mostly detects overdispersion, so the baseline
+should be the best non-inflated model (here NB2; see
+<code>vignette(&quot;choosing-a-count-distribution&quot;, package = &quot;flexCountReg&quot;)</code>).
+Ridout et al. (2001) show that a zero-inflated Poisson fitted to
+overdispersed counts gives biased estimates, which is the same point
+from the other side.</p>
+<p><code>zero_test()</code> compares the observed number of zeros with
+the number expected under a fitted model:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>pois_0 <span class="ot">&lt;-</span> <span class="fu">countreg</span>(y <span class="sc">~</span> x, <span class="at">data =</span> d0, <span class="at">family =</span> <span class="st">&quot;POISSON&quot;</span>, <span class="at">method =</span> <span class="st">&quot;BFGS&quot;</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>pois_1 <span class="ot">&lt;-</span> <span class="fu">countreg</span>(y <span class="sc">~</span> x, <span class="at">data =</span> d1, <span class="at">family =</span> <span class="st">&quot;POISSON&quot;</span>, <span class="at">method =</span> <span class="st">&quot;BFGS&quot;</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>zero_summary <span class="ot">&lt;-</span> <span class="cf">function</span>(t) {</span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">observed =</span> <span class="fu">unname</span>(t<span class="sc">$</span>statistic), <span class="at">expected =</span> <span class="fu">unname</span>(t<span class="sc">$</span>estimate),</span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a>    <span class="at">lower_95 =</span> <span class="fu">unname</span>(t<span class="sc">$</span>null_interval[<span class="dv">1</span>]),</span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a>    <span class="at">upper_95 =</span> <span class="fu">unname</span>(t<span class="sc">$</span>null_interval[<span class="dv">2</span>]), <span class="at">p_value =</span> t<span class="sc">$</span>p.value)</span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a>}</span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a>zt <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a>  <span class="st">&quot;NB2 data, Poisson&quot;</span> <span class="ot">=</span> <span class="fu">zero_summary</span>(<span class="fu">zero_test</span>(pois_0)),</span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a>  <span class="st">&quot;NB2 data, NB2&quot;</span> <span class="ot">=</span> <span class="fu">zero_summary</span>(<span class="fu">zero_test</span>(nb2_0)),</span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a>  <span class="st">&quot;ZINB data, Poisson&quot;</span> <span class="ot">=</span> <span class="fu">zero_summary</span>(<span class="fu">zero_test</span>(pois_1)),</span>
+<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a>  <span class="st">&quot;ZINB data, NB2&quot;</span> <span class="ot">=</span> <span class="fu">zero_summary</span>(<span class="fu">zero_test</span>(nb2_1)))</span>
+<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a><span class="fu">round</span>(zt, <span class="dv">4</span>)</span>
+<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a><span class="co">#&gt;                    observed expected lower_95 upper_95 p_value</span></span>
+<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a><span class="co">#&gt; NB2 data, Poisson       145  90.8144       74      108  0.0000</span></span>
+<span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a><span class="co">#&gt; NB2 data, NB2           145 140.2676      120      161  0.6489</span></span>
+<span id="cb4-18"><a href="#cb4-18" tabindex="-1"></a><span class="co">#&gt; ZINB data, Poisson      313 137.7708      118      158  0.0000</span></span>
+<span id="cb4-19"><a href="#cb4-19" tabindex="-1"></a><span class="co">#&gt; ZINB data, NB2          313 285.5623      259      313  0.0497</span></span></code></pre></div>
+<p>The Poisson model fails the test on both datasets (p &lt; 0.0001 and
+p &lt; 0.0001), including the one with no zero inflation at all: it
+expects only 91 zeros where the NB2 data have 145. Against NB2, the NB2
+data pass (p = 0.649), and the zero-inflated data show 313 zeros against
+286 expected (p = 0.0497), an excess, but only just. The excess is much
+smaller than the 200 structural zeros in the data, because the NB2 fit
+absorbs part of them; Steps 3 and 4 detect the zero inflation more
+clearly.</p>
+</div>
+<div id="step-2-the-count-of-zeros-test" class="section level2">
+<h2>Step 2: the count-of-zeros test</h2>
+<p>Under a fitted model, observation <span class="math inline">\(i\)</span> is zero with probability <span class="math inline">\(p_i = \hat P(Y_i = 0)\)</span>. If the model is
+correct, the number of zeros <span class="math inline">\(Z = \sum_i
+1\{y_i = 0\}\)</span> follows a <em>Poisson-binomial</em> distribution
+with probabilities <span class="math inline">\(p_1, \dots, p_n\)</span>.
+Comparing the observed <span class="math inline">\(Z\)</span> with that
+distribution gives an exact test of zero <em>modification</em>,
+inflation or deflation, that needs no zero-inflated model (Wilson and
+Einbeck, 2019; for related tests built on the observed versus expected
+share of zeros, see He et al., 2019, and Tang and Tang, 2019).
+<code>null_interval</code> is the central 95% range of <span class="math inline">\(Z\)</span> under the fitted model, and the p-value
+uses the mid-p convention for a discrete statistic.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">zero_test</span>(nb2_1)</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="co">#&gt;  Exact Poisson-binomial test of zero modification</span></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="co">#&gt; data:  y ~ x (NB2)</span></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co">#&gt; observed = 313, p-value = 0.04969</span></span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="co">#&gt; alternative hypothesis: two.sided</span></span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="co">#&gt; sample estimates:</span></span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="co">#&gt; expected </span></span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a><span class="co">#&gt; 285.5623</span></span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a><span class="fu">zero_test</span>(nb2_1, <span class="at">alternative =</span> <span class="st">&quot;greater&quot;</span>)   <span class="co"># inflation only</span></span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a><span class="co">#&gt;  Exact Poisson-binomial test of zero modification</span></span>
+<span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a><span class="co">#&gt; data:  y ~ x (NB2)</span></span>
+<span id="cb5-16"><a href="#cb5-16" tabindex="-1"></a><span class="co">#&gt; observed = 313, p-value = 0.02484</span></span>
+<span id="cb5-17"><a href="#cb5-17" tabindex="-1"></a><span class="co">#&gt; alternative hypothesis: greater</span></span>
+<span id="cb5-18"><a href="#cb5-18" tabindex="-1"></a><span class="co">#&gt; sample estimates:</span></span>
+<span id="cb5-19"><a href="#cb5-19" tabindex="-1"></a><span class="co">#&gt; expected </span></span>
+<span id="cb5-20"><a href="#cb5-20" tabindex="-1"></a><span class="co">#&gt; 285.5623</span></span></code></pre></div>
+<p>The computation is short enough to show in full. The Poisson-binomial
+distribution is built by convolution:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>p0 <span class="ot">&lt;-</span> <span class="fu">predict</span>(nb2_1, <span class="at">type =</span> <span class="st">&quot;prob&quot;</span>, <span class="at">max_count =</span> <span class="dv">0</span>)[, <span class="dv">1</span>]</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>f <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="cf">for</span> (pk <span class="cf">in</span> p0) f <span class="ot">&lt;-</span> <span class="fu">c</span>(f <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> pk), <span class="dv">0</span>) <span class="sc">+</span> <span class="fu">c</span>(<span class="dv">0</span>, f <span class="sc">*</span> pk)   <span class="co"># P(Z = 0..n)</span></span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>z <span class="ot">&lt;-</span> <span class="fu">sum</span>(d1<span class="sc">$</span>y <span class="sc">==</span> <span class="dv">0</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>upper <span class="ot">&lt;-</span> <span class="fu">sum</span>(f[(z <span class="sc">+</span> <span class="dv">1</span>)<span class="sc">:</span><span class="fu">length</span>(f)]) <span class="sc">-</span> <span class="fl">0.5</span> <span class="sc">*</span> f[z <span class="sc">+</span> <span class="dv">1</span>]</span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>lower <span class="ot">&lt;-</span> <span class="fu">sum</span>(f[<span class="dv">1</span><span class="sc">:</span>(z <span class="sc">+</span> <span class="dv">1</span>)]) <span class="sc">-</span> <span class="fl">0.5</span> <span class="sc">*</span> f[z <span class="sc">+</span> <span class="dv">1</span>]</span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="fu">c</span>(<span class="at">by_hand =</span> <span class="fu">min</span>(<span class="dv">1</span>, <span class="dv">2</span> <span class="sc">*</span> <span class="fu">min</span>(upper, lower)),</span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a>  <span class="at">zero_test =</span> <span class="fu">zero_test</span>(nb2_1)<span class="sc">$</span>p.value)</span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="co">#&gt;   by_hand zero_test </span></span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="co">#&gt; 0.0496869 0.0496869</span></span></code></pre></div>
+<p><code>zero_test()</code> does the same convolution in compiled code,
+so it stays fast for tens of thousands of observations (above
+<code>exact_max_n</code>, 20,000 by default, it switches to a normal
+approximation).</p>
+<p>Because only <span class="math inline">\(p_i\)</span> is needed, the
+same test applies to any count value (Wilson and Einbeck, 2015). Testing
+each small count in turn shows where a model’s probabilities go
+wrong:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>scan <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">sapply</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">5</span>, <span class="cf">function</span>(k)</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>  <span class="fu">zero_summary</span>(<span class="fu">zero_test</span>(nb2_1, <span class="at">value =</span> k))))</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="fu">rownames</span>(scan) <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">&quot;y = &quot;</span>, <span class="dv">0</span><span class="sc">:</span><span class="dv">5</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="fu">round</span>(scan, <span class="dv">4</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co">#&gt;       observed expected lower_95 upper_95 p_value</span></span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">#&gt; y = 0      313 285.5623      259      313  0.0497</span></span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">#&gt; y = 1      161 216.4701      191      242  0.0000</span></span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co">#&gt; y = 2      143 150.1408      128      173  0.5313</span></span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="co">#&gt; y = 3      123 102.6124       84      122  0.0374</span></span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="co">#&gt; y = 4       87  70.3580       55       87  0.0445</span></span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="co">#&gt; y = 5       53  48.6898       36       62  0.5175</span></span></code></pre></div>
+<p>Under NB2 the zero-inflated data show too many zeros (313 against
+286) and, more clearly, too few ones (161 against 216, p &lt; 0.0001):
+to accommodate the extra zeros, the NB2 fit takes a larger dispersion,
+which moves probability from the ones to both the zeros and the larger
+counts (here 3 and 4, observed more often than expected). Under the
+zero-inflated fit none of the counts 0 to 5 departs from its expected
+frequency (the smallest p-value is 0.2).</p>
+<p>Two caveats keep this honest:</p>
+<ul>
+<li>With <code>method = &quot;exact&quot;</code>, the <span class="math inline">\(p_i\)</span> are plugged in from a model fitted to
+the same data, which ignores estimation uncertainty. If zeros
+<em>are</em> inflated, the baseline fit absorbs some of them, which
+pulls <span class="math inline">\(p_i\)</span> up and costs power; the
+test is also conservative when the model is correct.
+<code>method = &quot;bootstrap&quot;</code> (Step 4) refits the model to each
+simulated dataset and accounts for both.</li>
+<li>A significant result says the baseline gets the zeros wrong. A
+misspecified mean or the wrong count family can do that as well as a
+separate zero process.</li>
+</ul>
+</div>
+<div id="step-3-a-likelihood-ratio-test-on-the-boundary" class="section level2">
+<h2>Step 3: a likelihood-ratio test on the boundary</h2>
+<p>The LR statistic <span class="math inline">\(LR = 2(\ell_{ZINB} -
+\ell_{NB2})\)</span> compares the nested models directly. Because <span class="math inline">\(\pi = 0\)</span> is on the boundary, <span class="math inline">\(LR\)</span> does not follow <span class="math inline">\(\chi^2_1\)</span>. With a
+<strong>constant</strong> zero-inflation probability, its asymptotic
+null distribution is the 50:50 mixture <span class="math inline">\(\tfrac12\chi^2_0 + \tfrac12\chi^2_1\)</span> (Self
+and Liang, 1987), so the p-value is half the <span class="math inline">\(\chi^2_1\)</span> tail. <code>regCompTest()</code>
+recognizes this restriction and reports the corrected p-value:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>lr0 <span class="ot">&lt;-</span> <span class="fu">regCompTest</span>(zinb_0, <span class="at">model2 =</span> nb2_0)</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>lr1 <span class="ot">&lt;-</span> <span class="fu">regCompTest</span>(zinb_1, <span class="at">model2 =</span> nb2_1)</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>lrt <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>  <span class="at">nb2_data =</span> <span class="fu">c</span>(<span class="at">LR =</span> lr0<span class="sc">$</span>LR, <span class="at">p_boundary =</span> lr0<span class="sc">$</span>LR_pvalue,</span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>               <span class="at">p_naive_chisq1 =</span> <span class="fu">pchisq</span>(lr0<span class="sc">$</span>LR, <span class="dv">1</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)),</span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a>  <span class="at">zinb_data =</span> <span class="fu">c</span>(<span class="at">LR =</span> lr1<span class="sc">$</span>LR, <span class="at">p_boundary =</span> lr1<span class="sc">$</span>LR_pvalue,</span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a>                <span class="at">p_naive_chisq1 =</span> <span class="fu">pchisq</span>(lr1<span class="sc">$</span>LR, <span class="dv">1</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)))</span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="fu">signif</span>(lrt, <span class="dv">4</span>)</span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="co">#&gt;               LR p_boundary p_naive_chisq1</span></span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a><span class="co">#&gt; nb2_data   2.685  5.066e-02      1.013e-01</span></span>
+<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a><span class="co">#&gt; zinb_data 47.540  2.694e-12      5.387e-12</span></span></code></pre></div>
+<p>The naive <span class="math inline">\(\chi^2_1\)</span> p-value is
+twice the correct one, so it is conservative. On the zero-inflated data
+the evidence is overwhelming (LR = 47.5), far stronger than the
+count-of-zeros test above: the likelihood uses the whole distribution,
+including the shortage of ones. On the NB2 data the boundary p-value is
+0.0507, just above the 5% level. Data without zero inflation give a
+p-value this small in a minority of samples, which is what the level of
+a test allows; this sample is one of them, and the estimated
+zero-inflation probability above is small but not 0.</p>
+<p>The correction has limits, and <code>regCompTest()</code> reports no
+LR test (with a reason in <code>LR_reason</code>) outside them:</p>
+<ul>
+<li><strong>Covariates in the zero model.</strong> When
+<code>zero_formula</code> has covariates, the slopes of the zero model
+are not identified under <span class="math inline">\(\pi = 0\)</span>,
+and the <span class="math inline">\(\tfrac12\chi^2_0 +
+\tfrac12\chi^2_m\)</span> approximation sometimes quoted for this case
+is not justified by standard boundary theory.</li>
+<li><strong>Two boundaries at once.</strong> Poisson against
+zero-inflated NB2 restricts both the dispersion and <span class="math inline">\(\pi\)</span> to their boundaries; the
+one-parameter mixture does not apply.</li>
+<li><strong>Hurdle models.</strong> A hurdle model’s zero part replaces,
+rather than extends, the count distribution’s zeros, so NB2 is not a
+parameter restriction of a hurdle NB2 model. Compare hurdle models with
+AIC/BIC or held-out log scores.</li>
+</ul>
+<p>Score tests (van den Broek, 1995, against Poisson; Ridout et al.,
+2001, for ZIP against ZINB; Yang et al., 2010, for zero inflation in
+overdispersed data) need only the null model, but Min and Czado (2010)
+found substantial power losses relative to the Wald and LR tests, so
+flexCountReg does not implement them.</p>
+</div>
+<div id="step-4-parametric-bootstrap" class="section level2">
+<h2>Step 4: parametric bootstrap</h2>
+<p>The bootstrap replaces asymptotic reference distributions with ones
+simulated from the fitted null model, refitting each simulated dataset
+so that the reference distribution includes estimation uncertainty.
+<code>bootstrap_lrtest()</code> simulates from the restricted model with
+<code>simulate()</code> and refits both models;
+<code>zero_test(method = &quot;bootstrap&quot;)</code> does the same for the count
+of zeros.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>bt0 <span class="ot">&lt;-</span> <span class="fu">bootstrap_lrtest</span>(nb2_0, zinb_0, <span class="at">B =</span> B, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>bt0</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="co">#&gt;  Parametric bootstrap likelihood-ratio test</span></span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a><span class="co">#&gt; data:  restricted: y ~ x (NB2)</span></span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a><span class="co">#&gt; full: y ~ x, zero ~1 (NB2, zero-inflated)</span></span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a><span class="co">#&gt; LR = 2.6848, B = 29, p-value = 0.1</span></span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a>bt1 <span class="ot">&lt;-</span> <span class="fu">bootstrap_lrtest</span>(nb2_1, zinb_1, <span class="at">B =</span> B, <span class="at">seed =</span> <span class="dv">2</span>)</span>
+<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a>bt1</span>
+<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a><span class="co">#&gt;  Parametric bootstrap likelihood-ratio test</span></span>
+<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a><span class="co">#&gt; data:  restricted: y ~ x (NB2)</span></span>
+<span id="cb9-15"><a href="#cb9-15" tabindex="-1"></a><span class="co">#&gt; full: y ~ x, zero ~1 (NB2, zero-inflated)</span></span>
+<span id="cb9-16"><a href="#cb9-16" tabindex="-1"></a><span class="co">#&gt; LR = 47.541, B = 29, p-value = 0.03333</span></span>
+<span id="cb9-17"><a href="#cb9-17" tabindex="-1"></a>zt_boot <span class="ot">&lt;-</span> <span class="fu">zero_test</span>(nb2_1, <span class="at">method =</span> <span class="st">&quot;bootstrap&quot;</span>, <span class="at">B =</span> B, <span class="at">seed =</span> <span class="dv">3</span>)</span>
+<span id="cb9-18"><a href="#cb9-18" tabindex="-1"></a>zt_boot</span>
+<span id="cb9-19"><a href="#cb9-19" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb9-20"><a href="#cb9-20" tabindex="-1"></a><span class="co">#&gt;  Parametric bootstrap test of zero modification</span></span>
+<span id="cb9-21"><a href="#cb9-21" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb9-22"><a href="#cb9-22" tabindex="-1"></a><span class="co">#&gt; data:  y ~ x (NB2)</span></span>
+<span id="cb9-23"><a href="#cb9-23" tabindex="-1"></a><span class="co">#&gt; observed = 313, p-value = 0.03333</span></span>
+<span id="cb9-24"><a href="#cb9-24" tabindex="-1"></a><span class="co">#&gt; alternative hypothesis: two.sided</span></span>
+<span id="cb9-25"><a href="#cb9-25" tabindex="-1"></a><span class="co">#&gt; sample estimates:</span></span>
+<span id="cb9-26"><a href="#cb9-26" tabindex="-1"></a><span class="co">#&gt; expected </span></span>
+<span id="cb9-27"><a href="#cb9-27" tabindex="-1"></a><span class="co">#&gt; 285.5623</span></span></code></pre></div>
+<p>The bootstrap LR test leads to the same conclusions as the
+boundary-corrected test: p = 0.1 on the NB2 data (asymptotic p = 0.0507)
+and p = 0.0333 (the smallest attainable with 29 replicates) on the
+zero-inflated data. The asymptotic p-value is stored in
+<code>asymptotic_p</code>. The bootstrap count-of-zeros test gives p =
+0.0333 (the smallest attainable with 29 replicates), against p = 0.0497
+for the exact version. Refitting NB2 to each dataset simulated from NB2
+shows how much the fit itself pulls the expected number of zeros toward
+the observed one, and the bootstrap reference distribution takes that
+into account, so it is less conservative than the exact test.</p>
+<p>The bootstrap is the method to use when the zero model has
+covariates, where <code>regCompTest()</code> reports no LR test:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>zinb_x <span class="ot">&lt;-</span> <span class="fu">suppressWarnings</span>(</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>  <span class="fu">countreg</span>(y <span class="sc">~</span> x, <span class="at">data =</span> d1, <span class="at">family =</span> <span class="st">&quot;NB2&quot;</span>, <span class="at">zero_formula =</span> <span class="sc">~</span> x,</span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>           <span class="at">method =</span> <span class="st">&quot;BFGS&quot;</span>))</span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>lr_x <span class="ot">&lt;-</span> <span class="fu">suppressWarnings</span>(<span class="fu">regCompTest</span>(zinb_x, <span class="at">model2 =</span> nb2_1))</span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a>lr_x<span class="sc">$</span>LR_pvalue</span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a><span class="co">#&gt; [1] NA</span></span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a>lr_x<span class="sc">$</span>LR_reason</span>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a><span class="co">#&gt; [1] &quot;the zero-model slopes are not identified when the zero-inflation probability is 0; use bootstrap_lrtest()&quot;</span></span>
+<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a><span class="fu">bootstrap_lrtest</span>(nb2_1, zinb_x, <span class="at">B =</span> B, <span class="at">seed =</span> <span class="dv">4</span>)</span>
+<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a><span class="co">#&gt;  Parametric bootstrap likelihood-ratio test</span></span>
+<span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb10-13"><a href="#cb10-13" tabindex="-1"></a><span class="co">#&gt; data:  restricted: y ~ x (NB2)</span></span>
+<span id="cb10-14"><a href="#cb10-14" tabindex="-1"></a><span class="co">#&gt; full: y ~ x, zero ~x (NB2, zero-inflated)</span></span>
+<span id="cb10-15"><a href="#cb10-15" tabindex="-1"></a><span class="co">#&gt; LR = 47.915, B = 29, p-value = 0.03333</span></span></code></pre></div>
+<p>With 29 replicates the smallest attainable p-value is 0.033; use
+several hundred replicates for reported results. The number of failed
+refits is reported; if it is more than a few percent, the bootstrap
+p-value should not be trusted. Each replicate refits the larger model
+from two starting points (its own estimates and the restricted model’s
+estimates with a zero-inflation probability near 0) and keeps the better
+fit, so that a refit stuck at a local maximum does not distort the
+reference distribution.</p>
+</div>
+<div id="step-5-look-at-the-whole-distribution" class="section level2">
+<h2>Step 5: look at the whole distribution</h2>
+<p>A test on the zeros alone can miss a model that gets the zeros right
+and the ones and twos wrong. A rootogram (Kleiber and Zeileis, 2016)
+shows the fit at every count:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>op <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a><span class="fu">rootogram</span>(nb2_1, <span class="at">max_count =</span> <span class="dv">10</span>, <span class="at">main =</span> <span class="st">&quot;NB2&quot;</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="fu">rootogram</span>(zinb_1, <span class="at">max_count =</span> <span class="dv">10</span>, <span class="at">main =</span> <span class="st">&quot;Zero-inflated NB2&quot;</span>)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a><span class="fu">par</span>(op)</span></code></pre></div>
+<p>In these hanging rootograms a bar that ends below zero marks a count
+observed more often than expected. Under NB2 the zero bar ends below
+zero (more zeros observed than expected) and the bar for one ends above
+it (too few ones); the zero-inflated model removes that pattern.
+<code>vignette(&quot;diagnosing-count-models&quot;, package = &quot;flexCountReg&quot;)</code>
+covers rootograms and probability calibration in more detail.</p>
+</div>
+<div id="an-applied-example-articles-by-phd-biochemists" class="section level2">
+<h2>An applied example: articles by PhD biochemists</h2>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>e <span class="ot">&lt;-</span> <span class="fu">new.env</span>()</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>utils<span class="sc">::</span><span class="fu">data</span>(<span class="st">&quot;bioChemists&quot;</span>, <span class="at">package =</span> <span class="st">&quot;pscl&quot;</span>, <span class="at">envir =</span> e)</span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a>b <span class="ot">&lt;-</span> e<span class="sc">$</span>bioChemists</span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a>fb <span class="ot">&lt;-</span> art <span class="sc">~</span> fem <span class="sc">+</span> mar <span class="sc">+</span> kid5 <span class="sc">+</span> phd <span class="sc">+</span> ment</span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a>nb2_b <span class="ot">&lt;-</span> <span class="fu">countreg</span>(fb, <span class="at">data =</span> b, <span class="at">family =</span> <span class="st">&quot;NB2&quot;</span>, <span class="at">method =</span> <span class="st">&quot;BFGS&quot;</span>)</span>
+<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a>zinb_b <span class="ot">&lt;-</span> <span class="fu">suppressWarnings</span>(</span>
+<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a>  <span class="fu">countreg</span>(fb, <span class="at">data =</span> b, <span class="at">family =</span> <span class="st">&quot;NB2&quot;</span>, <span class="at">zero_formula =</span> <span class="sc">~</span> <span class="dv">1</span>,</span>
+<span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a>           <span class="at">method =</span> <span class="st">&quot;BFGS&quot;</span>))</span>
+<span id="cb13-9"><a href="#cb13-9" tabindex="-1"></a>zt_b <span class="ot">&lt;-</span> <span class="fu">zero_test</span>(nb2_b)</span>
+<span id="cb13-10"><a href="#cb13-10" tabindex="-1"></a>zt_b</span>
+<span id="cb13-11"><a href="#cb13-11" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb13-12"><a href="#cb13-12" tabindex="-1"></a><span class="co">#&gt;  Exact Poisson-binomial test of zero modification</span></span>
+<span id="cb13-13"><a href="#cb13-13" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb13-14"><a href="#cb13-14" tabindex="-1"></a><span class="co">#&gt; data:  art ~ fem + mar + kid5 + phd + ment (NB2)</span></span>
+<span id="cb13-15"><a href="#cb13-15" tabindex="-1"></a><span class="co">#&gt; observed = 275, p-value = 0.8421</span></span>
+<span id="cb13-16"><a href="#cb13-16" tabindex="-1"></a><span class="co">#&gt; alternative hypothesis: two.sided</span></span>
+<span id="cb13-17"><a href="#cb13-17" tabindex="-1"></a><span class="co">#&gt; sample estimates:</span></span>
+<span id="cb13-18"><a href="#cb13-18" tabindex="-1"></a><span class="co">#&gt; expected </span></span>
+<span id="cb13-19"><a href="#cb13-19" tabindex="-1"></a><span class="co">#&gt; 277.7901</span></span>
+<span id="cb13-20"><a href="#cb13-20" tabindex="-1"></a>lr_b <span class="ot">&lt;-</span> <span class="fu">regCompTest</span>(zinb_b, <span class="at">model2 =</span> nb2_b)</span>
+<span id="cb13-21"><a href="#cb13-21" tabindex="-1"></a><span class="fu">c</span>(<span class="at">LR =</span> lr_b<span class="sc">$</span>LR, <span class="at">LR_pvalue =</span> lr_b<span class="sc">$</span>LR_pvalue,</span>
+<span id="cb13-22"><a href="#cb13-22" tabindex="-1"></a>  <span class="at">pi_hat =</span> <span class="fu">plogis</span>(<span class="fu">coef</span>(zinb_b)[[<span class="st">&quot;Zero:(Intercept)&quot;</span>]]))</span>
+<span id="cb13-23"><a href="#cb13-23" tabindex="-1"></a><span class="co">#&gt;           LR    LR_pvalue       pi_hat </span></span>
+<span id="cb13-24"><a href="#cb13-24" tabindex="-1"></a><span class="co">#&gt; 0.000000e+00 1.000000e+00 4.445914e-06</span></span></code></pre></div>
+<p>NB2 already reproduces the share of zeros in these data (275
+observed, 278 expected, p = 0.842), and a constant zero-inflation
+probability adds nothing: its estimated probability is essentially 0
+(4e-06), so LR = 0 and the boundary-corrected p = 1. This is the
+degenerate case of the Vuong test in real data: the two fitted models
+coincide. The zero model <em>with covariates</em> in
+<code>vignette(&quot;zeros-hurdles-and-sampling&quot;, package = &quot;flexCountReg&quot;)</code>
+does improve AIC, which says that the probability of a zero varies with
+the covariates in a way the NB2 mean does not capture. That is a
+statement about the shape of the fit, not proof of “structural
+non-publishers”.</p>
+</div>
+<div id="interpreting-the-results" class="section level2">
+<h2>Interpreting the results</h2>
+<ul>
+<li><strong>Decide on substantive grounds first.</strong> Whether a
+separate zero-generating process is plausible is a question about the
+data collection and the subject matter (Blasco-Moreno et al., 2019). The
+tests above check a model; they do not identify a mechanism.</li>
+<li><strong>Many zeros are not zero inflation.</strong> A low mean or a
+large variance produces many zeros by itself (Warton, 2005). Test
+against the best non-inflated family, not against Poisson.</li>
+<li><strong>Pretesting has a cost.</strong> Choosing the model with a
+preliminary test and then reporting the chosen model’s inference as if
+it had been fixed in advance can inflate false-positive rates,
+particularly in small samples (Campbell, 2021). When the choice is
+uncertain, report the key estimates under both models, or compare them
+on held-out data
+(<code>vignette(&quot;predictive-validation&quot;, package = &quot;flexCountReg&quot;)</code>).</li>
+<li><strong>Explicit and implicit zero inflation compete.</strong> A
+more flexible count family can reproduce excess zeros without a separate
+component (Haslett et al., 2022). If a zero component and a more
+flexible family fit about equally well, the simpler story usually
+deserves the benefit of the doubt.</li>
+</ul>
+<table>
+<colgroup>
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>flexCountReg</th>
+<th>Needs a zero-inflated fit?</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Are the zeros consistent with the baseline?</td>
+<td><code>zero_test()</code></td>
+<td>No</td>
+<td>Exact Poisson-binomial; detects inflation and deflation; any family;
+conservative</td>
+</tr>
+<tr class="even">
+<td>Same, with estimation uncertainty</td>
+<td><code>zero_test(method = &quot;bootstrap&quot;)</code></td>
+<td>No (refits baseline)</td>
+<td>Slower; better calibrated</td>
+</tr>
+<tr class="odd">
+<td>Is any other count over- or under-represented?</td>
+<td><code>zero_test(value = k)</code></td>
+<td>No</td>
+<td>Scan small counts</td>
+</tr>
+<tr class="even">
+<td>Does a constant zero component improve fit?</td>
+<td><code>regCompTest(zi_fit, model2 = base_fit)</code></td>
+<td>Yes</td>
+<td><span class="math inline">\(\tfrac12\chi^2_0 +
+\tfrac12\chi^2_1\)</span>; asymptotic</td>
+</tr>
+<tr class="odd">
+<td>Same, with covariates in the zero model</td>
+<td><code>bootstrap_lrtest()</code></td>
+<td>Yes</td>
+<td>No valid closed form</td>
+</tr>
+<tr class="even">
+<td>Where does the fit fail?</td>
+<td><code>rootogram()</code>, calibration</td>
+<td>No</td>
+<td>Looks beyond the zeros</td>
+</tr>
+<tr class="odd">
+<td>Which model to use?</td>
+<td><code>regCompTable()</code>, held-out log score</td>
+<td>Yes</td>
+<td>Valid for nested and non-nested models alike, including hurdle
+models</td>
+</tr>
+<tr class="even">
+<td><del>Is there zero inflation?</del></td>
+<td><del>Vuong test</del></td>
+<td>Yes</td>
+<td>Not valid for nested models (Wilson, 2015); not provided</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="reproducibility" class="section level2">
+<h2>Reproducibility</h2>
+<p>The simulations use <code>set.seed(2024)</code> and
+<code>set.seed(2025)</code>; the bootstrap calls use seeds 1 to 4. The
+number of bootstrap replicates is read from the environment variable
+<code>FCR_VIGNETTE_B</code> (default 29).</p>
+</div>
+<div id="references" class="section level2">
+<h2>References</h2>
+<p>Blasco-Moreno, A., Pérez-Casany, M., Puig, P., Morante, M. and
+Castells, E. (2019). What does a zero mean? Understanding false, random
+and structural zeros in ecology. <em>Methods in Ecology and
+Evolution</em>, 10(7), 949-959.</p>
+<p>Campbell, H. (2021). The consequences of checking for zero-inflation
+and overdispersion in the analysis of count data. <em>Methods in Ecology
+and Evolution</em>, 12(4), 665-680.</p>
+<p>Desmarais, B. A. and Harden, J. J. (2013). Testing for zero inflation
+in count models: Bias correction for the Vuong test. <em>Stata
+Journal</em>, 13(4), 810-835.</p>
+<p>Haslett, J., Parnell, A. C., Hinde, J. and de Andrade Moral, R.
+(2022). Modelling excess zeros in count data: A new perspective on
+modelling approaches. <em>International Statistical Review</em>, 90(2),
+216-236.</p>
+<p>He, H., Zhang, H., Ye, P. and Tang, W. (2019). A test of inflated
+zeros for Poisson regression models. <em>Statistical Methods in Medical
+Research</em>, 28(4), 1157-1169.</p>
+<p>Kleiber, C. and Zeileis, A. (2016). Visualizing count data
+regressions using rootograms. <em>The American Statistician</em>, 70(3),
+296-303.</p>
+<p>Min, A. and Czado, C. (2010). Testing for zero-modification in count
+regression models. <em>Statistica Sinica</em>, 20(1), 323-341.</p>
+<p>Ridout, M., Hinde, J. and Demétrio, C. G. B. (2001). A score test for
+testing a zero-inflated Poisson regression model against zero-inflated
+negative binomial alternatives. <em>Biometrics</em>, 57(1), 219-223.</p>
+<p>Self, S. G. and Liang, K.-Y. (1987). Asymptotic properties of maximum
+likelihood estimators and likelihood ratio tests under nonstandard
+conditions. <em>Journal of the American Statistical Association</em>,
+82(398), 605-610.</p>
+<p>Tang, Y. and Tang, W. (2019). Testing modified zeros for Poisson
+regression models. <em>Statistical Methods in Medical Research</em>,
+28(10-11), 3123-3141.</p>
+<p>van den Broek, J. (1995). A score test for zero inflation in a
+Poisson distribution. <em>Biometrics</em>, 51(2), 738-743.</p>
+<p>Vuong, Q. H. (1989). Likelihood ratio tests for model selection and
+non-nested hypotheses. <em>Econometrica</em>, 57(2), 307-333.</p>
+<p>Warton, D. I. (2005). Many zeros does not mean zero inflation:
+Comparing the goodness-of-fit of parametric models to multivariate
+abundance data. <em>Environmetrics</em>, 16(3), 275-289.</p>
+<p>Wilson, P. (2015). The misuse of the Vuong test for non-nested models
+to test for zero-inflation. <em>Economics Letters</em>, 127, 51-53.</p>
+<p>Wilson, P. and Einbeck, J. (2015). A simple and intuitive test for
+number-inflation or number-deflation. In H. Friedl and H. Wagner (Eds.),
+<em>Proceedings of the 30th International Workshop on Statistical
+Modelling</em>, Linz, Austria, 2, 299-302.</p>
+<p>Wilson, P. and Einbeck, J. (2019). A new and intuitive test for zero
+modification. <em>Statistical Modelling</em>, 19(4), 341-361.</p>
+<p>Yang, Z., Hardin, J. W. and Addy, C. L. (2010). Score tests for
+zero-inflation in overdispersed count data. <em>Communications in
+Statistics - Theory and Methods</em>, 39(11), 2008-2030.</p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

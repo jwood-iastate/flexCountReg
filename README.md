@@ -675,6 +675,8 @@ The vignettes cover the main workflows. Start with
   `vignette("temporal-instability", package = "flexCountReg")`
 - Understanding zeros, hurdles and the sampling process:
   `vignette("zeros-hurdles-and-sampling", package = "flexCountReg")`
+- Testing for excess zeros (and why not the Vuong test):
+  `vignette("testing-for-excess-zeros", package = "flexCountReg")`
 - Underreporting: observed counts, true counts and identification:
   `vignette("underreporting-and-identification", package = "flexCountReg")`
 - Random parameters and panel models:

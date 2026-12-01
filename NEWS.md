@@ -1,5 +1,27 @@
 # flexCountReg 0.1.2 (development)
 
+## Tests for excess zeros
+
+* New `zero_test()`: exact Poisson-binomial or parametric bootstrap test of
+  zero modification (or of any count value) for any `countreg()` model. It
+  compares the observed number of zeros with the number expected under the
+  fitted model and needs no zero-inflated fit. The exact version handles
+  integer frequency weights and switches to a normal approximation above
+  `exact_max_n` observations; the bootstrap refits the model to each
+  simulated dataset.
+* New `bootstrap_lrtest()`: parametric bootstrap likelihood-ratio test for
+  nested `countreg()` fits, for comparisons without a valid chi-square
+  reference distribution (such as a zero-inflation model with covariates).
+  The larger model is refitted from two starts in each replicate.
+* `regCompTest()` now reports a boundary-corrected LR test (50:50 mixture of
+  chi-square(0) and chi-square(1)) when the larger model adds a constant
+  zero-inflation component, and explains why no test is reported for zero
+  models with covariates, hurdle models or two boundary restrictions. The
+  single-model workflow is unchanged.
+* New vignette `testing-for-excess-zeros`: why the Vuong test is not valid
+  for a model and its zero-inflated counterpart, and how to use the tests
+  above.
+
 ## Count probabilities and intervals for every estimator
 
 * `predict(type = "prob")` takes `counts`, the counts to evaluate (such as

@@ -384,7 +384,7 @@ reliable.
 | CURE plot changes direction at one covariate value | threshold effect | indicator or piecewise term; recheck |
 | CURE trends differ between subgroups | missing interaction | interaction term; recheck |
 | Too few zeros and large counts expected (rootogram, calibration) | variance too small | dispersion-flexible family; compare on held-out data |
-| Too many zeros observed, rest fits | possible zero process | zero-inflated or hurdle model (`zero_formula`); check other explanations first |
+| Too many zeros observed, rest fits | possible zero process | check with `zero_test()`; zero-inflated or hurdle model (`zero_formula`); check other explanations first (`vignette("testing-for-excess-zeros")`) |
 | Quantile residuals beyond $\pm 2$ more than about 5% of the time | variance or tail misfit | rootogram and calibration to locate it |
 
 None of these patterns identifies a unique distribution: several families

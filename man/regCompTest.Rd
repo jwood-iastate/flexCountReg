@@ -76,7 +76,27 @@ nested family (Poisson in NB1, NB2, PLN, PIG1, PIG2, PIG, GP1, GP2 and
 COM; NB1 and NB2 in NBP; PL in PLG and PLL). When the restriction puts
 one parameter on the boundary of its space (e.g. Poisson in NB2), the
 p-value uses a 50:50 mixture of chi-square distributions with df - 1 and
-df degrees of freedom. Two fitted models must use the same observations,
+df degrees of freedom (Self and Liang, 1987).
+
+When two fitted models are compared, the larger model may also add a
+constant zero-inflation component (\code{zero_formula = ~ 1},
+\code{zero_type = "inflated"}) to a model without one, e.g. NB2 against
+zero-inflated NB2. The zero-inflation probability 0 is then on the
+boundary, and the same mixture is used (for df = 1,
+\eqn{\tfrac12\chi^2_0 + \tfrac12\chi^2_1}, half the chi-square(1) tail),
+provided everything else is nested with no other boundary restriction.
+No LR test is reported, with the reason, when the zero model has
+covariates (its slopes are not identified when the zero-inflation
+probability is 0; use \code{\link{bootstrap_lrtest}}), when the larger
+model is a hurdle model (not a parameter restriction of the count model;
+compare with AIC/BIC or held-out log scores), or when the comparison also
+restricts a family parameter to its boundary, as Poisson against
+zero-inflated NB2 does (two parameters on the boundary; use
+\code{\link{bootstrap_lrtest}}). The single-model workflow does not
+apply this rule: its base model never has a zero component, and a model
+with one is not tested against it.
+
+Two fitted models must use the same observations,
 outcome, offsets and weights. Otherwise the LR statistic and p-value are
 \code{NA} (\code{LR_type} gives the kind of restriction); AIC and BIC are
 always reported.
@@ -104,9 +124,10 @@ models must be fit to the same observations (an error is raised otherwise)
 and should be nested; a warning is given when the restricted model has the
 higher log-likelihood (a sign that the models are not nested or that one
 did not converge), and no LR test is reported when they have the same
-number of parameters. The LR test assumes the restricted model is in the
-interior of the parameter space; when it is on the boundary (for example
-Poisson within NB2), the p-value is conservative.
+number of parameters. When the restricted model is on the boundary of
+the larger model's parameter space (for example Poisson within NB2, or
+NB2 within zero-inflated NB2 with a constant zero-inflation
+probability), the p-value uses the chi-square mixture described above.
 
 The Likelihood-Ratio test is computed as
 \deqn{LR = 2 (LL_{comparison} - LL_{base})}
@@ -137,4 +158,15 @@ nb2.base <- countreg(Total_crashes ~ lnaadt + lnlength + speed50 +
 regCompTest(nbp.base, data = washington_roads, model2 = nb2.base,
             print = TRUE)
 
+}
+\references{
+Self, S. G. and Liang, K.-Y. (1987). Asymptotic properties of maximum
+likelihood estimators and likelihood ratio tests under nonstandard
+conditions. \emph{Journal of the American Statistical Association},
+82(398), 605-610. \doi{10.1080/01621459.1987.10478472}
+}
+\seealso{
+\code{\link{bootstrap_lrtest}} for a parametric bootstrap LR
+test, \code{\link{zero_test}} to check a model's zeros,
+\code{\link{regCompTable}}.
 }

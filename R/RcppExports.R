@@ -93,6 +93,10 @@ mix_logpmf_cpp <- function(x, mean, par1, par2, kind) {
     .Call('_flexCountReg_mix_logpmf_cpp', PACKAGE = 'flexCountReg', x, mean, par1, par2, kind)
 }
 
+.fcr_poisbinom_pmf_cpp <- function(p, w) {
+    .Call('_flexCountReg_fcr_poisbinom_pmf', PACKAGE = 'flexCountReg', p, w)
+}
+
 dtri_cpp <- function(x, mode = 0, sigma = 1, upper = NA_real_, lower = NA_real_, log = FALSE) {
     .Call('_flexCountReg_dtri_cpp', PACKAGE = 'flexCountReg', x, mode, sigma, upper, lower, log)
 }

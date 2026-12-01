@@ -326,6 +326,18 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// fcr_poisbinom_pmf
+Rcpp::NumericVector fcr_poisbinom_pmf(Rcpp::NumericVector p, Rcpp::IntegerVector w);
+RcppExport SEXP _flexCountReg_fcr_poisbinom_pmf(SEXP pSEXP, SEXP wSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::NumericVector >::type p(pSEXP);
+    Rcpp::traits::input_parameter< Rcpp::IntegerVector >::type w(wSEXP);
+    rcpp_result_gen = Rcpp::wrap(fcr_poisbinom_pmf(p, w));
+    return rcpp_result_gen;
+END_RCPP
+}
 // dtri_cpp
 double dtri_cpp(double x, double mode, double sigma, double upper, double lower, bool log);
 RcppExport SEXP _flexCountReg_dtri_cpp(SEXP xSEXP, SEXP modeSEXP, SEXP sigmaSEXP, SEXP upperSEXP, SEXP lowerSEXP, SEXP logSEXP) {
@@ -414,6 +426,7 @@ static const R_CallMethodDef CallEntries[] = {
     {"_flexCountReg_dw_mp_cpp", (DL_FUNC) &_flexCountReg_dw_mp_cpp, 3},
     {"_flexCountReg_gc_mp_cpp", (DL_FUNC) &_flexCountReg_gc_mp_cpp, 3},
     {"_flexCountReg_mix_logpmf_cpp", (DL_FUNC) &_flexCountReg_mix_logpmf_cpp, 5},
+    {"_flexCountReg_fcr_poisbinom_pmf", (DL_FUNC) &_flexCountReg_fcr_poisbinom_pmf, 2},
     {"_flexCountReg_dtri_cpp", (DL_FUNC) &_flexCountReg_dtri_cpp, 6},
     {"_flexCountReg_ptri_cpp", (DL_FUNC) &_flexCountReg_ptri_cpp, 7},
     {"_flexCountReg_qtri_cpp", (DL_FUNC) &_flexCountReg_qtri_cpp, 5},

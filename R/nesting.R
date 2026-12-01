@@ -80,13 +80,39 @@
 
 # Is `r` (restricted) nested in `f` (full)? Returns list(nested, type, df,
 # reason).
-.fcr_nesting <- function(r, f) {
+#
+# With `zero_boundary = TRUE`, a full model that adds a constant
+# zero-inflation component (zero_type "inflated", zero_formula ~ 1) to a
+# restricted model without one is nested with one parameter on the boundary
+# (pi = 0), provided everything else is nested with no other boundary
+# restriction (Self and Liang, 1987). A zero model with covariates (slopes
+# not identified at pi = 0), a hurdle (not a parameter restriction of the
+# count model) and a second boundary restriction are not.
+.fcr_nesting <- function(r, f, zero_boundary = FALSE) {
   no <- function(reason) list(nested = FALSE, type = NA_character_,
                               df = NA_integer_, reason = reason)
   if (!identical(r$class, f$class)) {
     return(no("the models use different estimators"))
   }
-  if (!identical(r$zero, f$zero) || !identical(r$underreport, f$underreport)) {
+  zero_added <- FALSE
+  if (zero_boundary && identical(r$zero, "none") && !identical(f$zero, "none")) {
+    if (identical(f$zero, "hurdle")) {
+      return(no(paste("a hurdle model is not a parameter restriction of the",
+                      "count model; compare with AIC/BIC or held-out log",
+                      "scores")))
+    }
+    if (!identical(grep("^Zero:", f$coefs, value = TRUE),
+                   "Zero:(Intercept)")) {
+      return(no(paste("the zero-model slopes are not identified when the",
+                      "zero-inflation probability is 0; use",
+                      "bootstrap_lrtest()")))
+    }
+    zero_added <- TRUE
+  } else if (!identical(r$zero, f$zero)) {
+    return(no(paste("the models differ in their zero or underreporting",
+                    "components, whose restriction is not regular")))
+  }
+  if (!identical(r$underreport, f$underreport)) {
     return(no(paste("the models differ in their zero or underreporting",
                     "components, whose restriction is not regular")))
   }
@@ -120,6 +146,10 @@
     }
     type <- .fcr_family_nesting$type[k]
     if (type == "boundary") {
+      if (zero_added) {
+        return(no(paste("two parameters are on the boundary; use",
+                        "bootstrap_lrtest()")))
+      }
       par <- .fcr_family_nesting$param[k]
       if (any(startsWith(f$coefs, paste0(par, ":")))) {
         return(no(paste0("the restriction sets ", par, " to its boundary, ",
@@ -127,6 +157,8 @@
       }
     }
   }
+  # The zero-inflation probability pi = 0 is on the boundary
+  if (zero_added) type <- "boundary"
   list(nested = TRUE, type = type, df = df, reason = NA_character_)
 }
 
@@ -345,7 +377,8 @@
   }
   ll <- c(as.numeric(stats::logLik(obj_r)), as.numeric(stats::logLik(obj_f)))
   if (!all(is.finite(ll))) return(no("a log-likelihood is not finite"))
-  nest <- .fcr_nesting(.fcr_model_spec(obj_r), .fcr_model_spec(obj_f))
+  nest <- .fcr_nesting(.fcr_model_spec(obj_r), .fcr_model_spec(obj_f),
+                       zero_boundary = TRUE)
   if (!isTRUE(nest$nested)) return(c(nest, sample_ok = TRUE))
   why <- .fcr_design_nested(obj_r, obj_f)
   if (nzchar(why)) return(no(why))

@@ -21,6 +21,7 @@ articles:
   - smooth-effects
   - temporal-instability
   - zeros-hurdles-and-sampling
+  - testing-for-excess-zeros
   - underreporting-and-identification
   - random-parameters-and-panels
   - hierarchical-count-models
@@ -116,6 +117,8 @@ reference:
 - title: Model comparison and fit metrics
   contents:
   - regCompTest
+  - bootstrap_lrtest
+  - zero_test
   - regCompTable
   - mae
   - rmse

@@ -23,7 +23,9 @@ Description: Maximum likelihood and maximum simulated likelihood
     heterogeneity in their means and variances), random-effects panel
     models (negative binomial, Poisson-Lindley and negative multinomial),
     and finite mixtures and latent classes of any of the families, with
-    covariate-dependent class membership and one class per panel. Fitted
+    covariate-dependent class membership and one class per panel.Allocation 
+    models (count model with subcategaries) and multivariate outcome models can 
+    be fitted with any count distribution. Fitted
     models support predictions of expected counts and count
     probabilities, confidence, prediction and tolerance intervals,
     marginal effects and elasticities, likelihood-ratio tests and
@@ -119,4 +121,4 @@ Language: en-US
 URL: https://jwood-iastate.github.io/flexCountReg/,
     https://github.com/jwood-iastate/flexCountReg
 BugReports: https://github.com/jwood-iastate/flexCountReg/issues
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2

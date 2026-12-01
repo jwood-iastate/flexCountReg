@@ -152,6 +152,10 @@ Mixtures of count distributions and latent-class count regression.
 
 - [`regCompTest()`](https://jwood-iastate.github.io/flexCountReg/reference/regCompTest.md)
   : Compare Regression Models with Likelihood Ratio Test, AIC, and BIC
+- [`bootstrap_lrtest()`](https://jwood-iastate.github.io/flexCountReg/reference/bootstrap_lrtest.md)
+  : Parametric bootstrap likelihood-ratio test for nested count models
+- [`zero_test()`](https://jwood-iastate.github.io/flexCountReg/reference/zero_test.md)
+  : Test whether a fitted model reproduces the number of zeros
 - [`regCompTable()`](https://jwood-iastate.github.io/flexCountReg/reference/regCompTable.md)
   : Create a Table Comparing Regression Models with AIC, BIC, and
   McFadden's Pseudo-R-Squared

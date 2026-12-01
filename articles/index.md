@@ -28,6 +28,8 @@
   instability](https://jwood-iastate.github.io/flexCountReg/articles/temporal-instability.md):
 - [Understanding zeros, hurdles and the sampling
   process](https://jwood-iastate.github.io/flexCountReg/articles/zeros-hurdles-and-sampling.md):
+- [Testing for excess zeros (and why not the Vuong
+  test)](https://jwood-iastate.github.io/flexCountReg/articles/testing-for-excess-zeros.md):
 - [Underreporting: observed counts, true counts and
   identification](https://jwood-iastate.github.io/flexCountReg/articles/underreporting-and-identification.md):
 - [Random parameters and panel

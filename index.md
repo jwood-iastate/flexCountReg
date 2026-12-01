@@ -783,6 +783,8 @@ The vignettes cover the main workflows. Start with
   [`vignette("temporal-instability", package = "flexCountReg")`](https://jwood-iastate.github.io/flexCountReg/articles/temporal-instability.md)
 - Understanding zeros, hurdles and the sampling process:
   [`vignette("zeros-hurdles-and-sampling", package = "flexCountReg")`](https://jwood-iastate.github.io/flexCountReg/articles/zeros-hurdles-and-sampling.md)
+- Testing for excess zeros (and why not the Vuong test):
+  [`vignette("testing-for-excess-zeros", package = "flexCountReg")`](https://jwood-iastate.github.io/flexCountReg/articles/testing-for-excess-zeros.md)
 - Underreporting: observed counts, true counts and identification:
   [`vignette("underreporting-and-identification", package = "flexCountReg")`](https://jwood-iastate.github.io/flexCountReg/articles/underreporting-and-identification.md)
 - Random parameters and panel models:

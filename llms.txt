@@ -783,6 +783,8 @@ The vignettes cover the main workflows. Start with
   [`vignette("temporal-instability", package = "flexCountReg")`](https://jwood-iastate.github.io/flexCountReg/articles/temporal-instability.md)
 - Understanding zeros, hurdles and the sampling process:
   [`vignette("zeros-hurdles-and-sampling", package = "flexCountReg")`](https://jwood-iastate.github.io/flexCountReg/articles/zeros-hurdles-and-sampling.md)
+- Testing for excess zeros (and why not the Vuong test):
+  [`vignette("testing-for-excess-zeros", package = "flexCountReg")`](https://jwood-iastate.github.io/flexCountReg/articles/testing-for-excess-zeros.md)
 - Underreporting: observed counts, true counts and identification:
   [`vignette("underreporting-and-identification", package = "flexCountReg")`](https://jwood-iastate.github.io/flexCountReg/articles/underreporting-and-identification.md)
 - Random parameters and panel models:
@@ -977,6 +979,10 @@ Mixtures of count distributions and latent-class count regression.
 
 - [`regCompTest()`](https://jwood-iastate.github.io/flexCountReg/reference/regCompTest.md)
   : Compare Regression Models with Likelihood Ratio Test, AIC, and BIC
+- [`bootstrap_lrtest()`](https://jwood-iastate.github.io/flexCountReg/reference/bootstrap_lrtest.md)
+  : Parametric bootstrap likelihood-ratio test for nested count models
+- [`zero_test()`](https://jwood-iastate.github.io/flexCountReg/reference/zero_test.md)
+  : Test whether a fitted model reproduces the number of zeros
 - [`regCompTable()`](https://jwood-iastate.github.io/flexCountReg/reference/regCompTable.md)
   : Create a Table Comparing Regression Models with AIC, BIC, and
   McFadden's Pseudo-R-Squared
@@ -1196,6 +1202,8 @@ in any of the models.
   instability](https://jwood-iastate.github.io/flexCountReg/articles/temporal-instability.md):
 - [Understanding zeros, hurdles and the sampling
   process](https://jwood-iastate.github.io/flexCountReg/articles/zeros-hurdles-and-sampling.md):
+- [Testing for excess zeros (and why not the Vuong
+  test)](https://jwood-iastate.github.io/flexCountReg/articles/testing-for-excess-zeros.md):
 - [Underreporting: observed counts, true counts and
   identification](https://jwood-iastate.github.io/flexCountReg/articles/underreporting-and-identification.md):
 - [Random parameters and panel

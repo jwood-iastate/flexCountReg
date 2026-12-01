@@ -257,12 +257,22 @@ the fit, not proof of a particular mechanism.
 
 The NB2 model is the zero-inflated NB2 model with \\\pi = 0\\, which is
 on the boundary of the parameter space (an intercept of \\-\infty\\ on
-the logit scale), so the usual likelihood-ratio test does not apply and
-flexCountReg does not report one. Compare such models with AIC or BIC on
-the same rows, or on held-out data
-([`vignette("predictive-validation", package = "flexCountReg")`](https://jwood-iastate.github.io/flexCountReg/articles/predictive-validation.md)).
-When a zero-model probability is estimated near 0 or 1, its Wald
-standard errors are unreliable, as the `NA` above shows.
+the logit scale), so the usual chi-square likelihood-ratio test does not
+apply. For a *constant* zero-inflation probability
+(`zero_formula = ~ 1`),
+[`regCompTest()`](https://jwood-iastate.github.io/flexCountReg/reference/regCompTest.md)
+reports the boundary-corrected test, a 50:50 mixture of \\\chi^2_0\\ and
+\\\chi^2_1\\. The `zinb` model here has covariates in its zero model,
+whose slopes are not identified when \\\pi = 0\\, so its comparison with
+NB2 has no closed-form test, and neither does the hurdle model’s (NB2 is
+not a parameter restriction of a hurdle model). Compare those models
+with AIC or BIC on the same rows, or on held-out data
+([`vignette("predictive-validation", package = "flexCountReg")`](https://jwood-iastate.github.io/flexCountReg/articles/predictive-validation.md)),
+or with the parametric bootstrap of
+[`bootstrap_lrtest()`](https://jwood-iastate.github.io/flexCountReg/reference/bootstrap_lrtest.md),
+which covers the zero model with covariates. When a zero-model
+probability is estimated near 0 or 1, its Wald standard errors are
+unreliable, as the `NA` above shows.
 
 ## A zero-truncated sample is a different problem
 
@@ -282,6 +292,11 @@ estimator.
 The simulation uses `set.seed(12)`; the bioChemists data come from the
 pscl package.
 
+- [`vignette("testing-for-excess-zeros", package = "flexCountReg")`](https://jwood-iastate.github.io/flexCountReg/articles/testing-for-excess-zeros.md)
+  tests whether a fitted model reproduces the zeros
+  ([`zero_test()`](https://jwood-iastate.github.io/flexCountReg/reference/zero_test.md))
+  and whether a zero component improves the fit by more than chance, and
+  explains why flexCountReg has no Vuong test.
 - [`vignette("diagnosing-count-models", package = "flexCountReg")`](https://jwood-iastate.github.io/flexCountReg/articles/diagnosing-count-models.md)
   shows calibration checks for zeros and large counts.
 - [`vignette("choosing-a-count-distribution", package = "flexCountReg")`](https://jwood-iastate.github.io/flexCountReg/articles/choosing-a-count-distribution.md)

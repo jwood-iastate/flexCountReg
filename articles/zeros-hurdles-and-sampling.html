@@ -356,12 +356,20 @@ the fit, not proof of a particular mechanism.</p>
 </h3>
 <p>The NB2 model is the zero-inflated NB2 model with <span class="math inline">\(\pi = 0\)</span>, which is on the boundary of the
 parameter space (an intercept of <span class="math inline">\(-\infty\)</span> on the logit scale), so the usual
-likelihood-ratio test does not apply and flexCountReg does not report
-one. Compare such models with AIC or BIC on the same rows, or on
-held-out data
-(<code><a href="../articles/predictive-validation.html">vignette("predictive-validation", package = "flexCountReg")</a></code>).
-When a zero-model probability is estimated near 0 or 1, its Wald
-standard errors are unreliable, as the <code>NA</code> above shows.</p>
+chi-square likelihood-ratio test does not apply. For a <em>constant</em>
+zero-inflation probability (<code>zero_formula = ~ 1</code>),
+<code><a href="../reference/regCompTest.html">regCompTest()</a></code> reports the boundary-corrected test, a 50:50
+mixture of <span class="math inline">\(\chi^2_0\)</span> and <span class="math inline">\(\chi^2_1\)</span>. The <code>zinb</code> model
+here has covariates in its zero model, whose slopes are not identified
+when <span class="math inline">\(\pi = 0\)</span>, so its comparison
+with NB2 has no closed-form test, and neither does the hurdle model’s
+(NB2 is not a parameter restriction of a hurdle model). Compare those
+models with AIC or BIC on the same rows, or on held-out data
+(<code><a href="../articles/predictive-validation.html">vignette("predictive-validation", package = "flexCountReg")</a></code>),
+or with the parametric bootstrap of <code><a href="../reference/bootstrap_lrtest.html">bootstrap_lrtest()</a></code>,
+which covers the zero model with covariates. When a zero-model
+probability is estimated near 0 or 1, its Wald standard errors are
+unreliable, as the <code>NA</code> above shows.</p>
 </div>
 </div>
 <div class="section level2">
@@ -385,6 +393,12 @@ estimator.</p>
 <p>The simulation uses <code>set.seed(12)</code>; the bioChemists data
 come from the pscl package.</p>
 <ul>
+<li>
+<code><a href="../articles/testing-for-excess-zeros.html">vignette("testing-for-excess-zeros", package = "flexCountReg")</a></code>
+tests whether a fitted model reproduces the zeros
+(<code><a href="../reference/zero_test.html">zero_test()</a></code>) and whether a zero component improves the fit
+by more than chance, and explains why flexCountReg has no Vuong
+test.</li>
 <li>
 <code><a href="../articles/diagnosing-count-models.html">vignette("diagnosing-count-models", package = "flexCountReg")</a></code>
 shows calibration checks for zeros and large counts.</li>

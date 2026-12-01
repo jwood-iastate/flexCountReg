@@ -41,6 +41,14 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.2" id="flexcountreg-012-development">flexCountReg 0.1.2 (development)<a class="anchor" aria-label="anchor" href="#flexcountreg-012-development"></a></h2>
 <div class="section level3">
+<h3 id="tests-for-excess-zeros-0-1-2">Tests for excess zeros<a class="anchor" aria-label="anchor" href="#tests-for-excess-zeros-0-1-2"></a></h3>
+<ul><li>New <code><a href="../reference/zero_test.html">zero_test()</a></code>: exact Poisson-binomial or parametric bootstrap test of zero modification (or of any count value) for any <code><a href="../reference/countreg.html">countreg()</a></code> model. It compares the observed number of zeros with the number expected under the fitted model and needs no zero-inflated fit. The exact version handles integer frequency weights and switches to a normal approximation above <code>exact_max_n</code> observations; the bootstrap refits the model to each simulated dataset.</li>
+<li>New <code><a href="../reference/bootstrap_lrtest.html">bootstrap_lrtest()</a></code>: parametric bootstrap likelihood-ratio test for nested <code><a href="../reference/countreg.html">countreg()</a></code> fits, for comparisons without a valid chi-square reference distribution (such as a zero-inflation model with covariates). The larger model is refitted from two starts in each replicate.</li>
+<li>
+<code><a href="../reference/regCompTest.html">regCompTest()</a></code> now reports a boundary-corrected LR test (50:50 mixture of chi-square(0) and chi-square(1)) when the larger model adds a constant zero-inflation component, and explains why no test is reported for zero models with covariates, hurdle models or two boundary restrictions. The single-model workflow is unchanged.</li>
+<li>New vignette <code>testing-for-excess-zeros</code>: why the Vuong test is not valid for a model and its zero-inflated counterpart, and how to use the tests above.</li>
+</ul></div>
+<div class="section level3">
 <h3 id="count-probabilities-and-intervals-for-every-estimator-0-1-2">Count probabilities and intervals for every estimator<a class="anchor" aria-label="anchor" href="#count-probabilities-and-intervals-for-every-estimator-0-1-2"></a></h3>
 <ul><li>
 <code>predict(type = "prob")</code> takes <code>counts</code>, the counts to evaluate (such as <code>0:10</code>, <code>5:8</code> or <code>c(0, 1, 10)</code>), besides <code>max_count</code> (short for <code>0:max_count</code>). Only those counts are evaluated. <code>underflow = TRUE</code> adds the probability below the smallest count, as <code>overflow = TRUE</code> does above the largest. <code>counts</code> also works for <code><a href="../reference/countreg_mv.html">countreg_mv()</a></code> (<code>"prob"</code> and <code>"conditional"</code>) and the finite mixtures.</li>

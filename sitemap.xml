@@ -24,6 +24,7 @@
 <url><loc>https://jwood-iastate.github.io/flexCountReg/articles/simulation-studies.html</loc></url>
 <url><loc>https://jwood-iastate.github.io/flexCountReg/articles/smooth-effects.html</loc></url>
 <url><loc>https://jwood-iastate.github.io/flexCountReg/articles/temporal-instability.html</loc></url>
+<url><loc>https://jwood-iastate.github.io/flexCountReg/articles/testing-for-excess-zeros.html</loc></url>
 <url><loc>https://jwood-iastate.github.io/flexCountReg/articles/tidymodels.html</loc></url>
 <url><loc>https://jwood-iastate.github.io/flexCountReg/articles/total-allocation-models.html</loc></url>
 <url><loc>https://jwood-iastate.github.io/flexCountReg/articles/underreporting-and-identification.html</loc></url>
@@ -56,6 +57,7 @@
 <url><loc>https://jwood-iastate.github.io/flexCountReg/reference/SichelDistribution.html</loc></url>
 <url><loc>https://jwood-iastate.github.io/flexCountReg/reference/Triangular.html</loc></url>
 <url><loc>https://jwood-iastate.github.io/flexCountReg/reference/abalone_rings.html</loc></url>
+<url><loc>https://jwood-iastate.github.io/flexCountReg/reference/bootstrap_lrtest.html</loc></url>
 <url><loc>https://jwood-iastate.github.io/flexCountReg/reference/calibration_by.html</loc></url>
 <url><loc>https://jwood-iastate.github.io/flexCountReg/reference/check_count_family.html</loc></url>
 <url><loc>https://jwood-iastate.github.io/flexCountReg/reference/component_probs.html</loc></url>
@@ -126,5 +128,6 @@
 <url><loc>https://jwood-iastate.github.io/flexCountReg/reference/update.flexCountReg.html</loc></url>
 <url><loc>https://jwood-iastate.github.io/flexCountReg/reference/vcov.flexCountReg.html</loc></url>
 <url><loc>https://jwood-iastate.github.io/flexCountReg/reference/washington_roads.html</loc></url>
+<url><loc>https://jwood-iastate.github.io/flexCountReg/reference/zero_test.html</loc></url>
 </urlset>
 

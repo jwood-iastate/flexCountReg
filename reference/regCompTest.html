@@ -135,7 +135,25 @@ nested family (Poisson in NB1, NB2, PLN, PIG1, PIG2, PIG, GP1, GP2 and
 COM; NB1 and NB2 in NBP; PL in PLG and PLL). When the restriction puts
 one parameter on the boundary of its space (e.g. Poisson in NB2), the
 p-value uses a 50:50 mixture of chi-square distributions with df - 1 and
-df degrees of freedom. Two fitted models must use the same observations,
+df degrees of freedom (Self and Liang, 1987).</p>
+<p>When two fitted models are compared, the larger model may also add a
+constant zero-inflation component (<code>zero_formula = ~ 1</code>,
+<code>zero_type = "inflated"</code>) to a model without one, e.g. NB2 against
+zero-inflated NB2. The zero-inflation probability 0 is then on the
+boundary, and the same mixture is used (for df = 1,
+\(\tfrac12\chi^2_0 + \tfrac12\chi^2_1\), half the chi-square(1) tail),
+provided everything else is nested with no other boundary restriction.
+No LR test is reported, with the reason, when the zero model has
+covariates (its slopes are not identified when the zero-inflation
+probability is 0; use <code><a href="bootstrap_lrtest.html">bootstrap_lrtest</a></code>), when the larger
+model is a hurdle model (not a parameter restriction of the count model;
+compare with AIC/BIC or held-out log scores), or when the comparison also
+restricts a family parameter to its boundary, as Poisson against
+zero-inflated NB2 does (two parameters on the boundary; use
+<code><a href="bootstrap_lrtest.html">bootstrap_lrtest</a></code>). The single-model workflow does not
+apply this rule: its base model never has a zero component, and a model
+with one is not tested against it.</p>
+<p>Two fitted models must use the same observations,
 outcome, offsets and weights. Otherwise the LR statistic and p-value are
 <code>NA</code> (<code>LR_type</code> gives the kind of restriction); AIC and BIC are
 always reported.</p>
@@ -158,14 +176,28 @@ models must be fit to the same observations (an error is raised otherwise)
 and should be nested; a warning is given when the restricted model has the
 higher log-likelihood (a sign that the models are not nested or that one
 did not converge), and no LR test is reported when they have the same
-number of parameters. The LR test assumes the restricted model is in the
-interior of the parameter space; when it is on the boundary (for example
-Poisson within NB2), the p-value is conservative.</p>
+number of parameters. When the restricted model is on the boundary of
+the larger model's parameter space (for example Poisson within NB2, or
+NB2 within zero-inflated NB2 with a constant zero-inflation
+probability), the p-value uses the chi-square mixture described above.</p>
 <p>The Likelihood-Ratio test is computed as
 $$LR = 2 (LL_{comparison} - LL_{base})$$
 and is chi-squared with degrees of freedom equal to the difference in the
 number of parameters. AIC and BIC are those of <code><a href="https://rdrr.io/r/stats/AIC.html" class="external-link">AIC()</a></code> and
 <code><a href="https://rdrr.io/r/stats/AIC.html" class="external-link">BIC()</a></code>; for panel models, BIC uses the number of panels.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
+    <p>Self, S. G. and Liang, K.-Y. (1987). Asymptotic properties of maximum
+likelihood estimators and likelihood ratio tests under nonstandard
+conditions. <em>Journal of the American Statistical Association</em>,
+82(398), 605-610. <a href="https://doi.org/10.1080/01621459.1987.10478472" class="external-link">doi:10.1080/01621459.1987.10478472</a></p>
+    </div>
+    <div class="section level2">
+    <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
+    <div class="dont-index"><p><code><a href="bootstrap_lrtest.html">bootstrap_lrtest</a></code> for a parametric bootstrap LR
+test, <code><a href="zero_test.html">zero_test</a></code> to check a model's zeros,
+<code><a href="regCompTable.html">regCompTable</a></code>.</p></div>
     </div>
 
     <div class="section level2">

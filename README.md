@@ -455,10 +455,6 @@ Checking the CURE plot:
 
 ``` r
 cureplot(gen.nb2, indvar = "lnaadt")
-#> Warning: Removed 1 row containing missing values or values outside the scale range
-#> (`geom_line()`).
-#> Removed 1 row containing missing values or values outside the scale range
-#> (`geom_line()`).
 ```
 
 <img src="man/figures/README-cureplot-initial-1.png" alt="" width="100%" />
@@ -477,7 +473,7 @@ summary(gen.nb2)
 #>     family = "NB2", dis_param_formula_1 = ~lnlength, method = "BFGS")
 #> 
 #> Model: countreg | family: NB2 | optimizer: BFGS
-#> Iterations: 50 
+#> Iterations: 51 
 #> Convergence: successful convergence 
 #> 
 #> Coefficients (standard errors: Hessian-based):
@@ -497,10 +493,6 @@ summary(gen.nb2)
 #> Log-likelihood: -1061.914 | AIC: 2141.828 | BIC: 2189.653 
 #> N: 1501
 cureplot(gen.nb2, indvar = "lnaadt")
-#> Warning: Removed 1 row containing missing values or values outside the scale range
-#> (`geom_line()`).
-#> Removed 1 row containing missing values or values outside the scale range
-#> (`geom_line()`).
 ```
 
 <img src="man/figures/README-cureplot-updt-1.png" alt="" width="100%" />
@@ -610,10 +602,10 @@ tidy(zip)
 #> # A tibble: 5 × 6
 #>   term             component estimate std.error statistic  p.value
 #>   <chr>            <chr>        <dbl>     <dbl>     <dbl>    <dbl>
-#> 1 (Intercept)      mean        -8.64      1.18     -7.32  2.44e-13
-#> 2 lnaadt           mean         0.976     0.136     7.20  6.00e-13
+#> 1 (Intercept)      mean        -8.64      1.18     -7.32  2.43e-13
+#> 2 lnaadt           mean         0.976     0.136     7.20  5.98e-13
 #> 3 lnlength         mean         1.53      0.212     7.21  5.47e-13
-#> 4 Zero:(Intercept) zero        -0.116     0.478    -0.242 8.09e- 1
+#> 4 Zero:(Intercept) zero        -0.116     0.478    -0.243 8.08e- 1
 #> 5 Zero:speed50     zero         1.51      0.477     3.17  1.55e- 3
 rbind(Poisson = glance(update(zip, zero_formula = NULL)),
       ZIP = glance(zip))[, c("logLik", "AIC", "BIC")]

@@ -1,4 +1,4 @@
-# flexCountReg 0.1.2 (development)
+# flexCountReg 1.0.0
 
 ## Tests for excess zeros
 
@@ -196,16 +196,8 @@ each with a regression test.
 
 * `countreg()` uses bootstrap standard errors when `bootstraps` is given
   without `stderr`, as the other estimators do.
-* `countreg_alloc()`: an offset in `alloc_formula` or `threshold_formula`
-  is an error (it was dropped); `alloc_formula = ~ 0 + f` with an ordered
-  link is coded with contrasts; `predict(random = "posterior")` without
-  random parameters is an error instead of a marginal prediction.
 * Moments of user-defined families without a `variance` function no
   longer take minutes for PMFs that do not sum to exactly 1.
-* Documentation: `countreg_fe()` clustered standard errors equal fixest's
-  when `vcov = ~ group` is given (fixest 0.13 defaults to iid); the
-  `shared` error message of the mixtures lists `rpar`; mixture
-  history/posterior conditioning updates only the class probabilities.
 
 ## Total-plus-allocation models
 
@@ -892,21 +884,16 @@ each with a regression test.
 
 ## Vignettes
 
-* Seventeen vignettes, grouped on the package website as Start here,
+* Twenty six vignettes, grouped on the package website as Start here,
   Diagnose and interpret, Model structure, Finite mixtures and latent
-  classes, Predict and validate, and Advanced. New (besides the two
-  finite-mixture vignettes above): getting started; data, exposure and weights; diagnosing
-  count models; predictions, marginal effects and elasticities; modeling
-  distribution parameters; zeros, hurdles and sampling; underreporting and
-  identification; predictive validation; prediction for panel data;
-  numerical reliability; simulation studies; and adding a count
-  distribution (for contributors). The three earlier vignettes are revised.
+  classes, Predict and validate, and Advanced. All are new.
 * `inst/validation/simulation-studies/count-regression-study.R` is a
   parameterized simulation study (Poisson, NB2 and a negative multinomial
   panel) with one random-number stream per replicate; its summary and
   settings are saved alongside it. The per-replicate results of this study
   and of the interval coverage study are kept in the source repository but
   left out of the package build.
+  
 ## New data
 
 * `abalone_rings`: shell-ring counts and measurements of 4,177 abalone from
@@ -926,10 +913,11 @@ each with a regression test.
   underreporting, random-parameter and heterogeneity parameters), with
   `conf.int` and `exponentiate` (incidence rate ratios for the mean model).
   `tidy()` now works for every estimator. broom is no longer a dependency.
-* New `count_reg()` parsnip model with a `"flexCountReg"` engine, registered
-  when parsnip is loaded (parsnip is suggested, not required). The count
-  `family` is a main argument and can be tuned with `count_family()` (a
-  dials parameter). Case weights are passed as frequency weights.
+* New `count_reg()` parsnip model with a `"flexCountReg"` and other engines, 
+  registered when parsnip is loaded (parsnip is suggested, not required).
+   The count `family` is a main argument and can be tuned with 
+  `count_family()` (a dials parameter). Case weights are passed as
+  frequency weights.
 * `predict()` accepts `new_data` (the tidymodels name) as well as `newdata`.
 * Standard errors are `NA` (instead of 0) when the estimated variance is
   negative, which happens for weakly identified parameters. `regCompTable()`
@@ -1100,7 +1088,6 @@ each with a regression test.
   asymptotic expansion (accurate to about 1e-10 there), so the cost no
   longer grows with the order. A bootstrap refit that took 12 seconds now
   takes 0.2 seconds.
-
 * `dpinvgaus()`, `ppinvgaus()` and the PIG1/PIG2 families: P(0) was
   computed as `exp(mu / eta * (1 - sqrt(1 + 2 * eta)))`, which cancels as
   eta -> 0 (at eta = 1e-16 the Type 1 PMF summed to 20, and
@@ -1127,7 +1114,6 @@ each with a regression test.
   wrapper's internal objects; other messages are kept. The documentation
   of `n_resamples` now says that the red reference limits are drawn
   whatever its value (they were described as "no bands" at 0).
-
 * `countreg()`: offsets given with `offset()` in the formula are now used in
   estimation and prediction.
 * `countreg()`: bootstrapped standard errors are matched to parameters by name.
@@ -1258,8 +1244,6 @@ Changed results are marked **(changed)**.
 * Documentation: the PGE equations use one rate convention and explain why
   the rate cancels; fitted objects carry a schema version
   (`model$fcr_schema`).
-
-
 * PGE and PW: with the mean parameterization, the scale of the mixing
   distribution cancels out of the likelihood, so it was not identified (the
   PMF is identical for every scale). These families now estimate only the
@@ -1379,6 +1363,7 @@ Changed results are marked **(changed)**.
   slowest stochastic tests are skipped on CRAN.
 * The minimum R version is now 4.5.0, because the current CRAN release of
   the gsl package (an import) requires it.
+  
 ## Bug fixes (distribution functions and inputs)
 
 * `pcom()` ignored `lower.tail` and `log.p`. Both tails are now summed
@@ -1429,18 +1414,12 @@ Changed results are marked **(changed)**.
   (`template: math-rendering: mathjax`). The equations of help pages
   (`\eqn{}`, `\deqn{}`) and articles were shown as raw LaTeX, for example
   in `?countreg_mix`.
-
 * The package description (DESCRIPTION) now summarizes the current
-  scope: the 28 count families and their distribution functions,
+  scope: the count families and their distribution functions,
   distribution-parameter, zero, underreporting, random-parameter,
   random-effects and finite-mixture models, the prediction, interval,
   effect and diagnostic tools, and references for latent-class
   regression, randomized quantile residuals and rootograms.
-* Corrected the parameter
-  table in `?countreg` (PGE, Sichel), the Poisson-Lindley-Lognormal mean and
-  parameter descriptions, the RENB density, the Sichel reference (Zou, Lord
-  and Zhang, 2012) and several typos. `?countreg` no longer claims that an LR
-  test is printed; see `regCompTest()`.
 * `?countreg_rp` documents each random-parameter distribution's scale, the
   heterogeneity specification and the lognormal caveat.
 * `?renb` states that the marginal variance exists only for a > 2 (it is
@@ -1463,7 +1442,6 @@ Changed results are marked **(changed)**.
   the hard dependencies installed) and a grouped pkgdown reference index.
   Removed the commented-out `tests/testthat/test-all.R` and a duplicated
   test.
-
 * The `poilog` engine is checked with `rlang::check_installed()`.
 * `msg1` and `.dpge_one` are no longer exported. The hand-maintained
   `Collate` field is removed.
@@ -1490,7 +1468,6 @@ Changed results are marked **(changed)**.
   standard errors.
 * Internally, each count family is defined once in a family registry
   (`R/families.R`), which makes adding a family a one-file change.
-
 * `predict(method = "Individual")` (alias `"EB"`) for `countreg_rp()` models
   now computes Empirical Bayes observation-specific predictions following
   Wood and Gayah (2025), weighting each draw by the likelihood of the unit's

@@ -33,7 +33,7 @@
 
     <a class="navbar-brand me-2" href="index.html">flexCountReg</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -382,11 +382,7 @@
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span><span class="va">oldpar</span><span class="op">)</span></span></code></pre></div>
 <p>Checking the CURE plot:</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="reference/cureplot.html">cureplot</a></span><span class="op">(</span><span class="va">gen.nb2</span>, indvar <span class="op">=</span> <span class="st">"lnaadt"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning: Removed 1 row containing missing values or values outside the scale range</span></span>
-<span><span class="co">#&gt; (`geom_line()`).</span></span>
-<span><span class="co">#&gt; Removed 1 row containing missing values or values outside the scale range</span></span>
-<span><span class="co">#&gt; (`geom_line()`).</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="reference/cureplot.html">cureplot</a></span><span class="op">(</span><span class="va">gen.nb2</span>, indvar <span class="op">=</span> <span class="st">"lnaadt"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="reference/figures/README-cureplot-initial-1.png" alt="" width="100%"></p>
 <p>Modifying the model:</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
@@ -401,7 +397,7 @@
 <span><span class="co">#&gt;     family = "NB2", dis_param_formula_1 = ~lnlength, method = "BFGS")</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Model: countreg | family: NB2 | optimizer: BFGS</span></span>
-<span><span class="co">#&gt; Iterations: 50 </span></span>
+<span><span class="co">#&gt; Iterations: 51 </span></span>
 <span><span class="co">#&gt; Convergence: successful convergence </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Coefficients (standard errors: Hessian-based):</span></span>
@@ -420,11 +416,7 @@
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Log-likelihood: -1061.914 | AIC: 2141.828 | BIC: 2189.653 </span></span>
 <span><span class="co">#&gt; N: 1501</span></span>
-<span><span class="fu"><a href="reference/cureplot.html">cureplot</a></span><span class="op">(</span><span class="va">gen.nb2</span>, indvar <span class="op">=</span> <span class="st">"lnaadt"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning: Removed 1 row containing missing values or values outside the scale range</span></span>
-<span><span class="co">#&gt; (`geom_line()`).</span></span>
-<span><span class="co">#&gt; Removed 1 row containing missing values or values outside the scale range</span></span>
-<span><span class="co">#&gt; (`geom_line()`).</span></span></code></pre></div>
+<span><span class="fu"><a href="reference/cureplot.html">cureplot</a></span><span class="op">(</span><span class="va">gen.nb2</span>, indvar <span class="op">=</span> <span class="st">"lnaadt"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="reference/figures/README-cureplot-updt-1.png" alt="" width="100%"></p>
 <p>Estimating another model (NB-P), without the interaction:</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
@@ -504,10 +496,10 @@
 <span><span class="co">#&gt; # A tibble: 5 × 6</span></span>
 <span><span class="co">#&gt;   term             component estimate std.error statistic  p.value</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;            &lt;chr&gt;        &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 (Intercept)      mean        -8.64      1.18     -7.32  2.44e-13</span></span>
-<span><span class="co">#&gt; 2 lnaadt           mean         0.976     0.136     7.20  6.00e-13</span></span>
+<span><span class="co">#&gt; 1 (Intercept)      mean        -8.64      1.18     -7.32  2.43e-13</span></span>
+<span><span class="co">#&gt; 2 lnaadt           mean         0.976     0.136     7.20  5.98e-13</span></span>
 <span><span class="co">#&gt; 3 lnlength         mean         1.53      0.212     7.21  5.47e-13</span></span>
-<span><span class="co">#&gt; 4 Zero:(Intercept) zero        -0.116     0.478    -0.242 8.09e- 1</span></span>
+<span><span class="co">#&gt; 4 Zero:(Intercept) zero        -0.116     0.478    -0.243 8.08e- 1</span></span>
 <span><span class="co">#&gt; 5 Zero:speed50     zero         1.51      0.477     3.17  1.55e- 3</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span>Poisson <span class="op">=</span> <span class="fu"><a href="https://generics.r-lib.org/reference/glance.html" class="external-link">glance</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/update.html" class="external-link">update</a></span><span class="op">(</span><span class="va">zip</span>, zero_formula <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>      ZIP <span class="op">=</span> <span class="fu"><a href="https://generics.r-lib.org/reference/glance.html" class="external-link">glance</a></span><span class="op">(</span><span class="va">zip</span><span class="op">)</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"logLik"</span>, <span class="st">"AIC"</span>, <span class="st">"BIC"</span><span class="op">)</span><span class="op">]</span></span>

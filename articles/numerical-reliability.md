@@ -422,7 +422,7 @@ c(R = R.version.string,
   flexCountReg = as.character(utils::packageVersion("flexCountReg")),
   maxLik = as.character(utils::packageVersion("maxLik")))
 #>                              R                   flexCountReg 
-#> "R version 4.6.2 (2026-10-29)"                        "0.1.2" 
+#> "R version 4.6.2 (2026-10-29)"                        "1.0.0" 
 #>                         maxLik 
 #>                       "1.6.10"
 ```

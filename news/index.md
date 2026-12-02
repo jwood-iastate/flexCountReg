@@ -1,6 +1,6 @@
 # Changelog
 
-## flexCountReg 0.1.2 (development)
+## flexCountReg 1.0.0
 
 ### Tests for excess zeros
 
@@ -310,19 +310,8 @@ each with a regression test.
 - [`countreg()`](https://jwood-iastate.github.io/flexCountReg/reference/countreg.md)
   uses bootstrap standard errors when `bootstraps` is given without
   `stderr`, as the other estimators do.
-- [`countreg_alloc()`](https://jwood-iastate.github.io/flexCountReg/reference/countreg_alloc.md):
-  an offset in `alloc_formula` or `threshold_formula` is an error (it
-  was dropped); `alloc_formula = ~ 0 + f` with an ordered link is coded
-  with contrasts; `predict(random = "posterior")` without random
-  parameters is an error instead of a marginal prediction.
 - Moments of user-defined families without a `variance` function no
   longer take minutes for PMFs that do not sum to exactly 1.
-- Documentation:
-  [`countreg_fe()`](https://jwood-iastate.github.io/flexCountReg/reference/countreg_fe.md)
-  clustered standard errors equal fixest’s when `vcov = ~ group` is
-  given (fixest 0.13 defaults to iid); the `shared` error message of the
-  mixtures lists `rpar`; mixture history/posterior conditioning updates
-  only the class probabilities.
 
 ### Total-plus-allocation models
 
@@ -1249,30 +1238,23 @@ each with a regression test.
 
 ### Vignettes
 
-- Seventeen vignettes, grouped on the package website as Start here,
+- Twenty six vignettes, grouped on the package website as Start here,
   Diagnose and interpret, Model structure, Finite mixtures and latent
-  classes, Predict and validate, and Advanced. New (besides the two
-  finite-mixture vignettes above): getting started; data, exposure and
-  weights; diagnosing count models; predictions, marginal effects and
-  elasticities; modeling distribution parameters; zeros, hurdles and
-  sampling; underreporting and identification; predictive validation;
-  prediction for panel data; numerical reliability; simulation studies;
-  and adding a count distribution (for contributors). The three earlier
-  vignettes are revised.
-
+  classes, Predict and validate, and Advanced. All are new.
 - `inst/validation/simulation-studies/count-regression-study.R` is a
   parameterized simulation study (Poisson, NB2 and a negative
   multinomial panel) with one random-number stream per replicate; its
   summary and settings are saved alongside it. The per-replicate results
   of this study and of the interval coverage study are kept in the
-  source repository but left out of the package build. \## New data
+  source repository but left out of the package build.
+
+### New data
 
 - `abalone_rings`: shell-ring counts and measurements of 4,177 abalone
   from the UCI Machine Learning Repository (CC BY 4.0), a
   non-transportation example with conditionally underdispersed counts.
   The preparation script and source hashes are in `data-raw/` of the
   source repository; data terms are in the installed `DATA-LICENSES.md`.
-
 - `stream_salamanders`: repeated counts of seven stream salamander
   groups at 23 sites (Price et al., 2016; Dryad, CC0), prepared from the
   original deposit. Zero-heavy, overdispersed and grouped by site.
@@ -1293,9 +1275,9 @@ each with a regression test.
   works for every estimator. broom is no longer a dependency.
 - New
   [`count_reg()`](https://jwood-iastate.github.io/flexCountReg/reference/count_reg.md)
-  parsnip model with a `"flexCountReg"` engine, registered when parsnip
-  is loaded (parsnip is suggested, not required). The count `family` is
-  a main argument and can be tuned with
+  parsnip model with a `"flexCountReg"` and other engines, registered
+  when parsnip is loaded (parsnip is suggested, not required). The count
+  `family` is a main argument and can be tuned with
   [`count_family()`](https://jwood-iastate.github.io/flexCountReg/reference/count_family.md)
   (a dials parameter). Case weights are passed as frequency weights.
 - [`predict()`](https://rdrr.io/r/stats/predict.html) accepts `new_data`
@@ -1515,7 +1497,6 @@ each with a regression test.
   Orders above 100 now use the uniform asymptotic expansion (accurate to
   about 1e-10 there), so the cost no longer grows with the order. A
   bootstrap refit that took 12 seconds now takes 0.2 seconds.
-
 - [`dpinvgaus()`](https://jwood-iastate.github.io/flexCountReg/reference/PoissonInverseGaussian.md),
   [`ppinvgaus()`](https://jwood-iastate.github.io/flexCountReg/reference/PoissonInverseGaussian.md)
   and the PIG1/PIG2 families: P(0) was computed as
@@ -1525,7 +1506,6 @@ each with a regression test.
   report a positive log-likelihood. It is now
   `exp(-2 * mu / (1 + sqrt(1 + 2 * eta)))`, which tends to the Poisson
   value.
-
 - [`dsichel()`](https://jwood-iastate.github.io/flexCountReg/reference/SichelDistribution.md)
   returned -Inf where the log PMF is finite (for example
   `dsichel(500, 500, 1, 1, log = TRUE)`), and
@@ -1539,44 +1519,36 @@ each with a regression test.
   [`qsichel()`](https://jwood-iastate.github.io/flexCountReg/reference/SichelDistribution.md)
   evaluate the PMF in one recurrence sweep and search the support in
   doubling blocks.
-
 - The inverse-Gaussian draws behind
   [`rpinvgaus()`](https://jwood-iastate.github.io/flexCountReg/reference/PoissonInverseGaussian.md)
   cancelled to 0 for large dispersions; the root is now computed as m /
   (1 + t + sqrt(t (t + 2))).
-
 - [`dpoisweibull()`](https://jwood-iastate.github.io/flexCountReg/reference/PoissonWeibull.md)
   and friends with `mean_value` and `sd_value`: the shape was searched
   only in \[0.1, 5\], so small coefficients of variation were silently
   given shape 5 (SD 0.229 instead of 0.01 at mean 1). The shape is now
   solved from the coefficient of variation with an expanding bracket.
-
 - `regCompTable(coefs = FALSE)` printed the coefficients anyway, and an
   unnamed list of models gave a table without model columns (they are
   now named “Model 1”, “Model 2”, …).
-
 - [`cureplot()`](https://jwood-iastate.github.io/flexCountReg/reference/cureplot.md)
   no longer prints the cureplots messages “Covariate: indvar_values” and
   “CURE data frame was provided…”, which named the wrapper’s internal
   objects; other messages are kept. The documentation of `n_resamples`
   now says that the red reference limits are drawn whatever its value
   (they were described as “no bands” at 0).
-
 - [`countreg()`](https://jwood-iastate.github.io/flexCountReg/reference/countreg.md):
   offsets given with [`offset()`](https://rdrr.io/r/stats/offset.html)
   in the formula are now used in estimation and prediction.
-
 - [`countreg()`](https://jwood-iastate.github.io/flexCountReg/reference/countreg.md):
   bootstrapped standard errors are matched to parameters by name. They
   were previously sorted alphabetically and printed against the wrong
   coefficients. Failed bootstrap replicates are counted and reported.
-
 - [`countreg()`](https://jwood-iastate.github.io/flexCountReg/reference/countreg.md):
   all data (main formula, `dis_param_formula_1/2`,
   `underreport_formula`, offset and weights) are taken from one set of
   complete cases, so missing values no longer misalign rows. The number
   of removed rows is reported.
-
 - [`countreg()`](https://jwood-iastate.github.io/flexCountReg/reference/countreg.md):
   `stderr = "robust"` and `stderr = "boot"` now set the stored standard
   errors and covariance matrix (`$model$vcov`, `$model$vcov_type`),
@@ -1584,29 +1556,23 @@ each with a regression test.
   [`margEffTable()`](https://jwood-iastate.github.io/flexCountReg/reference/margEffTable.md)
   use. `stderr = "boot"` without `bootstraps` uses 200 replicates. The
   SE type is stored in `$model$stderr`.
-
 - [`countreg()`](https://jwood-iastate.github.io/flexCountReg/reference/countreg.md):
   parameter values where a distribution’s density fails no longer abort
   the fit; the likelihood returns `NA` so the optimizer steps back.
-
 - [`countreg()`](https://jwood-iastate.github.io/flexCountReg/reference/countreg.md):
   `start.vals` must have one value per parameter, and named values are
   matched by name. `$model$converged` is now set (with a warning when
   the optimizer does not report convergence).
-
 - [`predict()`](https://rdrr.io/r/stats/predict.html) returns one value
   per row of `newdata`, in order, with `NA` for rows with missing
   values, instead of recycling shorter vectors. Training factor levels
   and contrasts are used, so `newdata` can contain a subset of levels.
   Coefficients are matched by name.
-
 - [`predict()`](https://rdrr.io/r/stats/predict.html) sums multiple
   offset columns and uses formula offsets.
-
 - [`predict()`](https://rdrr.io/r/stats/predict.html) for PLL models now
   includes the exp(sigma^2 / 2) lognormal mean factor, as it already did
   for PLN.
-
 - [`countreg_rp()`](https://jwood-iastate.github.io/flexCountReg/reference/countreg_rp.md)
   now stores its offset, so
   [`predict()`](https://rdrr.io/r/stats/predict.html) uses it. Simulated
@@ -1673,7 +1639,6 @@ Changed results are marked **(changed)**.
   independent panels in the log-likelihood, the robust covariance, BIC
   and the bootstrap. Fits with weights equal fits to the expanded
   panels.
-
 - **Frequency-weight bootstrap (changed).** With `weights`, bootstrap
   standard errors now draw new frequencies from Multinomial(sum(w), w /
   sum(w)) and refit with them in place of the weights. This equals the
@@ -1681,12 +1646,10 @@ Changed results are marked **(changed)**.
   resampled with their original weights, which is a different and much
   more variable sampling scheme. Bootstrap standard errors need
   whole-number weights; use `stderr = "robust"` for other weights.
-
 - **Bootstrap acceptance.** A replicate counts only if its refit reports
   convergence (unknown convergence is a failure), has exactly the
   expected coefficients and finite estimates. Failures are stored by
   reason in `model$boot_failures`.
-
 - **Likelihood-ratio tests.** Fits store evidence of their analysis
   sample (rows, response, weights, offsets, panels and the variables
   they use). An LR test between two models requires the same sample
@@ -1700,7 +1663,6 @@ Changed results are marked **(changed)**.
   [`regCompTest()`](https://jwood-iastate.github.io/flexCountReg/reference/regCompTest.md)
   is not nested in a model without an intercept. Objects from older
   versions get no LR test between fitted models (refit them).
-
 - **Mixture families (changed).** The PLN, PGE, PW and PLL probabilities
   are computed on the log scale by deterministic adaptive quadrature
   over the log of the mixing variable (`engine = "quadrature"`, the new
@@ -1715,14 +1677,12 @@ Changed results are marked **(changed)**.
   is a beta function) and with independent quadrature to about 1e-9, for
   counts up to 1e5. Fits are faster too. `engine = "halton"` keeps the
   earlier method, and objects without a stored engine predict as before.
-
 - **Moment existence.** Random-parameter predictions decide whether
   E\[exp(x beta)\] exists from the parameters alone, so `Simulated`
   predictions with lognormal parameters no longer need lamW. `Exact`
   uses log-scale MGFs and reports an overflow of a finite expectation as
   such. For lognormal parameters with x \< 0, `Exact` uses a Laplace
   approximation (documented as approximate).
-
 - **Distribution contracts.** Invalid parameters give `NaN` for that
   element, with one warning (base R’s convention), and missing
   parameters `NA`, at every `q` including `q < 0` and `q = Inf` (before,
@@ -1731,19 +1691,16 @@ Changed results are marked **(changed)**.
   no longer stop for an invalid element.
   [`plindley()`](https://jwood-iastate.github.io/flexCountReg/reference/Lindley.md)
   computes both tails directly.
-
 - **COM controls.** `find_lambda_cpp()` honors its tolerance (relative
   error of the mean) and iteration limit and reports non-convergence
   instead of accepting a collapsed bracket; `find_lambda_diag_cpp()`
   gives the residual, iterations and status. Unused controls of the
   internal moment functions were removed.
-
 - **[`renb()`](https://jwood-iastate.github.io/flexCountReg/reference/renb.md)**:
   the log-likelihood is computed as three stable differences of
   log-gamma functions. For large `a` and `b`, terms of size ~1e200
   canceled and the optimizer could report a positive log-likelihood of
   ~1e203 **(changed**, fits that hit this region**)**.
-
 - **[`renb()`](https://jwood-iastate.github.io/flexCountReg/reference/renb.md)
   standard errors (changed).**
   [`renb()`](https://jwood-iastate.github.io/flexCountReg/reference/renb.md)
@@ -1753,13 +1710,10 @@ Changed results are marked **(changed)**.
   `NaN` standard errors or delta-method marginal-effect standard errors,
   notably for `ln(a-1)` and `ln(b)`). Estimates are unchanged; standard
   errors can change.
-
 - `rpardists` values are checked before a single value is expanded.
-
 - Documentation: the PGE equations use one rate convention and explain
   why the rate cancels; fitted objects carry a schema version
   (`model$fcr_schema`).
-
 - PGE and PW: with the mean parameterization, the scale of the mixing
   distribution cancels out of the likelihood, so it was not identified
   (the PMF is identical for every scale). These families now estimate
@@ -1768,7 +1722,6 @@ Changed results are marked **(changed)**.
   made with earlier versions are unchanged. The
   [`dpge()`](https://jwood-iastate.github.io/flexCountReg/reference/PoissonGeneralizedExponential.md)/[`dpoisweibull()`](https://jwood-iastate.github.io/flexCountReg/reference/PoissonWeibull.md)
   families of functions keep their scale arguments.
-
 - Underreporting is binomial thinning of the true counts, and the model
   of the reported counts now matches it: for NB1 and PIG1 the reported
   counts’ dispersion is p \* alpha, and for NBP alpha \* p^(2 - P)
@@ -1778,14 +1731,12 @@ Changed results are marked **(changed)**.
   exact. GP1, GP2, COM and GW are not closed under thinning, so
   underreporting is now an error for them. This changes NB1, NBP and
   PIG1 underreporting estimates **(changed)**.
-
 - Underreporting identification: an intercept-only `underreport_formula`
   is an error (only exp(b0) \* p is identified), and
   [`countreg()`](https://jwood-iastate.github.io/flexCountReg/reference/countreg.md)
   warns when the reporting and count coefficients are nearly collinear
   (correlation above 0.99), which happens when reporting is separated
   from the count mean only by the curvature of the link function.
-
 - Likelihood-ratio tests are reported only for valid nesting.
   [`summary()`](https://rdrr.io/r/base/summary.html) no longer reports a
   test against Poisson for PL, PLG and PLL (which cannot reduce to
@@ -1800,12 +1751,10 @@ Changed results are marked **(changed)**.
   offsets and weights, returns `LR_type`, and gives no p-value (instead
   of 1) when the larger model has the lower log-likelihood. The README
   zero-inflation example now compares models by AIC and BIC.
-
 - Likelihoods use log-probabilities computed on the log scale (every
   family density has a `log` argument), so extreme counts keep finite
   log-likelihoods (log P(Y = 1000 \| mu = 1) = -5913 instead of log(0)).
   Rows or panels with zero weight contribute exactly 0.
-
 - The Conway-Maxwell-Poisson functions use the log normalizing constant
   (it overflowed for lambda = 1000, nu = 1, so
   `dcom(1000, lambda = 1000, nu = 1)` was 0 instead of 0.0126), one
@@ -1813,7 +1762,6 @@ Changed results are marked **(changed)**.
   from the normalized PMF, and a bracketed solver for the rate given the
   mean (accurate to about 1e-8, NaN with a warning when it fails,
   instead of silently returning an unconverged value).
-
 - Correlated random parameters with three or more parameters: the
   `Chol:` labels and the default starting values were built row by row
   while the Cholesky factor was filled column by column, so labels were
@@ -1822,13 +1770,11 @@ Changed results are marked **(changed)**.
   0.1 \* I. Labels, starting values, the likelihood and predictions now
   use one packing. Estimates and predictions of earlier fits were
   internally consistent; only their labels were wrong.
-
 - [`countreg_rp()`](https://jwood-iastate.github.io/flexCountReg/reference/countreg_rp.md)
   rejects a variable in both `formula` and `rpar_formula` when its
   random parameter is normal, uniform or triangular (only the sum of the
   fixed coefficient and the random mean is identified). Lognormal and
   gamma random parameters with a fixed shift are still allowed.
-
 - Auxiliary formulas (distribution parameters, underreporting, random
   parameters, heterogeneity) keep their trained terms, so data-dependent
   bases such as [`poly()`](https://rdrr.io/r/stats/poly.html),
@@ -1836,13 +1782,11 @@ Changed results are marked **(changed)**.
   [`scale()`](https://rdrr.io/r/base/scale.html) are evaluated with the
   training values at prediction time (a row is predicted the same alone
   or in any batch).
-
 - Bootstrapped standard errors use only replicates whose refit converged
   and gave finite estimates for every parameter (failed optimizations
   were counted as successes before). The warning about failed replicates
   gives the reasons, the counts are stored (`boot_failures`), and the
   covariance uses the accepted replicates only (not pairwise deletion).
-
 - Frequency weights now give the same results as expanding the data: the
   robust (sandwich) covariance uses sum(w s s’) instead of sum(w^2 s
   s’), and BIC uses the sum of the weights (of rows, or of panels in
@@ -1850,7 +1794,6 @@ Changed results are marked **(changed)**.
   [`countreg_rp()`](https://jwood-iastate.github.io/flexCountReg/reference/countreg_rp.md)
   weights that vary within a panel are an error (they were silently
   replaced by the first weight of the panel).
-
 - All count p-functions
   ([`pplind()`](https://jwood-iastate.github.io/flexCountReg/reference/PoissonLindley.md),
   [`ppinvgaus()`](https://jwood-iastate.github.io/flexCountReg/reference/PoissonInverseGaussian.md),
@@ -1868,14 +1811,12 @@ Changed results are marked **(changed)**.
   vector”), the upper tail and log scale follow, and zero-length input
   gives `numeric(0)`. Small upper tails are summed directly on the log
   scale instead of taken as 1 - CDF.
-
 - [`cureplot()`](https://jwood-iastate.github.io/flexCountReg/reference/cureplot.md)
   uses the rows used in estimation by default, builds the outcome,
   predictions and plotting variable with one mask of complete rows (they
   could be misaligned after missing values), errors for an unknown
   `indvar`, and passes `method` only to random-parameter and negative
   multinomial models (the default `NULL` uses the estimator’s default).
-
 - Input checks before optimization, shared by all estimators: the
   response must be finite, non-negative whole numbers (non-integer
   counts are now an error, not a warning); design matrices must be
@@ -1884,14 +1825,12 @@ Changed results are marked **(changed)**.
   value) and of full column rank (aliased columns are named); weights
   must be finite with a positive total; `start.vals` must be finite;
   `max.iters` and `ndraws` must be whole numbers.
-
 - Random-parameter predictions: Simulated predictions now report a
   nonexistent expected value (lognormal coefficient with positive x,
   gamma coefficient beyond its MGF domain) like Exact predictions,
   instead of a finite average of draws. `rp_mgf()` handles zero-scale
   lognormal and gamma coefficients exactly and computes uniform and
   triangular MGFs on the log scale.
-
 - [`countreg_rp()`](https://jwood-iastate.github.io/flexCountReg/reference/countreg_rp.md)
   has a `mix_draws` argument for the inner integration of the PLN, PGE,
   PLL and PW families (default `min(ndraws, 200)`), so the cost is
@@ -1899,10 +1838,8 @@ Changed results are marked **(changed)**.
   Halton draws are generated from a seed stored in the fit, so
   predictions reuse the estimation draws and leave the caller’s random
   numbers unchanged.
-
 - When fewer than 2 bootstrap replicates succeed, the fit is returned
   with NA standard errors and a warning, instead of an error.
-
 - Documentation now matches the implementation: the NB2 PMF uses size
   1/alpha (as the variance and the code do); the PLL regression mean is
   exp(X beta + sigma^2 / 2) with the corresponding variance; the PLL
@@ -1912,15 +1849,14 @@ Changed results are marked **(changed)**.
   describes an LR test against Poisson; the PGE integral is over the
   generalized-exponential distribution. Fitted objects record the
   package version that created them (`model$fcr_version`).
-
 - Packaging: `DESCRIPTION` has `BugReports` and the GitHub URL; a
   `CITATION` file and a contributor guide with a release checklist were
   added; CI also checks the minimum R version; the slowest stochastic
   tests are skipped on CRAN.
-
 - The minimum R version is now 4.5.0, because the current CRAN release
-  of the gsl package (an import) requires it. \## Bug fixes
-  (distribution functions and inputs)
+  of the gsl package (an import) requires it.
+
+### Bug fixes (distribution functions and inputs)
 
 - [`pcom()`](https://jwood-iastate.github.io/flexCountReg/reference/COMDistribution.md)
   ignored `lower.tail` and `log.p`. Both tails are now summed directly
@@ -1934,17 +1870,14 @@ Changed results are marked **(changed)**.
   [`qcom()`](https://jwood-iastate.github.io/flexCountReg/reference/COMDistribution.md)
   follows the base-R rule (length 1 or the length of the first argument;
   other lengths are an error).
-
 - [`dpoisweibull()`](https://jwood-iastate.github.io/flexCountReg/reference/PoissonWeibull.md)
   and friends used `lambda` inconsistently between the PMF and the mean;
   parameters given only partly now warn instead of failing.
-
 - The d/p/q functions of the Poisson-Lindley, Poisson-Lindley-Lognormal,
   Poisson-inverse-Gaussian, Poisson-inverse-gamma, Poisson-generalized-
   exponential, Sichel and inverse-gamma distributions return `NaN` (with
   one warning) for invalid parameters instead of failing, returning 0,
   or emitting extra warnings. Missing inputs give `NA`.
-
 - [`qsichel()`](https://jwood-iastate.github.io/flexCountReg/reference/SichelDistribution.md)
   returns `Inf` at p = 1 (it returned `NA` with a coercion warning) and
   `NaN` for p outside \[0, 1\] (it searched 10,000 counts).
@@ -1952,7 +1885,6 @@ Changed results are marked **(changed)**.
   and
   [`rinvgamma()`](https://jwood-iastate.github.io/flexCountReg/reference/invgamma.md)
   accept a vector `n` (its length is used, as in base R).
-
 - [`halton_dists()`](https://jwood-iastate.github.io/flexCountReg/reference/halton_dists.md)
   draws one dimension by default, uses the stated half-width for uniform
   draws (`mean +/- sdev`), and errors for an unknown distribution.
@@ -1961,31 +1893,25 @@ Changed results are marked **(changed)**.
   truncated normal draws, and errors for an unsupported distribution,
   `hdraws` with the wrong number of columns, or a Cholesky factor of the
   wrong size.
-
 - [`confint()`](https://rdrr.io/r/stats/confint.html),
   [`summary()`](https://rdrr.io/r/base/summary.html) and
   [`tidy()`](https://generics.r-lib.org/reference/tidy.html) work (with
   `NA` standard errors) when a model has no covariance matrix.
-
 - `bootstraps` is checked up front (a single number of at least 2)
   instead of failing after the model is fit.
-
 - Data preparation rejects infinite counts and non-numeric (e.g. factor)
   responses, expands `.` in formulas, and keeps the contrasts of factors
   in auxiliary formulas for prediction. Fitted objects store the
   expanded formulas, so bootstrap refits of models written with `.`
   work.
-
 - `method = "Nelder-Mead"` is accepted by every estimator as an alias of
   `"NM"`.
-
 - [`qplind()`](https://jwood-iastate.github.io/flexCountReg/reference/PoissonLindley.md)
   and
   [`qplindLnorm()`](https://jwood-iastate.github.io/flexCountReg/reference/PoissonLindleyLognormal.md)
   return `NA` for missing parameters instead of failing, and
   [`qplindLnorm()`](https://jwood-iastate.github.io/flexCountReg/reference/PoissonLindleyLognormal.md)/[`rplindLnorm()`](https://jwood-iastate.github.io/flexCountReg/reference/PoissonLindleyLognormal.md)
   accept `sigma = 0` (the Poisson-Lindley limit).
-
 - [`regCompTable()`](https://jwood-iastate.github.io/flexCountReg/reference/regCompTable.md)
   fits the baseline model only when the pseudo-R^2 is requested.
   [`tidy()`](https://generics.r-lib.org/reference/tidy.html) classifies
@@ -1999,31 +1925,18 @@ Changed results are marked **(changed)**.
   (`\eqn{}`, `\deqn{}`) and articles were shown as raw LaTeX, for
   example in
   [`?countreg_mix`](https://jwood-iastate.github.io/flexCountReg/reference/countreg_mix.md).
-
 - The package description (DESCRIPTION) now summarizes the current
-  scope: the 28 count families and their distribution functions,
+  scope: the count families and their distribution functions,
   distribution-parameter, zero, underreporting, random-parameter,
   random-effects and finite-mixture models, the prediction, interval,
   effect and diagnostic tools, and references for latent-class
   regression, randomized quantile residuals and rootograms.
-
-- Corrected the parameter table in
-  [`?countreg`](https://jwood-iastate.github.io/flexCountReg/reference/countreg.md)
-  (PGE, Sichel), the Poisson-Lindley-Lognormal mean and parameter
-  descriptions, the RENB density, the Sichel reference (Zou, Lord and
-  Zhang, 2012) and several typos.
-  [`?countreg`](https://jwood-iastate.github.io/flexCountReg/reference/countreg.md)
-  no longer claims that an LR test is printed; see
-  [`regCompTest()`](https://jwood-iastate.github.io/flexCountReg/reference/regCompTest.md).
-
 - [`?countreg_rp`](https://jwood-iastate.github.io/flexCountReg/reference/countreg_rp.md)
   documents each random-parameter distribution’s scale, the
   heterogeneity specification and the lognormal caveat.
-
 - [`?renb`](https://jwood-iastate.github.io/flexCountReg/reference/renb.md)
   states that the marginal variance exists only for a \> 2 (it is
   infinite for the legal values 1 \< a \<= 2).
-
 - [`?washington_roads`](https://jwood-iastate.github.io/flexCountReg/reference/washington_roads.md)
   describes the panel structure; the `Rollover` label in the data is
   corrected. The README function list is corrected and completed.
@@ -2037,22 +1950,17 @@ Changed results are marked **(changed)**.
   and lognormal random-parameter predictions are checked with
   [`rlang::check_installed()`](https://rlang.r-lib.org/reference/is_installed.html));
   dials and parsnip are added to Suggests.
-
 - [`rlindley()`](https://jwood-iastate.github.io/flexCountReg/reference/Lindley.md)
   draws from the gamma mixture form directly (no longer needs lamW) and
   no longer warns for every whole-number `n`.
-
 - `src/Makevars` and `src/Makevars.win` are removed (no OpenMP or BLAS
   is used), so `SystemRequirements: GNU make` is dropped.
-
 - Added an R CMD check GitHub Actions workflow (including a job with
   only the hard dependencies installed) and a grouped pkgdown reference
   index. Removed the commented-out `tests/testthat/test-all.R` and a
   duplicated test.
-
 - The `poilog` engine is checked with
   [`rlang::check_installed()`](https://rlang.r-lib.org/reference/is_installed.html).
-
 - `msg1` and `.dpge_one` are no longer exported. The hand-maintained
   `Collate` field is removed.
 
@@ -2067,32 +1975,26 @@ Changed results are marked **(changed)**.
   auxiliary formulas (underreporting, zero model, random parameters and
   their heterogeneity, and distribution parameters when the mean depends
   on them, as in hurdle models) are included by default.
-
 - New panel estimators
   [`repois()`](https://jwood-iastate.github.io/flexCountReg/reference/repois.md)
   (random-effects Poisson) and
   [`negmultinom()`](https://jwood-iastate.github.io/flexCountReg/reference/negmultinom.md)
   (negative multinomial NM1, NM2 and NM-P), with weights, robust and
   bootstrap standard errors, predictions and the common methods.
-
 - Zero-inflated and hurdle models for every
   [`countreg()`](https://jwood-iastate.github.io/flexCountReg/reference/countreg.md)
   family, through the new `zero_formula` and `zero_type` arguments
   (checked against
   [`pscl::zeroinfl()`](https://rdrr.io/pkg/pscl/man/zeroinfl.html) and
   [`pscl::hurdle()`](https://rdrr.io/pkg/pscl/man/hurdle.html)).
-
 - `predict(type = "prob")` (probabilities of each count), randomized
   quantile residuals (`residuals(type = "quantile")`) and
   [`rootogram()`](https://jwood-iastate.github.io/flexCountReg/reference/rootogram.md).
-
 - Analytic gradients for the Poisson, NB1 and NB2 families (with or
   without a dispersion formula), used by the gradient-based optimizers
   and by robust standard errors.
-
 - Internally, each count family is defined once in a family registry
   (`R/families.R`), which makes adding a family a one-file change.
-
 - `predict(method = "Individual")` (alias `"EB"`) for
   [`countreg_rp()`](https://jwood-iastate.github.io/flexCountReg/reference/countreg_rp.md)
   models now computes Empirical Bayes observation-specific predictions
@@ -2104,12 +2006,10 @@ Changed results are marked **(changed)**.
   estimation. `eb_type = "mean"` returns the conditional mean instead of
   plugging in the conditional coefficients; the conditional coefficients
   and their standard deviations are returned as attributes.
-
 - [`predict()`](https://rdrr.io/r/stats/predict.html) gains
   `type = c("response", "true", "prob_reported", "link")` for
   [`countreg()`](https://jwood-iastate.github.io/flexCountReg/reference/countreg.md)
   models.
-
 - [`countreg()`](https://jwood-iastate.github.io/flexCountReg/reference/countreg.md)
   accepts `weights` as a numeric vector as well as a column name.
 

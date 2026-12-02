@@ -474,7 +474,7 @@ lr_b <- regCompTest(zinb_b, model2 = nb2_b)
 c(LR = lr_b$LR, LR_pvalue = lr_b$LR_pvalue,
   pi_hat = plogis(coef(zinb_b)[["Zero:(Intercept)"]]))
 #>           LR    LR_pvalue       pi_hat 
-#> 0.000000e+00 1.000000e+00 4.445507e-06
+#> 0.000000e+00 1.000000e+00 4.442605e-06
 ```
 
 NB2 already reproduces the share of zeros in these data (275 observed,

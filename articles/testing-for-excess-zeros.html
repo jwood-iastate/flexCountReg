@@ -504,7 +504,7 @@ covers rootograms and probability calibration in more detail.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>LR <span class="op">=</span> <span class="va">lr_b</span><span class="op">$</span><span class="va">LR</span>, LR_pvalue <span class="op">=</span> <span class="va">lr_b</span><span class="op">$</span><span class="va">LR_pvalue</span>,</span>
 <span>  pi_hat <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Logistic.html" class="external-link">plogis</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">zinb_b</span><span class="op">)</span><span class="op">[[</span><span class="st">"Zero:(Intercept)"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;           LR    LR_pvalue       pi_hat </span></span>
-<span><span class="co">#&gt; 0.000000e+00 1.000000e+00 4.445507e-06</span></span></code></pre></div>
+<span><span class="co">#&gt; 0.000000e+00 1.000000e+00 4.442605e-06</span></span></code></pre></div>
 <p>NB2 already reproduces the share of zeros in these data (275
 observed, 278 expected, p = 0.842), and a constant zero-inflation
 probability adds nothing: its estimated probability is essentially 0

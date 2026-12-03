@@ -71,7 +71,7 @@ curve with 95% probability:
 plot_smooths(m)
 ```
 
-![](smooth-effects_files/figure-html/plot-1.png)
+![](figures/smooth-effects-plot-1.png)
 
 [`smooth_estimates()`](https://jwood-iastate.github.io/flexCountReg/reference/smooth_estimates.md)
 returns the same values as a data frame, for your own plots or tables:
@@ -86,13 +86,13 @@ head(smooth_estimates(m, n = 50, seed = 1))
 #> 4      mean s(lnaadt) 6.047741 -1.600164 0.4097921 -2.403341 -0.7969857
 #> 5      mean s(lnaadt) 6.131635 -1.394872 0.3096440 -2.001763 -0.7879805
 #> 6      mean s(lnaadt) 6.215530 -1.196342 0.2476097 -1.681648 -0.7110357
-#>        slwr       supr
-#> 1 -4.882010  0.4196950
-#> 2 -4.152213  0.1122210
-#> 3 -3.461071 -0.1574147
-#> 4 -2.843287 -0.3570403
-#> 5 -2.334191 -0.4555523
-#> 6 -1.947477 -0.4452064
+#>        slwr        supr
+#> 1 -4.864518  0.40220378
+#> 2 -4.138144  0.09815199
+#> 3 -3.450172 -0.16831404
+#> 4 -2.835084 -0.36524283
+#> 5 -2.327993 -0.46175023
+#> 6 -1.942521 -0.45016260
 ```
 
 ## 2. How smooth?
@@ -156,7 +156,7 @@ op <- par(mfrow = c(1, 2))
 plot_smooths(m2)
 ```
 
-![](smooth-effects_files/figure-html/plot2-1.png)
+![](figures/smooth-effects-plot2-1.png)
 
 ``` r
 
@@ -193,7 +193,7 @@ summary(rp)
 #>     ndraws = 50, group_var = "ID")
 #> 
 #> Model: countreg_rp | family: NB2 | optimizer: BFGS
-#> Iterations: 22 
+#> Iterations: 24 
 #> Convergence: successful convergence 
 #> 
 #> Coefficients (standard errors: Bayesian (penalized Hessian)):
@@ -324,7 +324,7 @@ op <- par(mfrow = c(1, 2))
 plot_smooths(mb)
 ```
 
-![](smooth-effects_files/figure-html/by-plot-1.png)
+![](figures/smooth-effects-by-plot-1.png)
 
 ``` r
 
@@ -361,7 +361,7 @@ determined.
 concurvity_fcr(m2)
 #>   parameter                term     observed        worst
 #> 1      mean te(lnaadt,lnlength) 8.587255e-04 1.063128e-01
-#> 2 ln(alpha)         s(lnlength) 3.576806e-33 3.247650e-29
+#> 2 ln(alpha)         s(lnlength) 5.014840e-33 9.892573e-30
 ```
 
 **Derivatives.**
@@ -374,7 +374,7 @@ simultaneous bands:
 plot_derivatives(m)
 ```
 
-![](smooth-effects_files/figure-html/derivatives-1.png)
+![](figures/smooth-effects-derivatives-1.png)
 
 **Calibration.** A smooth can fit the mean and still miss the zeros or
 the dispersion.

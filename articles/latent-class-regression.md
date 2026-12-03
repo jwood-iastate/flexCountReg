@@ -220,7 +220,7 @@ data.frame(K = 1:3,
 #>       K    logLik df      AIC      BIC      ICL starts_reaching_best
 #> K = 1 1 -1358.800  3 2723.600 2736.791 2736.791                    1
 #> K = 2 2 -1328.742  7 2671.484 2702.263 3155.722                    4
-#> K = 3 3 -1327.657 11 2677.315 2725.681 3549.552                    3
+#> K = 3 3 -1327.657 11 2677.315 2725.681 3549.552                    2
 ```
 
 Here AIC and BIC both prefer two classes, the three-class fit improves
@@ -554,7 +554,7 @@ qr <- residuals(lc_sd, type = "quantile")
 qqnorm(qr, main = "Quantile residuals"); qqline(qr)
 ```
 
-![](latent-class-regression_files/figure-html/diagnostics-1.png)
+![](figures/latent-class-regression-diagnostics-1.png)
 
 ``` r
 
@@ -570,7 +570,7 @@ correct. A CURE plot shows cumulative residuals along a covariate:
 cureplot(lc_sd, indvar = "x")
 ```
 
-![](latent-class-regression_files/figure-html/cure-1.png)
+![](figures/latent-class-regression-cure-1.png)
 
 The reference limits drawn by
 [`cureplot()`](https://jwood-iastate.github.io/flexCountReg/reference/cureplot.md)
@@ -606,15 +606,15 @@ ab_2 <- countreg_lc(rings ~ log_shell, data = ab, family = "POISSON",
 #> means are arbitrary. Use fewer components.
 coef(ab_2)
 #>   Component1:Mean:(Intercept)     Component1:Mean:log_shell 
-#>                     2.7337711                     0.2773758 
+#>                     2.7337736                     0.2773771 
 #>   Component2:Mean:(Intercept)     Component2:Mean:log_shell 
-#>                     2.7339358                     0.2774573 
+#>                     2.7339334                     0.2774561 
 #> Mixing:Component1:(Intercept) 
-#>                     0.5789948
+#>                     0.5648894
 ab_2$model$classes[, c("label", "prior_share", "mean_count")]
 #>         label prior_share mean_count
-#> Class1 Class1   0.6408361   9.942788
-#> Class2 Class2   0.3591639   9.943208
+#> Class1 Class1   0.6375831   9.942795
+#> Class2 Class2   0.3624169   9.943202
 ab_2$model$numerical$information
 #> [1] "singular"
 data.frame(model = c("Poisson", "2-class Poisson"),

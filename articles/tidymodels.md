@@ -391,21 +391,21 @@ tuned <- tune_grid(tune_wf, resamples = folds,
                    metrics = metric_set(rmse, mae))
 show_best(tuned, metric = "rmse")
 #> # A tibble: 4 × 7
-#>   family  .metric .estimator  mean     n std_err .config        
-#>   <chr>   <chr>   <chr>      <dbl> <int>   <dbl> <chr>          
-#> 1 NB1     rmse    standard   0.850     3  0.0931 pre0_mod1_post0
-#> 2 PL      rmse    standard   0.850     3  0.0937 pre0_mod3_post0
-#> 3 NB2     rmse    standard   0.851     3  0.0934 pre0_mod2_post0
-#> 4 POISSON rmse    standard   0.851     3  0.0919 pre0_mod4_post0
+#>   family  .metric .estimator  mean     n std_err .config             
+#>   <chr>   <chr>   <chr>      <dbl> <int>   <dbl> <chr>               
+#> 1 NB1     rmse    standard   0.850     3  0.0931 Preprocessor1_Model2
+#> 2 PL      rmse    standard   0.850     3  0.0937 Preprocessor1_Model4
+#> 3 NB2     rmse    standard   0.851     3  0.0934 Preprocessor1_Model3
+#> 4 POISSON rmse    standard   0.851     3  0.0919 Preprocessor1_Model1
 
 final_wf <- finalize_workflow(tune_wf, select_best(tuned, metric = "rmse"))
 last_fit(final_wf, split, metrics = metric_set(rmse, mae)) |>
   collect_metrics()
 #> # A tibble: 2 × 4
-#>   .metric .estimator .estimate .config        
-#>   <chr>   <chr>          <dbl> <chr>          
-#> 1 rmse    standard       0.726 pre0_mod0_post0
-#> 2 mae     standard       0.449 pre0_mod0_post0
+#>   .metric .estimator .estimate .config             
+#>   <chr>   <chr>          <dbl> <chr>               
+#> 1 rmse    standard       0.726 Preprocessor1_Model1
+#> 2 mae     standard       0.449 Preprocessor1_Model1
 ```
 
 Some engine arguments have tuning parameters too (see
@@ -425,10 +425,10 @@ tune_grid(lc_wf, folds, grid = data.frame(components = 2:3),
           metrics = metric_set(rmse)) |>
   collect_metrics()
 #> # A tibble: 2 × 7
-#>   components .metric .estimator  mean     n std_err .config        
-#>        <int> <chr>   <chr>      <dbl> <int>   <dbl> <chr>          
-#> 1          2 rmse    standard   0.839     3  0.0858 pre0_mod1_post0
-#> 2          3 rmse    standard   0.843     3  0.0895 pre0_mod2_post0
+#>   components .metric .estimator  mean     n std_err .config             
+#>        <int> <chr>   <chr>      <dbl> <int>   <dbl> <chr>               
+#> 1          2 rmse    standard   0.839     3  0.0858 Preprocessor1_Model1
+#> 2          3 rmse    standard   0.843     3  0.0895 Preprocessor1_Model2
 ```
 
 Tuning selects for out-of-sample accuracy; the standard errors of the
@@ -618,7 +618,7 @@ margEffTable(m)
 cureplot(m, indvar = "lnaadt")
 ```
 
-![](tidymodels_files/figure-html/engine-1.png)
+![](figures/tidymodels-engine-1.png)
 
 ``` r
 

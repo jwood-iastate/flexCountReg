@@ -72,13 +72,13 @@ fits$NM_aadt_10k <- countreg(Total_crashes ~ aadt_10k + speed50,
                              data = washington_roads, family = "NB2")
 status_table <- do.call(rbind, lapply(fits, fit_status))
 status_table
-#>             converged code iterations    logLik max_abs_gradient min_eigen
-#> NM               TRUE    0        446 -1084.942         7.50e-02      5.09
-#> BFGS             TRUE    0         34 -1084.942         3.48e-04      5.09
-#> NR               TRUE    1          3 -1084.942         1.06e-08      5.09
-#> BHHH             TRUE    8          5 -1084.942         3.42e-02      5.09
-#> NM_raw_aadt      TRUE    0        217 -1159.276         7.06e+02    -75.80
-#> NM_aadt_10k      TRUE    0        119 -1159.277         8.15e-02     33.40
+#>             converged code iterations logLik max_abs_gradient min_eigen
+#> NM               TRUE    0        442  -1085         7.50e-02      5.09
+#> BFGS             TRUE    0         34  -1085         3.48e-04      5.09
+#> NR               TRUE    1          3  -1085         1.06e-08      5.09
+#> BHHH             TRUE    8          5  -1085         3.42e-02      5.09
+#> NM_raw_aadt      TRUE    0        217  -1159         7.06e+02    -75.80
+#> NM_aadt_10k      TRUE    0        117  -1159         8.15e-02     33.40
 #>             condition
 #> NM           7.64e+03
 #> BFGS         7.64e+03
@@ -221,9 +221,9 @@ from_bad <- countreg(f, data = washington_roads, family = "NB2",
                      method = "BFGS", start.vals = bad_start)
 rbind(default_start = fit_status(fits$BFGS)[, c("converged", "logLik")],
       poor_start = fit_status(from_bad)[, c("converged", "logLik")])
-#>               converged    logLik
-#> default_start      TRUE -1084.942
-#> poor_start         TRUE -1084.942
+#>               converged logLik
+#> default_start      TRUE  -1085
+#> poor_start         TRUE  -1085
 ```
 
 Here the poor start reaches the same maximum. When it does not, report
@@ -273,14 +273,14 @@ quad <- rbind(pln("quadrature", 50), pln("quadrature", 1500))
 halton <- do.call(rbind, lapply(c(25, 50, 100, 200, 400),
                                 function(r) pln("halton", r)))
 rbind(quad, halton)
-#>       engine ndraws    logLik   ln_sigma se_ln_sigma
-#> 1 quadrature     50 -294.4796 -0.5551128   0.2282893
-#> 2 quadrature   1500 -294.4796 -0.5551128   0.2282893
-#> 3     halton     25 -294.4376 -0.3531253   0.2340590
-#> 4     halton     50 -294.4294 -0.4321822   0.2294705
-#> 5     halton    100 -294.4224 -0.4745107   0.2281815
-#> 6     halton    200 -294.4255 -0.5017463   0.2273157
-#> 7     halton    400 -294.4333 -0.5200564   0.2268872
+#>       engine ndraws logLik ln_sigma se_ln_sigma
+#> 1 quadrature     50 -294.5  -0.5550      0.2283
+#> 2 quadrature   1500 -294.5  -0.5550      0.2283
+#> 3     halton     25 -294.4  -0.3531      0.2341
+#> 4     halton     50 -294.4  -0.4322      0.2295
+#> 5     halton    100 -294.4  -0.4745      0.2282
+#> 6     halton    200 -294.4  -0.5017      0.2273
+#> 7     halton    400 -294.4  -0.5201      0.2269
 ```
 
 The two quadrature fits are identical: quadrature ignores `ndraws`, and
@@ -299,7 +299,7 @@ legend("bottomright", c("Halton", "adaptive quadrature"), lty = c(1, 2),
        pch = c(19, NA), bty = "n")
 ```
 
-![](numerical-reliability_files/figure-html/pln-plot-1.png)
+![](figures/numerical-reliability-pln-plot-1.png)
 
 A simulated likelihood with too few draws is biased, here toward a
 smaller \\\sigma\\, and its log-likelihood is not comparable with the
@@ -325,10 +325,10 @@ rp_fit <- function(r) {
 }
 rp_draws <- do.call(rbind, lapply(c(50, 100, 200), rp_fit))
 rp_draws
-#>   ndraws converged   logLik       mean        sd     se_sd
-#> 1     50      TRUE -294.177 -0.5708183 0.5124562 0.4916367
-#> 2    100      TRUE -294.278 -0.5321927 0.4309691 0.5723279
-#> 3    200      TRUE -294.293 -0.5278457 0.4168919 0.5763524
+#>   ndraws converged logLik    mean     sd  se_sd
+#> 1     50      TRUE -294.2 -0.5708 0.5125 0.4916
+#> 2    100      TRUE -294.3 -0.5322 0.4310 0.5723
+#> 3    200      TRUE -294.3 -0.5278 0.4169 0.5764
 ```
 
 The estimated standard deviation of the random parameter changes with
@@ -350,7 +350,7 @@ predict(rp_ln, newdata = nd, method = "Exact")
 #> Warning: 1 prediction(s) are infinite: the expected value does not exist for a
 #> lognormal random parameter with a positive x, or a gamma random parameter with
 #> x * sigma^2 / mu >= 1. See ?countreg_rp.
-#> [1] 1.574824      Inf
+#> [1] 1.575   Inf
 ```
 
 1.  **The expectation does not exist.** With a lognormal random
@@ -379,7 +379,7 @@ predict(rp_ln, newdata = nd, method = "Exact")
             method = "Exact")
     #> Warning: 1 Exact prediction(s) exist but exceed the largest representable
     #> number (overflow); they are Inf.
-    #> [1] 1.140991      Inf
+    #> [1] 1.141   Inf
     ```
 
 3.  **A valid quantity was not approximated.** Tolerance intervals need
@@ -395,18 +395,15 @@ predict(rp_ln, newdata = nd, method = "Exact")
     tolerance_interval(nb, newdata = at, max_count = 15)
     #> Tolerance intervals: content 0.95, confidence 0.95, two-sided, pointwise
     #> Method: joint (normal)
-    #>          fit lower upper min_content
-    #> 1  0.9836129    NA    NA          NA
-    #> 2 11.8924520    NA    NA          NA
-    #>                                          status
-    #> 1 upper tail not resolved within max_count = 15
-    #> 2 upper tail not resolved within max_count = 15
+    #>       fit lower upper min_content                                        status
+    #> 1  0.9836    NA    NA          NA upper tail not resolved within max_count = 15
+    #> 2 11.8925    NA    NA          NA upper tail not resolved within max_count = 15
     tolerance_interval(nb, newdata = at)
     #> Tolerance intervals: content 0.95, confidence 0.95, two-sided, pointwise
     #> Method: joint (normal)
-    #>          fit lower upper min_content status
-    #> 1  0.9836129     0     4   0.9620973     ok
-    #> 2 11.8924520     0    40   0.9512015     ok
+    #>       fit lower upper min_content status
+    #> 1  0.9836     0     4      0.9621     ok
+    #> 2 11.8925     0    40      0.9512     ok
     ```
 
 ## Reporting an unresolved problem
@@ -421,10 +418,10 @@ versions:
 c(R = R.version.string,
   flexCountReg = as.character(utils::packageVersion("flexCountReg")),
   maxLik = as.character(utils::packageVersion("maxLik")))
-#>                              R                   flexCountReg 
-#> "R version 4.6.2 (2026-10-29)"                        "1.0.0" 
-#>                         maxLik 
-#>                       "1.6.10"
+#>                                   R                        flexCountReg 
+#> "R version 4.5.1 (2025-06-13 ucrt)"                             "1.0.0" 
+#>                              maxLik 
+#>                           "1.5.2.1"
 ```
 
 Issues can be reported at

@@ -481,63 +481,61 @@ lc <- countreg_lc(y ~ 1, data = d, family = "POISSON", classes = 2,
 all.equal(logLik(m), logLik(lc))
 #> [1] TRUE
 
-# Latent-class NB2 regression with a membership covariate
+# Latent-class Poisson regression with a membership covariate, on every
+# eighth abalone to keep the example quick
 data("abalone_rings")
-fit <- countreg_lc(rings ~ shell_weight, data = abalone_rings,
-                   family = "NB2", classes = 2,
-                   membership_formula = ~ sex, n_starts = 5, seed = 1)
+ab <- abalone_rings[seq(1, nrow(abalone_rings), by = 8), ]
+fit <- countreg_lc(rings ~ shell_weight, data = ab,
+                   family = "POISSON", classes = 2,
+                   membership_formula = ~ sex, n_starts = 3, seed = 1)
 summary(fit)
 #> Call:
-#> countreg_lc(formula = rings ~ shell_weight, data = abalone_rings, 
-#>     family = "NB2", classes = 2, membership_formula = ~sex, n_starts = 5, 
-#>     seed = 1)
+#> countreg_lc(formula = rings ~ shell_weight, data = ab, family = "POISSON", 
+#>     classes = 2, membership_formula = ~sex, n_starts = 3, seed = 1)
 #> 
 #> Latent-class count model with 2 classes
-#>   Class 1: NB2
-#>   Class 2: NB2
+#>   Class 1: POISSON
+#>   Class 2: POISSON
 #> Mixing: multinomial logit on covariates (reference: Class 2)
-#> Optimizer: BFGS + Newton-Raphson refinement | successive function values within relative tolerance limit (reltol) 
+#> Optimizer: BFGS + Newton-Raphson refinement | gradient close to zero (gradtol) 
 #> 
 #> Coefficients (standard errors: observed information (Hessian)):
 #> 
-#> Class 1 (NB2):
+#> Class 1 (POISSON):
 #>                              Estimate Std. Error z value Pr(>|z|)    
-#> Component1:Mean:(Intercept)    2.0974     0.0145  144.74   <2e-16 ***
-#> Component1:Mean:shell_weight   0.9677     0.0439   22.05   <2e-16 ***
-#> Component1:ln(alpha)         -20.6190   366.8057   -0.06     0.96    
+#> Component1:Mean:(Intercept)     2.120      0.047   45.07  < 2e-16 ***
+#> Component1:Mean:shell_weight    0.829      0.145    5.73  9.9e-09 ***
 #> ---
 #> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 #> 
-#> Class 2 (NB2):
+#> Class 2 (POISSON):
 #>                              Estimate Std. Error z value Pr(>|z|)    
-#> Component2:Mean:(Intercept)    1.7141     0.0189   90.51   <2e-16 ***
-#> Component2:Mean:shell_weight   2.5623     0.1107   23.14   <2e-16 ***
-#> Component2:ln(alpha)         -20.2864   462.1310   -0.04     0.96    
+#> Component2:Mean:(Intercept)    1.7015     0.0509    33.4   <2e-16 ***
+#> Component2:Mean:shell_weight   2.7924     0.2765    10.1   <2e-16 ***
 #> ---
 #> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 #> 
 #> Mixing (multinomial logit):
 #>                               Estimate Std. Error z value Pr(>|z|)    
-#> Mixing:Component1:(Intercept)     4.32       1.16    3.74  0.00018 ***
-#> Mixing:Component1:sexI           -9.33       1.57   -5.94  2.8e-09 ***
-#> Mixing:Component1:sexM            7.37      71.58    0.10  0.91799    
+#> Mixing:Component1:(Intercept)    2.986      0.944    3.16   0.0016 ** 
+#> Mixing:Component1:sexI          -5.857      1.411   -4.15  3.3e-05 ***
+#> Mixing:Component1:sexM          -1.055      1.160   -0.91   0.3632    
 #> ---
 #> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 #> 
 #> Class sizes:
-#>   label family  prior posterior effective_n modal_n mean_count
-#>  Class1    NB2 0.6768    0.6768      2826.8    2834      10.36
-#>  Class2    NB2 0.3232    0.3232      1350.2    1343      10.97
+#>   label  family  prior posterior effective_n modal_n mean_count
+#>  Class1 POISSON 0.6408    0.6408       335.1     355      10.26
+#>  Class2 POISSON 0.3592    0.3592       187.9     168      11.72
 #> (prior: mean membership probability; posterior: mean posterior probability;
 #>  effective_n: sum of posterior probabilities; modal_n: units whose most
 #>  probable class it is; mean_count: average expected count)
 #> 
-#> Log-likelihood: -9681.481 | AIC: 19380.96 | BIC: 19438 | ICL: 19701.38 
-#> N: 4177
-#> Entropy: 131.692 | relative entropy: 0.955 
-#> Starts: 5 | 1 reached the selected log-likelihood
-#> Note: only one start reached this solution; try more starts.
-#> Observed information: singular | max |gradient|: 0.000289 
+#> Log-likelihood: -1233.915 | AIC: 2481.829 | BIC: 2511.646 | ICL: 2755.486 
+#> N: 523
+#> Entropy: 121.92 | relative entropy: 0.664 
+#> Starts: 3 | 3 reached the selected log-likelihood
+#> Observed information: positive definite (condition number 11300 ) | max |gradient|: 1.19e-07 
 #> No likelihood-ratio test of the number of classes is reported (non-standard distribution).
 # }
 ```

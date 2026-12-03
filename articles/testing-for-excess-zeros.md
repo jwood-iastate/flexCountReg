@@ -163,10 +163,10 @@ zt <- rbind(
   "ZINB data, NB2" = zero_summary(zero_test(nb2_1)))
 round(zt, 4)
 #>                    observed expected lower_95 upper_95 p_value
-#> NB2 data, Poisson       145  90.8144       74      108  0.0000
-#> NB2 data, NB2           145 140.2676      120      161  0.6489
-#> ZINB data, Poisson      313 137.7708      118      158  0.0000
-#> ZINB data, NB2          313 285.5623      259      313  0.0497
+#> NB2 data, Poisson       145    90.81       74      108  0.0000
+#> NB2 data, NB2           145   140.27      120      161  0.6489
+#> ZINB data, Poisson      313   137.77      118      158  0.0000
+#> ZINB data, NB2          313   285.56      259      313  0.0497
 ```
 
 The Poisson model fails the test on both datasets (p \< 0.0001 and p \<
@@ -198,21 +198,21 @@ zero_test(nb2_1)
 #>  Exact Poisson-binomial test of zero modification
 #> 
 #> data:  y ~ x (NB2)
-#> observed = 313, p-value = 0.04969
+#> observed = 313, p-value = 0.05
 #> alternative hypothesis: two.sided
 #> sample estimates:
 #> expected 
-#> 285.5623
+#>    285.6
 zero_test(nb2_1, alternative = "greater")   # inflation only
 #> 
 #>  Exact Poisson-binomial test of zero modification
 #> 
 #> data:  y ~ x (NB2)
-#> observed = 313, p-value = 0.02484
+#> observed = 313, p-value = 0.02
 #> alternative hypothesis: greater
 #> sample estimates:
 #> expected 
-#> 285.5623
+#>    285.6
 ```
 
 The computation is short enough to show in full. The Poisson-binomial
@@ -229,7 +229,7 @@ lower <- sum(f[1:(z + 1)]) - 0.5 * f[z + 1]
 c(by_hand = min(1, 2 * min(upper, lower)),
   zero_test = zero_test(nb2_1)$p.value)
 #>   by_hand zero_test 
-#> 0.0496869 0.0496869
+#>   0.04969   0.04969
 ```
 
 [`zero_test()`](https://jwood-iastate.github.io/flexCountReg/reference/zero_test.md)
@@ -248,12 +248,12 @@ scan <- t(sapply(0:5, function(k)
 rownames(scan) <- paste0("y = ", 0:5)
 round(scan, 4)
 #>       observed expected lower_95 upper_95 p_value
-#> y = 0      313 285.5623      259      313  0.0497
-#> y = 1      161 216.4701      191      242  0.0000
-#> y = 2      143 150.1408      128      173  0.5313
-#> y = 3      123 102.6124       84      122  0.0374
-#> y = 4       87  70.3580       55       87  0.0445
-#> y = 5       53  48.6898       36       62  0.5175
+#> y = 0      313   285.56      259      313  0.0497
+#> y = 1      161   216.47      191      242  0.0000
+#> y = 2      143   150.14      128      173  0.5313
+#> y = 3      123   102.61       84      122  0.0374
+#> y = 4       87    70.36       55       87  0.0445
+#> y = 5       53    48.69       36       62  0.5175
 ```
 
 Under NB2 the zero-inflated data show too many zeros (313 against 286)
@@ -354,7 +354,7 @@ bt0
 #> 
 #> data:  restricted: y ~ x (NB2)
 #> full: y ~ x, zero ~1 (NB2, zero-inflated)
-#> LR = 2.6848, B = 29, p-value = 0.1
+#> LR = 2.7, B = 29, p-value = 0.1
 bt1 <- bootstrap_lrtest(nb2_1, zinb_1, B = B, seed = 2)
 bt1
 #> 
@@ -362,18 +362,18 @@ bt1
 #> 
 #> data:  restricted: y ~ x (NB2)
 #> full: y ~ x, zero ~1 (NB2, zero-inflated)
-#> LR = 47.541, B = 29, p-value = 0.03333
+#> LR = 48, B = 29, p-value = 0.03
 zt_boot <- zero_test(nb2_1, method = "bootstrap", B = B, seed = 3)
 zt_boot
 #> 
 #>  Parametric bootstrap test of zero modification
 #> 
 #> data:  y ~ x (NB2)
-#> observed = 313, p-value = 0.03333
+#> observed = 313, p-value = 0.03
 #> alternative hypothesis: two.sided
 #> sample estimates:
 #> expected 
-#> 285.5623
+#>    285.6
 ```
 
 The bootstrap LR test leads to the same conclusions as the
@@ -408,7 +408,7 @@ bootstrap_lrtest(nb2_1, zinb_x, B = B, seed = 4)
 #> 
 #> data:  restricted: y ~ x (NB2)
 #> full: y ~ x, zero ~x (NB2, zero-inflated)
-#> LR = 47.915, B = 29, p-value = 0.03333
+#> LR = 48, B = 29, p-value = 0.03
 ```
 
 With 29 replicates the smallest attainable p-value is 0.033; use several
@@ -433,7 +433,7 @@ rootogram(nb2_1, max_count = 10, main = "NB2")
 rootogram(zinb_1, max_count = 10, main = "Zero-inflated NB2")
 ```
 
-![](testing-for-excess-zeros_files/figure-html/rootograms-1.png)
+![](figures/testing-for-excess-zeros-rootograms-1.png)
 
 ``` r
 
@@ -465,16 +465,16 @@ zt_b
 #>  Exact Poisson-binomial test of zero modification
 #> 
 #> data:  art ~ fem + mar + kid5 + phd + ment (NB2)
-#> observed = 275, p-value = 0.8421
+#> observed = 275, p-value = 0.8
 #> alternative hypothesis: two.sided
 #> sample estimates:
 #> expected 
-#> 277.7901
+#>    277.8
 lr_b <- regCompTest(zinb_b, model2 = nb2_b)
 c(LR = lr_b$LR, LR_pvalue = lr_b$LR_pvalue,
   pi_hat = plogis(coef(zinb_b)[["Zero:(Intercept)"]]))
-#>           LR    LR_pvalue       pi_hat 
-#> 0.000000e+00 1.000000e+00 4.442605e-06
+#>        LR LR_pvalue    pi_hat 
+#> 0.000e+00 1.000e+00 4.446e-06
 ```
 
 NB2 already reproduces the share of zeros in these data (275 observed,

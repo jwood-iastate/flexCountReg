@@ -158,7 +158,7 @@ summary(m_oinb)
 #> ---
 #> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 #> 
-#> Log-likelihood: -1084.923 | AIC: 2181.847 | BIC: 2213.73 
+#> Log-likelihood: -1085 | AIC: 2182 | BIC: 2214 
 #> N: 1501
 ```
 
@@ -170,8 +170,8 @@ case \\\omega = 0\\:
 m_nb2 <- countreg(f, data = washington_roads, family = "NB2",
                   method = "BFGS")
 c(NB2 = AIC(m_nb2), OINB = AIC(m_oinb))
-#>      NB2     OINB 
-#> 2179.884 2181.847
+#>  NB2 OINB 
+#> 2180 2182
 ```
 
 These road segments have no excess ones. The estimate of \\\omega\\ is
@@ -193,13 +193,13 @@ sim$y[runif(n) < 0.2] <- 1
 s_oinb <- countreg(y ~ x, data = sim, family = oinb, method = "BFGS")
 s_nb2 <- countreg(y ~ x, data = sim, family = "NB2", method = "BFGS")
 c(NB2 = AIC(s_nb2), OINB = AIC(s_oinb))
-#>      NB2     OINB 
-#> 7538.036 7297.448
+#>  NB2 OINB 
+#> 7538 7297
 # omega (true 0.2) and alpha (true 0.5)
 c(omega = plogis(coef(s_oinb)[["logit(omega)"]]),
   alpha = exp(coef(s_oinb)[["ln(alpha)"]]))
-#>     omega     alpha 
-#> 0.2066053 0.5075688
+#>  omega  alpha 
+#> 0.2066 0.5076
 ```
 
 As with the built-in families, each distribution parameter can have its
@@ -213,7 +213,7 @@ m_oinb2 <- countreg(f, data = washington_roads, family = oinb,
                     dis_param_formula_2 = ~ speed50, method = "BFGS")
 coef(m_oinb2)[c("logit(omega):(Intercept)", "logit(omega):speed50")]
 #> logit(omega):(Intercept)     logit(omega):speed50 
-#>                -4.749657                -3.187266
+#>                   -4.750                   -3.187
 ```
 
 ## 5. Everything else works from the PMF
@@ -225,14 +225,14 @@ quantile residuals, rootograms and simulation use the PMF.
 
 nd <- washington_roads[1:3, ]
 predict(m_oinb, newdata = nd)                      # E[Y]
-#> [1] 0.7789732 0.7085595 1.0441579
+#> [1] 0.7790 0.7086 1.0442
 round(predict(m_oinb, newdata = nd, type = "prob")[, 1:5], 3)
 #>          0     1     2     3     4
 #> [1,] 0.501 0.309 0.126 0.044 0.014
 #> [2,] 0.530 0.303 0.115 0.037 0.011
 #> [3,] 0.410 0.316 0.161 0.070 0.028
 head(residuals(m_oinb, type = "quantile"))
-#> [1] -1.2686338  1.2134864  1.1183553 -0.1828045 -1.3905276  0.5135716
+#> [1] -1.2686  1.2135  1.1184 -0.1828 -1.3905  0.5136
 sims <- simulate(m_oinb, nsim = 2, seed = 1)
 ```
 
@@ -248,10 +248,10 @@ expected <- function(m) {
 rbind(observed = tabulate(washington_roads$Total_crashes + 1, 5),
       NB2 = round(expected(m_nb2), 1),
       OINB = round(expected(m_oinb), 1))
-#>               0     1    2    3    4
-#> observed 1101.0 242.0 91.0 30.0 23.0
-#> NB2      1095.1 254.2 84.0 35.2 16.3
-#> OINB     1094.5 256.0 82.9 34.9 16.2
+#>             0     1    2    3    4
+#> observed 1101 242.0 91.0 30.0 23.0
+#> NB2      1095 254.2 84.0 35.2 16.3
+#> OINB     1094 256.0 82.9 34.9 16.2
 ```
 
 The family also works in random-parameter models and finite mixtures:
@@ -264,9 +264,9 @@ m_rp <- countreg_rp(Total_crashes ~ lnaadt + lnlength,
                     group_var = "ID", ndraws = 50)
 coef(m_rp)
 #>    (Intercept)         lnaadt       lnlength   speed50:Mean speed50:St.Dev 
-#>     -8.8709961      1.0940735      0.7680520     -0.7064730      0.5809304 
+#>        -8.8710         1.0941         0.7681        -0.7065         0.5809 
 #>      ln(alpha)   logit(omega) 
-#>     -1.2604041     -5.5365437
+#>        -1.2604        -5.5365
 ```
 
 ## 6. Saving and sharing a fitted model
@@ -281,7 +281,7 @@ path <- tempfile(fileext = ".rds")
 saveRDS(m_oinb, path)
 m_again <- readRDS(path)
 predict(m_again, newdata = nd)
-#> [1] 0.7789732 0.7085595 1.0441579
+#> [1] 0.7790 0.7086 1.0442
 ```
 
 Two families with the same `name` but different definitions are kept

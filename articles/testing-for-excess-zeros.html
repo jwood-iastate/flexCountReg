@@ -224,10 +224,10 @@ the number expected under a fitted model:</p>
 <span>  <span class="st">"ZINB data, NB2"</span> <span class="op">=</span> <span class="fu">zero_summary</span><span class="op">(</span><span class="fu"><a href="../reference/zero_test.html">zero_test</a></span><span class="op">(</span><span class="va">nb2_1</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">zt</span>, <span class="fl">4</span><span class="op">)</span></span>
 <span><span class="co">#&gt;                    observed expected lower_95 upper_95 p_value</span></span>
-<span><span class="co">#&gt; NB2 data, Poisson       145  90.8144       74      108  0.0000</span></span>
-<span><span class="co">#&gt; NB2 data, NB2           145 140.2676      120      161  0.6489</span></span>
-<span><span class="co">#&gt; ZINB data, Poisson      313 137.7708      118      158  0.0000</span></span>
-<span><span class="co">#&gt; ZINB data, NB2          313 285.5623      259      313  0.0497</span></span></code></pre></div>
+<span><span class="co">#&gt; NB2 data, Poisson       145    90.81       74      108  0.0000</span></span>
+<span><span class="co">#&gt; NB2 data, NB2           145   140.27      120      161  0.6489</span></span>
+<span><span class="co">#&gt; ZINB data, Poisson      313   137.77      118      158  0.0000</span></span>
+<span><span class="co">#&gt; ZINB data, NB2          313   285.56      259      313  0.0497</span></span></code></pre></div>
 <p>The Poisson model fails the test on both datasets (p &lt; 0.0001 and
 p &lt; 0.0001), including the one with no zero inflation at all: it
 expects only 91 zeros where the NB2 data have 145. Against NB2, the NB2
@@ -257,21 +257,21 @@ uses the mid-p convention for a discrete statistic.</p>
 <span><span class="co">#&gt;  Exact Poisson-binomial test of zero modification</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; data:  y ~ x (NB2)</span></span>
-<span><span class="co">#&gt; observed = 313, p-value = 0.04969</span></span>
+<span><span class="co">#&gt; observed = 313, p-value = 0.05</span></span>
 <span><span class="co">#&gt; alternative hypothesis: two.sided</span></span>
 <span><span class="co">#&gt; sample estimates:</span></span>
 <span><span class="co">#&gt; expected </span></span>
-<span><span class="co">#&gt; 285.5623</span></span>
+<span><span class="co">#&gt;    285.6</span></span>
 <span><span class="fu"><a href="../reference/zero_test.html">zero_test</a></span><span class="op">(</span><span class="va">nb2_1</span>, alternative <span class="op">=</span> <span class="st">"greater"</span><span class="op">)</span>   <span class="co"># inflation only</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  Exact Poisson-binomial test of zero modification</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; data:  y ~ x (NB2)</span></span>
-<span><span class="co">#&gt; observed = 313, p-value = 0.02484</span></span>
+<span><span class="co">#&gt; observed = 313, p-value = 0.02</span></span>
 <span><span class="co">#&gt; alternative hypothesis: greater</span></span>
 <span><span class="co">#&gt; sample estimates:</span></span>
 <span><span class="co">#&gt; expected </span></span>
-<span><span class="co">#&gt; 285.5623</span></span></code></pre></div>
+<span><span class="co">#&gt;    285.6</span></span></code></pre></div>
 <p>The computation is short enough to show in full. The Poisson-binomial
 distribution is built by convolution:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
@@ -284,7 +284,7 @@ distribution is built by convolution:</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>by_hand <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min</a></span><span class="op">(</span><span class="va">upper</span>, <span class="va">lower</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  zero_test <span class="op">=</span> <span class="fu"><a href="../reference/zero_test.html">zero_test</a></span><span class="op">(</span><span class="va">nb2_1</span><span class="op">)</span><span class="op">$</span><span class="va">p.value</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   by_hand zero_test </span></span>
-<span><span class="co">#&gt; 0.0496869 0.0496869</span></span></code></pre></div>
+<span><span class="co">#&gt;   0.04969   0.04969</span></span></code></pre></div>
 <p><code><a href="../reference/zero_test.html">zero_test()</a></code> does the same convolution in compiled code,
 so it stays fast for tens of thousands of observations (above
 <code>exact_max_n</code>, 20,000 by default, it switches to a normal
@@ -299,12 +299,12 @@ wrong:</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">scan</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"y = "</span>, <span class="fl">0</span><span class="op">:</span><span class="fl">5</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">scan</span>, <span class="fl">4</span><span class="op">)</span></span>
 <span><span class="co">#&gt;       observed expected lower_95 upper_95 p_value</span></span>
-<span><span class="co">#&gt; y = 0      313 285.5623      259      313  0.0497</span></span>
-<span><span class="co">#&gt; y = 1      161 216.4701      191      242  0.0000</span></span>
-<span><span class="co">#&gt; y = 2      143 150.1408      128      173  0.5313</span></span>
-<span><span class="co">#&gt; y = 3      123 102.6124       84      122  0.0374</span></span>
-<span><span class="co">#&gt; y = 4       87  70.3580       55       87  0.0445</span></span>
-<span><span class="co">#&gt; y = 5       53  48.6898       36       62  0.5175</span></span></code></pre></div>
+<span><span class="co">#&gt; y = 0      313   285.56      259      313  0.0497</span></span>
+<span><span class="co">#&gt; y = 1      161   216.47      191      242  0.0000</span></span>
+<span><span class="co">#&gt; y = 2      143   150.14      128      173  0.5313</span></span>
+<span><span class="co">#&gt; y = 3      123   102.61       84      122  0.0374</span></span>
+<span><span class="co">#&gt; y = 4       87    70.36       55       87  0.0445</span></span>
+<span><span class="co">#&gt; y = 5       53    48.69       36       62  0.5175</span></span></code></pre></div>
 <p>Under NB2 the zero-inflated data show too many zeros (313 against
 286) and, more clearly, too few ones (161 against 216, p &lt; 0.0001):
 to accommodate the extra zeros, the NB2 fit takes a larger dispersion,
@@ -400,7 +400,7 @@ of zeros.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; data:  restricted: y ~ x (NB2)</span></span>
 <span><span class="co">#&gt; full: y ~ x, zero ~1 (NB2, zero-inflated)</span></span>
-<span><span class="co">#&gt; LR = 2.6848, B = 29, p-value = 0.1</span></span>
+<span><span class="co">#&gt; LR = 2.7, B = 29, p-value = 0.1</span></span>
 <span><span class="va">bt1</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/bootstrap_lrtest.html">bootstrap_lrtest</a></span><span class="op">(</span><span class="va">nb2_1</span>, <span class="va">zinb_1</span>, B <span class="op">=</span> <span class="va">B</span>, seed <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
 <span><span class="va">bt1</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -408,18 +408,18 @@ of zeros.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; data:  restricted: y ~ x (NB2)</span></span>
 <span><span class="co">#&gt; full: y ~ x, zero ~1 (NB2, zero-inflated)</span></span>
-<span><span class="co">#&gt; LR = 47.541, B = 29, p-value = 0.03333</span></span>
+<span><span class="co">#&gt; LR = 48, B = 29, p-value = 0.03</span></span>
 <span><span class="va">zt_boot</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/zero_test.html">zero_test</a></span><span class="op">(</span><span class="va">nb2_1</span>, method <span class="op">=</span> <span class="st">"bootstrap"</span>, B <span class="op">=</span> <span class="va">B</span>, seed <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
 <span><span class="va">zt_boot</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  Parametric bootstrap test of zero modification</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; data:  y ~ x (NB2)</span></span>
-<span><span class="co">#&gt; observed = 313, p-value = 0.03333</span></span>
+<span><span class="co">#&gt; observed = 313, p-value = 0.03</span></span>
 <span><span class="co">#&gt; alternative hypothesis: two.sided</span></span>
 <span><span class="co">#&gt; sample estimates:</span></span>
 <span><span class="co">#&gt; expected </span></span>
-<span><span class="co">#&gt; 285.5623</span></span></code></pre></div>
+<span><span class="co">#&gt;    285.6</span></span></code></pre></div>
 <p>The bootstrap LR test leads to the same conclusions as the
 boundary-corrected test: p = 0.1 on the NB2 data (asymptotic p = 0.0507)
 and p = 0.0333 (the smallest attainable with 29 replicates) on the
@@ -447,7 +447,7 @@ covariates, where <code><a href="../reference/regCompTest.html">regCompTest()</a
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; data:  restricted: y ~ x (NB2)</span></span>
 <span><span class="co">#&gt; full: y ~ x, zero ~x (NB2, zero-inflated)</span></span>
-<span><span class="co">#&gt; LR = 47.915, B = 29, p-value = 0.03333</span></span></code></pre></div>
+<span><span class="co">#&gt; LR = 48, B = 29, p-value = 0.03</span></span></code></pre></div>
 <p>With 29 replicates the smallest attainable p-value is 0.033; use
 several hundred replicates for reported results. The number of failed
 refits is reported; if it is more than a few percent, the bootstrap
@@ -467,7 +467,7 @@ shows the fit at every count:</p>
 <code class="sourceCode R"><span><span class="va">op</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/rootogram.html">rootogram</a></span><span class="op">(</span><span class="va">nb2_1</span>, max_count <span class="op">=</span> <span class="fl">10</span>, main <span class="op">=</span> <span class="st">"NB2"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/rootogram.html">rootogram</a></span><span class="op">(</span><span class="va">zinb_1</span>, max_count <span class="op">=</span> <span class="fl">10</span>, main <span class="op">=</span> <span class="st">"Zero-inflated NB2"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="testing-for-excess-zeros_files/figure-html/rootograms-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="figures/testing-for-excess-zeros-rootograms-1.png"></p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span><span class="va">op</span><span class="op">)</span></span></code></pre></div>
 <p>In these hanging rootograms a bar that ends below zero marks a count
@@ -495,16 +495,16 @@ covers rootograms and probability calibration in more detail.</p>
 <span><span class="co">#&gt;  Exact Poisson-binomial test of zero modification</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; data:  art ~ fem + mar + kid5 + phd + ment (NB2)</span></span>
-<span><span class="co">#&gt; observed = 275, p-value = 0.8421</span></span>
+<span><span class="co">#&gt; observed = 275, p-value = 0.8</span></span>
 <span><span class="co">#&gt; alternative hypothesis: two.sided</span></span>
 <span><span class="co">#&gt; sample estimates:</span></span>
 <span><span class="co">#&gt; expected </span></span>
-<span><span class="co">#&gt; 277.7901</span></span>
+<span><span class="co">#&gt;    277.8</span></span>
 <span><span class="va">lr_b</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/regCompTest.html">regCompTest</a></span><span class="op">(</span><span class="va">zinb_b</span>, model2 <span class="op">=</span> <span class="va">nb2_b</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>LR <span class="op">=</span> <span class="va">lr_b</span><span class="op">$</span><span class="va">LR</span>, LR_pvalue <span class="op">=</span> <span class="va">lr_b</span><span class="op">$</span><span class="va">LR_pvalue</span>,</span>
 <span>  pi_hat <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Logistic.html" class="external-link">plogis</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">zinb_b</span><span class="op">)</span><span class="op">[[</span><span class="st">"Zero:(Intercept)"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt;           LR    LR_pvalue       pi_hat </span></span>
-<span><span class="co">#&gt; 0.000000e+00 1.000000e+00 4.442605e-06</span></span></code></pre></div>
+<span><span class="co">#&gt;        LR LR_pvalue    pi_hat </span></span>
+<span><span class="co">#&gt; 0.000e+00 1.000e+00 4.446e-06</span></span></code></pre></div>
 <p>NB2 already reproduces the share of zeros in these data (275
 observed, 278 expected, p = 0.842), and a constant zero-inflation
 probability adds nothing: its estimated probability is essentially 0

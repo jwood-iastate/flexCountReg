@@ -1,3 +1,14 @@
+## Resubmission
+
+This is a resubmission. In response to the automated incoming checks of
+the previous submission, I have:
+
+* Removed the link to https://www.gnu.org/software/gsl/doc/html/specfunc.html
+  from man/NegativeBinomialLindley.Rd. The site was timing out.
+
+The possibly misspelled words reported in DESCRIPTION are explained under
+"R CMD check results" below.
+
 ## Submission
 
 This is an update of flexCountReg from version 0.1.1 to 1.0.0. It is a
@@ -23,6 +34,17 @@ NEWS.md lists the changes in detail.
 ## R CMD check results
 
 0 errors | 0 warnings | 0 notes
+
+The CRAN incoming feasibility check reports possibly misspelled words in
+DESCRIPTION. All of them are spelled correctly:
+
+* Surnames of cited authors: Dhaene, Einbeck, Fasiolo, Grün, Hausman,
+  Jochmans, Karlis, Kleiber, Leisch, Liang, Mannering, Mundlak,
+  Nikoloulopoulos, Pinheiro, Shabab, Smyth, Waterman, Wedel, Wooldridge
+  and Zeileis.
+* Names of count distributions: Delaporte, Lindley, Polya (as in
+  Polya-Aeppli), Aeppli and Sichel.
+* Standard technical terms: elasticities, rootograms and underreporting.
 
 ## Reverse dependencies
 

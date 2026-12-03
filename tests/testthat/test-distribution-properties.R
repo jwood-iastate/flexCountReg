@@ -1,3 +1,7 @@
+# Slow: skipped on CRAN to keep R CMD check short. It runs locally and
+# on GitHub Actions, where NOT_CRAN is true.
+skip_on_cran()
+
 # Property tests for the count distributions' d/p/q/r functions: the PMF sums
 # to one, the CDF is the cumulative PMF (also in the upper tail and on the
 # log scale), the quantile function inverts the CDF, log densities agree,

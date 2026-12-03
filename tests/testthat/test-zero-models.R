@@ -1,3 +1,7 @@
+# Slow: skipped on CRAN to keep R CMD check short. It runs locally and
+# on GitHub Actions, where NOT_CRAN is true.
+skip_on_cran()
+
 # Zero-inflated and hurdle models (zero_formula / zero_type in countreg()).
 
 zi_data <- function(n = 3000, seed = 5) {

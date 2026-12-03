@@ -1,3 +1,7 @@
+# Slow: skipped on CRAN to keep R CMD check short. It runs locally and
+# on GitHub Actions, where NOT_CRAN is true.
+skip_on_cran()
+
 test_that("NB-2 model runs and returns correct output", {
   data("washington_roads")
   washington_roads$AADTover10k <- ifelse(washington_roads$AADT>10000,1,0)

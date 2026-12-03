@@ -7,9 +7,7 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r, include = FALSE}
-knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
-```
+
 
 flexCountReg has many count distributions built in (see `?count_families`).
 When the one you need is not among them, you can define it yourself with
@@ -21,7 +19,8 @@ residuals, rootograms, simulation) works from it.
 This article builds a distribution that is not in the package, checks it,
 fits it, and compares it with the built-in negative binomial.
 
-```{r setup}
+
+``` r
 library(flexCountReg)
 data("washington_roads")
 ```
@@ -49,7 +48,8 @@ link, which sets the scale of its linear predictor: `"log"` for a positive
 parameter, `"logit"` for a probability and `"identity"` for any real value.
 `start` is the starting value on that scale.
 
-```{r define}
+
+``` r
 oinb <- new_count_family(
   name = "OINB",
   params = list(alpha = count_param("log", start = -1),
@@ -68,6 +68,9 @@ oinb <- new_count_family(
     ey2 - m^2
   })
 oinb
+#> Count family "OINB" with parameter(s) alpha (log link), omega (logit link)
+#>   mean: user function
+#>   supplied: logpmf, mean, variance
 ```
 
 `logpmf` receives vectors `y` and `mu` and a list `par` with one vector per
@@ -91,22 +94,39 @@ parameter values: the probabilities must sum to one, the mean and variance
 functions must agree with the PMF, the function must be vectorized, and
 missing or invalid inputs must not cause errors.
 
-```{r check}
+
+``` r
 chk <- check_count_family(oinb, mu = c(0.2, 2, 20),
                           par = list(alpha = c(0.2, 2),
                                      omega = c(0.05, 0.5)))
+#>                        check   ok                                    detail
+#>                PMF sums to 1 TRUE               largest |sum - 1| = 2.1e-13
+#>       mean() matches the PMF TRUE          largest relative error = 2.3e-13
+#>   variance() matches the PMF TRUE          largest relative error = 6.8e-12
+#>            vectorized over y TRUE                                        ok
+#>              NA mean handled TRUE                                  no error
+#>  invalid mean gives no error TRUE no error (the row is given probability 0)
 ```
 
 A family that fails a check gives a warning naming the failed checks. For
 example, a variance that scales the negative binomial variance by
 $1 - \omega$ and ignores the extra ones:
 
-```{r check-bad}
+
+``` r
 wrong <- oinb
 wrong$variance <- function(mu, par) (1 - par$omega) * (mu + par$alpha * mu^2)
 chk <- check_count_family(wrong, mu = c(0.2, 2, 20),
                           par = list(alpha = c(0.2, 2),
                                      omega = c(0.05, 0.5)))
+#>                        check    ok                                    detail
+#>                PMF sums to 1  TRUE               largest |sum - 1| = 2.1e-13
+#>       mean() matches the PMF  TRUE          largest relative error = 2.3e-13
+#>   variance() matches the PMF FALSE             largest relative error = 0.64
+#>            vectorized over y  TRUE                                        ok
+#>              NA mean handled  TRUE                                  no error
+#>  invalid mean gives no error  TRUE no error (the row is given probability 0)
+#> Warning: Failed checks: variance() matches the PMF
 ```
 
 ## 4. Fit it
@@ -114,24 +134,49 @@ chk <- check_count_family(wrong, mu = c(0.2, 2, 20),
 Pass the family object as `family`. The coefficients of the distribution
 parameters are labelled by their link: `ln(alpha)` and `logit(omega)`.
 
-```{r fit}
+
+``` r
 f <- Total_crashes ~ lnaadt + lnlength + speed50
 m_oinb <- countreg(f, data = washington_roads, family = oinb,
                    method = "BFGS")
 summary(m_oinb)
+#> Call:
+#> countreg(formula = f, data = washington_roads, family = oinb, 
+#>     method = "BFGS")
+#> 
+#> Model: countreg | family: OINB | optimizer: BFGS
+#> Iterations: 40 
+#> Convergence: successful convergence 
+#> 
+#> Coefficients (standard errors: Hessian-based):
+#>              Estimate Std. Error z value Pr(>|z|)    
+#> (Intercept)   -8.8891     0.5746  -15.47  < 2e-16 ***
+#> lnaadt         1.0964     0.0680   16.12  < 2e-16 ***
+#> lnlength       0.7704     0.0748   10.30  < 2e-16 ***
+#> speed50       -0.5401     0.1095   -4.93  8.1e-07 ***
+#> ln(alpha)     -1.0264     0.2534   -4.05  5.1e-05 ***
+#> logit(omega)  -5.5742     2.8808   -1.93    0.053 .  
+#> ---
+#> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+#> 
+#> Log-likelihood: -1085 | AIC: 2182 | BIC: 2214 
+#> N: 1501
 ```
 
 Compare it with the built-in negative binomial, which is the special case
 $\omega = 0$:
 
-```{r compare}
+
+``` r
 m_nb2 <- countreg(f, data = washington_roads, family = "NB2",
                   method = "BFGS")
 c(NB2 = AIC(m_nb2), OINB = AIC(m_oinb))
+#>  NB2 OINB 
+#> 2180 2182
 ```
 
 These road segments have no excess ones. The estimate of $\omega$ is
-`r signif(plogis(coef(m_oinb)[["logit(omega)"]]), 2)`, at the boundary of
+0.0038, at the boundary of
 its space, so its standard error is not available (the warning above), and
 the AIC prefers the negative binomial. The frequency table in Section 5
 shows why: there are fewer ones than the negative binomial predicts, not
@@ -140,7 +185,8 @@ more.
 When the extra ones are there, the family finds them. Here 20% of the
 counts of a negative binomial sample are replaced by ones:
 
-```{r simulated}
+
+``` r
 set.seed(42)
 n <- 2000
 sim <- data.frame(x = rnorm(n))
@@ -149,19 +195,26 @@ sim$y[runif(n) < 0.2] <- 1
 s_oinb <- countreg(y ~ x, data = sim, family = oinb, method = "BFGS")
 s_nb2 <- countreg(y ~ x, data = sim, family = "NB2", method = "BFGS")
 c(NB2 = AIC(s_nb2), OINB = AIC(s_oinb))
+#>  NB2 OINB 
+#> 7538 7297
 # omega (true 0.2) and alpha (true 0.5)
 c(omega = plogis(coef(s_oinb)[["logit(omega)"]]),
   alpha = exp(coef(s_oinb)[["ln(alpha)"]]))
+#>  omega  alpha 
+#> 0.2066 0.5076
 ```
 
 As with the built-in families, each distribution parameter can have its own
 regression: `dis_param_formula_1` models the first parameter ($\alpha$) and
 `dis_param_formula_2` the second ($\omega$), on their link scales.
 
-```{r dis-formula}
+
+``` r
 m_oinb2 <- countreg(f, data = washington_roads, family = oinb,
                     dis_param_formula_2 = ~ speed50, method = "BFGS")
 coef(m_oinb2)[c("logit(omega):(Intercept)", "logit(omega):speed50")]
+#> logit(omega):(Intercept)     logit(omega):speed50 
+#>                   -4.750                   -3.187
 ```
 
 ## 5. Everything else works from the PMF
@@ -169,11 +222,18 @@ coef(m_oinb2)[c("logit(omega):(Intercept)", "logit(omega):speed50")]
 Predictions of the mean use the family's `mean` function; probabilities,
 quantile residuals, rootograms and simulation use the PMF.
 
-```{r methods}
+
+``` r
 nd <- washington_roads[1:3, ]
 predict(m_oinb, newdata = nd)                      # E[Y]
+#> [1] 0.7790 0.7086 1.0442
 round(predict(m_oinb, newdata = nd, type = "prob")[, 1:5], 3)
+#>          0     1     2     3     4
+#> [1,] 0.501 0.309 0.126 0.044 0.014
+#> [2,] 0.530 0.303 0.115 0.037 0.011
+#> [3,] 0.410 0.316 0.161 0.070 0.028
 head(residuals(m_oinb, type = "quantile"))
+#> [1] -1.2686  1.2135  1.1184 -0.1828 -1.3905  0.5136
 sims <- simulate(m_oinb, nsim = 2, seed = 1)
 ```
 
@@ -181,23 +241,33 @@ Observed and expected frequencies of the small counts show whether extra
 ones are needed. For the road data both models predict more ones than were
 observed:
 
-```{r frequencies}
+
+``` r
 expected <- function(m) {
   colSums(predict(m, newdata = washington_roads, type = "prob")[, 1:5])
 }
 rbind(observed = tabulate(washington_roads$Total_crashes + 1, 5),
       NB2 = round(expected(m_nb2), 1),
       OINB = round(expected(m_oinb), 1))
+#>             0     1    2    3    4
+#> observed 1101 242.0 91.0 30.0 23.0
+#> NB2      1095 254.2 84.0 35.2 16.3
+#> OINB     1094 256.0 82.9 34.9 16.2
 ```
 
 The family also works in random-parameter models and finite mixtures:
 
-```{r rp}
+
+``` r
 m_rp <- countreg_rp(Total_crashes ~ lnaadt + lnlength,
                     rpar_formula = ~ -1 + speed50,
                     data = washington_roads, family = oinb,
                     group_var = "ID", ndraws = 50)
 coef(m_rp)
+#>    (Intercept)         lnaadt       lnlength   speed50:Mean speed50:St.Dev 
+#>        -8.8710         1.0941         0.7681        -0.7065         0.5809 
+#>      ln(alpha)   logit(omega) 
+#>        -1.2604        -5.5365
 ```
 
 ## 6. Saving and sharing a fitted model
@@ -206,11 +276,13 @@ The fitted model stores the family, so it can be saved and used in another
 R session, on another computer, or in parallel workers, without defining
 the family again:
 
-```{r save}
+
+``` r
 path <- tempfile(fileext = ".rds")
 saveRDS(m_oinb, path)
 m_again <- readRDS(path)
 predict(m_again, newdata = nd)
+#> [1] 0.7790 0.7086 1.0442
 ```
 
 Two families with the same `name` but different definitions are kept

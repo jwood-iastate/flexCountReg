@@ -7,10 +7,7 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r, include = FALSE}
-knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7,
-                      fig.height = 4)
-```
+
 
 Many recorded counts miss events: crashes without injuries are not all
 reported to the police, and not every case of a disease reaches a
@@ -22,7 +19,8 @@ are simulated, so the truth is known; with real data, the true counts and
 reporting rates are not observed, and their estimates rest on the
 assumptions described below.
 
-```{r setup}
+
+``` r
 library(flexCountReg)
 ```
 
@@ -57,7 +55,8 @@ the data can identify: a lower true rate with complete reporting and a
 higher true rate with incomplete reporting give exactly the same reported
 counts. flexCountReg refuses this model:
 
-```{r intercept-only}
+
+``` r
 set.seed(1)
 toy <- data.frame(x = rnorm(200))
 toy$y <- rpois(200, exp(0.5 + 0.3 * toy$x))
@@ -65,6 +64,11 @@ res <- tryCatch(
   countreg(y ~ x, data = toy, family = "NB2", underreport_formula = ~ 1),
   error = function(e) conditionMessage(e))
 cat(strwrap(res), sep = "\n")
+#> An intercept-only `underreport_formula` is not identified: a constant
+#> reporting probability p and the count-model intercept b0 enter the
+#> likelihood only through exp(b0) * p. Add variables that affect
+#> reporting but not the true counts, or analyze the reported counts
+#> without an underreporting model.
 ```
 
 Separating the two parts needs information about reporting that does not
@@ -89,7 +93,8 @@ $\alpha = 0.5$. A reporting variable $w \sim U(0, 1)$ affects only the
 reporting probability, $p = \mathrm{logit}^{-1}(\gamma_0 + \gamma_1 w)$.
 Two designs differ in how much the reporting probability varies:
 
-```{r sim}
+
+``` r
 simulate_reports <- function(n, seed, gamma) {
   set.seed(seed)
   x <- rnorm(n)
@@ -101,6 +106,9 @@ simulate_reports <- function(n, seed, gamma) {
 }
 designs <- list(weak = c(1.5, -2), strong = c(3, -5))
 sapply(designs, function(g) round(plogis(g[1] + g[2] * c(w0 = 0, w1 = 1)), 2))
+#>    weak strong
+#> w0 0.82   0.95
+#> w1 0.38   0.12
 ```
 
 In the *weak* design the reporting probability runs from 0.82 down to
@@ -109,13 +117,34 @@ down to 0.12.
 
 ### One sample from each design
 
-```{r fit-one}
+
+``` r
 fits <- lapply(designs, function(g) {
   d <- simulate_reports(2000, seed = 8, gamma = g)
   countreg(y ~ x, data = d, family = "NB2", underreport_formula = ~ w,
            method = "BFGS")
 })
+#> Warning: The underreporting model is weakly identified: the estimates of
+#> Underreporting:(Intercept) and (Intercept) have correlation -0.994. The data
+#> barely separate the true count mean from the reporting probability; interpret
+#> the true-count estimates with caution, and consider reporting variables that do
+#> not affect the true counts or external validation data.
 lapply(fits, function(m) round(summary(m)$coefficients[, 1:2], 3))
+#> $weak
+#>                            Estimate Std. Error
+#> (Intercept)                   1.089      0.337
+#> x                             0.541      0.024
+#> ln(alpha)                    -0.711      0.075
+#> Underreporting:(Intercept)    1.201      1.236
+#> Underreporting:w             -1.936      0.836
+#> 
+#> $strong
+#>                            Estimate Std. Error
+#> (Intercept)                   0.988      0.063
+#> x                             0.517      0.025
+#> ln(alpha)                    -0.694      0.076
+#> Underreporting:(Intercept)    3.182      0.493
+#> Underreporting:w             -5.234      0.535
 ```
 
 The truth is $\beta_0 = 1$, $\beta_x = 0.5$ and
@@ -136,7 +165,8 @@ One sample can be lucky or unlucky. Twenty replicate samples of 2,000 rows
 from each design give the following estimates (an illustration, not a
 full simulation study):
 
-```{r replicates}
+
+``` r
 recover_one <- function(seed, gamma) {
   d <- simulate_reports(2000, seed, gamma)
   warned <- FALSE
@@ -171,19 +201,25 @@ recovery_table <- do.call(rbind, lapply(names(designs), function(k) {
 }))
 recovery_table[, 4:6] <- round(recovery_table[, 4:6], 3)
 recovery_table
+#>   design       parameter truth   mean median    sd converged warned
+#> 1   weak     (Intercept)   1.0  1.167  1.019 0.525        20     11
+#> 2   weak               x   0.5  0.501  0.505 0.024        20     11
+#> 3   weak Rep:(Intercept)   1.5  1.498  1.295 1.570        20     11
+#> 4   weak           Rep:w  -2.0 -2.214 -1.820 1.061        20     11
+#> 5 strong     (Intercept)   1.0  0.990  0.974 0.084        20      0
+#> 6 strong               x   0.5  0.504  0.508 0.024        20      0
+#> 7 strong Rep:(Intercept)   3.0  3.102  2.977 0.671        20      0
+#> 8 strong           Rep:w  -5.0 -5.097 -4.907 0.705        20      0
 ```
 
-```{r recovery-summary, include = FALSE}
-warned <- sapply(recovery, function(r) sum(r[, "warned"]))
-sd_rep <- sapply(recovery, function(r) sd(r[, 3], na.rm = TRUE))
-```
+
 
 The summaries use all converged fits; `warned` counts the fits for which
 flexCountReg warned that the underreporting model is weakly identified.
-In the strong design, `r warned[["strong"]]` of 20 fits gave that warning
+In the strong design, 0 of 20 fits gave that warning
 and the estimates centre on the truth. In the weak design
-`r warned[["weak"]]` of 20 fits gave it, and the reporting intercept has a
-standard deviation of `r round(sd_rep[["weak"]], 1)` logit units across
+11 of 20 fits gave it, and the reporting intercept has a
+standard deviation of 1.6 logit units across
 replicates: the estimates are unstable even though $w$ is a valid
 exclusion restriction. (Discarding the warned fits would not help: the
 remaining ones would be a selected, biased subset.)
@@ -193,7 +229,8 @@ remaining ones would be a selected, biased subset.)
 For the strong-design fit, the three predictions at $x = 0$ across $w$,
 with the simulated truth as dashed lines:
 
-```{r predictions, fig.height = 4.5}
+
+``` r
 m <- fits$strong
 grid <- data.frame(x = 0, w = seq(0, 1, length.out = 50))
 pred <- data.frame(grid,
@@ -210,6 +247,11 @@ legend("bottomleft", c("true", "reported"), col = 1:2, lwd = 2, bty = "n")
 plot(pred$w, pred$p, type = "l", lwd = 2, col = 4, ylim = c(0, 1),
      xlab = "w", ylab = "Probability", main = "Reporting probability")
 lines(pred$w, plogis(3 - 5 * pred$w), lty = 2, col = 4)
+```
+
+![](figures/underreporting-and-identification-predictions-1.png)
+
+``` r
 par(op)
 ```
 
@@ -227,7 +269,8 @@ logit and probit reporting models, a model that ignores underreporting
 probabilities as known (an offset of $\log p$, as with external
 information):
 
-```{r sensitivity}
+
+``` r
 d <- simulate_reports(2000, seed = 8, gamma = designs$strong)
 d$log_p <- log(d$p)
 models <- list(
@@ -251,13 +294,18 @@ sens <- t(sapply(models, function(m) {
     AIC = AIC(m))
 }))
 round(sens, 3)
+#>         beta_x true_mean_x0 p_w0  p_w1  AIC
+#> logit    0.517        2.685 0.96 0.114 6538
+#> probit   0.518        2.687 0.97 0.109 6538
+#> ignore   0.519           NA   NA    NA 6587
+#> known_p  0.517           NA   NA    NA 6534
 ```
 
 The true mean at $x = 0$ is $e^1 \approx 2.718$, and the true reporting
-probabilities are `r round(plogis(3), 3)` at $w = 0$ and
-`r round(plogis(-2), 3)` at $w = 1$. The known-$p$ model has no reporting
+probabilities are 0.953 at $w = 0$ and
+0.119 at $w = 1$. The known-$p$ model has no reporting
 parameters (its true mean is $\exp(\beta_0)$ =
-`r round(exp(coef(models$known_p)[["(Intercept)"]]), 3)`; the offset gives
+2.719; the offset gives
 the reporting). Here the logit and probit links give similar answers
 because the reporting probability spans most of (0, 1); with less
 variation, the true-count level depends more on which link is assumed.
@@ -271,7 +319,8 @@ If $w$ also enters the count model, the exclusion restriction is gone, and
 only the functional form of the link remains. Fitted to the same
 strong-design sample:
 
-```{r both}
+
+``` r
 both <- withCallingHandlers(
   countreg(y ~ x + w, data = d, family = "NB2", underreport_formula = ~ w,
            method = "BFGS"),
@@ -279,10 +328,21 @@ both <- withCallingHandlers(
     message("Warning: ", conditionMessage(w))
     invokeRestart("muffleWarning")
   })
+#> Warning: The underreporting model is weakly identified: the estimates of Underreporting:(Intercept) and (Intercept) have correlation -0.999. The data barely separate the true count mean from the reporting probability; interpret the true-count estimates with caution, and consider reporting variables that do not affect the true counts or external validation data.
 round(summary(both)$coefficients[, 1:2], 3)
+#>                            Estimate Std. Error
+#> (Intercept)                   5.237      1.202
+#> x                             0.518      0.025
+#> w                            -6.300      1.246
+#> ln(alpha)                    -0.695      0.076
+#> Underreporting:(Intercept)   -4.224      1.190
+#> Underreporting:w              5.800      0.943
 round(cov2cor(vcov(both))[c("(Intercept)", "w"),
                           c("Underreporting:(Intercept)",
                             "Underreporting:w")], 3)
+#>             Underreporting:(Intercept) Underreporting:w
+#> (Intercept)                     -0.999            0.946
+#> w                                0.995           -0.972
 ```
 
 The data were generated with no effect of $w$ on the true count and

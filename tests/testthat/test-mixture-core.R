@@ -1,3 +1,7 @@
+# Slow: skipped on CRAN to keep R CMD check short. It runs locally and
+# on GitHub Actions, where NOT_CRAN is true.
+skip_on_cran()
+
 # Finite mixtures and latent classes: likelihood, estimation engine and
 # parameter bookkeeping. Reference values are computed independently with
 # base R densities.

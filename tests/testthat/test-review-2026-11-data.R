@@ -1,3 +1,7 @@
+# Slow: skipped on CRAN to keep R CMD check short. It runs locally and
+# on GitHub Actions, where NOT_CRAN is true.
+skip_on_cran()
+
 # Review corrections (2026-11): unused factor levels in the model data,
 # temporal_effects() for multivariate fits and tv() smooths, and
 # margEffTable() for multivariate fits.

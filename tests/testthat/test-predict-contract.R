@@ -1,3 +1,7 @@
+# Slow: skipped on CRAN to keep R CMD check short. It runs locally and
+# on GitHub Actions, where NOT_CRAN is true.
+skip_on_cran()
+
 # Prediction contract: one prediction per row of newdata, NA for incomplete
 # rows, training factor levels, offsets, prediction types, and Empirical Bayes
 # predictions for random-parameter models.

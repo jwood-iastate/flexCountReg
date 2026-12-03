@@ -1,3 +1,7 @@
+# Slow: skipped on CRAN to keep R CMD check short. It runs locally and
+# on GitHub Actions, where NOT_CRAN is true.
+skip_on_cran()
+
 # The count families added to countreg() and countreg_rp() in 0.1.2. All are
 # parameterized by the mean mu = exp(X beta); the registry passes the
 # distribution parameters as exp(W delta).

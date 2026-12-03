@@ -1,3 +1,7 @@
+# Slow: skipped on CRAN to keep R CMD check short. It runs locally and
+# on GitHub Actions, where NOT_CRAN is true.
+skip_on_cran()
+
 # countreg_rp(): panel ids, correlated random parameters, distribution
 # parameter formulas, standard-error options and argument validation.
 

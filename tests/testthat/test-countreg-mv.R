@@ -1,3 +1,7 @@
+# Slow: skipped on CRAN to keep R CMD check short. It runs locally and
+# on GitHub Actions, where NOT_CRAN is true.
+skip_on_cran()
+
 # Multivariate count models: countreg_mv()
 
 sim_mv <- function(n = 800, seed = 1) {

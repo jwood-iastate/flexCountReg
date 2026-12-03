@@ -1,3 +1,7 @@
+# Slow: skipped on CRAN to keep R CMD check short. It runs locally and
+# on GitHub Actions, where NOT_CRAN is true.
+skip_on_cran()
+
 # Random parameters within the classes of countreg_mix() / countreg_lc()
 
 sim_lcrp <- function(G = 300, Tn = 4, seed = 1, sd = c(0.4, 0.4), pi1 = 0.6) {

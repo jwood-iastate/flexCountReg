@@ -1,3 +1,7 @@
+# Slow: skipped on CRAN to keep R CMD check short. It runs locally and
+# on GitHub Actions, where NOT_CRAN is true.
+skip_on_cran()
+
 # Probability predictions, quantile residuals, rootograms, and a check of
 # every registered family's density, mean and variance.
 

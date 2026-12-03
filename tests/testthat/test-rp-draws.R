@@ -1,3 +1,7 @@
+# Slow: skipped on CRAN to keep R CMD check short. It runs locally and
+# on GitHub Actions, where NOT_CRAN is true.
+skip_on_cran()
+
 # Per-unit simulation draws in countreg_rp() (review item N4).
 
 test_that("each unit gets its own consecutive block of Halton draws", {

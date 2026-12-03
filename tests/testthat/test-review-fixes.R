@@ -1,3 +1,7 @@
+# Slow: skipped on CRAN to keep R CMD check short. It runs locally and
+# on GitHub Actions, where NOT_CRAN is true.
+skip_on_cran()
+
 # Regression tests for issues found in code review (PR #3).
 
 test_that("repois() bootstrap covariance is the coefficient covariance", {

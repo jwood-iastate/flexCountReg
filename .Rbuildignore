@@ -16,3 +16,5 @@
 ^inst/validation/finite-mixtures/mixture-replicates\.csv$
 ^\.claude$
 ^vignettes/articles$
+^vignettes/.*\.Rmd\.orig$
+^vignettes/precompile\.R$

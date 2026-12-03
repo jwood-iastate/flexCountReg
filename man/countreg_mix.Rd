@@ -337,11 +337,13 @@ lc <- countreg_lc(y ~ 1, data = d, family = "POISSON", classes = 2,
                   n_starts = 5, seed = 42)
 all.equal(logLik(m), logLik(lc))
 
-# Latent-class NB2 regression with a membership covariate
+# Latent-class Poisson regression with a membership covariate, on every
+# eighth abalone to keep the example quick
 data("abalone_rings")
-fit <- countreg_lc(rings ~ shell_weight, data = abalone_rings,
-                   family = "NB2", classes = 2,
-                   membership_formula = ~ sex, n_starts = 5, seed = 1)
+ab <- abalone_rings[seq(1, nrow(abalone_rings), by = 8), ]
+fit <- countreg_lc(rings ~ shell_weight, data = ab,
+                   family = "POISSON", classes = 2,
+                   membership_formula = ~ sex, n_starts = 3, seed = 1)
 summary(fit)
 }
 }

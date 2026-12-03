@@ -5,6 +5,17 @@ the previous submission, I have:
 
 * Removed the link to https://www.gnu.org/software/gsl/doc/html/specfunc.html
   from man/NegativeBinomialLindley.Rd. The site was timing out.
+* Reduced the check time (the previous submission took 59 minutes on
+  r-devel-windows-x86_64):
+  * The 11 slowest vignettes are now precomputed, so building them only
+    formats text.
+  * The slowest test files are skipped on CRAN with `skip_on_cran()`. They
+    still run on GitHub Actions.
+  * The latent-class example in `countreg_mix()` now uses a subset of
+    the data.
+
+  With these changes, `R CMD check --as-cran` takes 11 minutes locally,
+  down from about 73 minutes before.
 
 The possibly misspelled words reported in DESCRIPTION are explained under
 "R CMD check results" below.

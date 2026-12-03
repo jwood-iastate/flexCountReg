@@ -31,6 +31,10 @@ jobs:
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       R_KEEP_PKG_SOURCE: yes
+      # Run the whole test suite, including the slow test files that
+      # skip_on_cran() leaves out of CRAN's checks. The no-suggests job
+      # below keeps CRAN's settings.
+      NOT_CRAN: true
 
     steps:
       - uses: actions/checkout@v4

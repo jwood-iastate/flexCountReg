@@ -7,19 +7,7 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r, include = FALSE}
-knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7,
-                      fig.height = 4)
-has_pscl <- requireNamespace("pscl", quietly = TRUE)
-# Bootstrap replicates. Kept small so the vignette builds quickly; set the
-# environment variable FCR_VIGNETTE_B (e.g. to 499) for a full-size run.
-B <- as.integer(Sys.getenv("FCR_VIGNETTE_B", "29"))
-old_rng <- RNGkind()
-# "p = 0.0497" or "p < 0.0001" for the text
-p_txt <- function(p) {
-  if (p < 1e-4) "p < 0.0001" else paste("p =", signif(p, 3))
-}
-```
+
 
 `vignette("zeros-hurdles-and-sampling", package = "flexCountReg")` explains
 what zero-inflated and hurdle models assume and stresses that a separate
@@ -44,7 +32,8 @@ relative to a Poisson model are often explained by overdispersion (Warton,
 2005), and excess zeros relative to any model can come from a misspecified
 mean. Read every result below as evidence about fit, not about mechanism.
 
-```{r setup}
+
+``` r
 library(flexCountReg)
 ```
 
@@ -80,7 +69,8 @@ flexCountReg deliberately provides no Vuong test. The degeneracy in point 2
 is easy to see: simulate NB2 data with no zero inflation, fit NB2 and
 zero-inflated NB2, and look at the pointwise differences.
 
-```{r vuong-degenerate}
+
+``` r
 set.seed(2024)
 n <- 1000
 x <- rnorm(n)
@@ -103,13 +93,15 @@ vuong <- c(pi_hat = plogis(coef(zinb_0)[["Zero:(Intercept)"]]),
            mean_m = mean(m_i), sd_m = sd(m_i),
            vuong_z = sqrt(n) * mean(m_i) / sd(m_i))
 round(vuong, 4)
+#>  pi_hat  mean_m    sd_m vuong_z 
+#>  0.0202  0.0013  0.0526  0.8069
 ```
 
 The estimated zero-inflation probability is
-`r signif(vuong[["pi_hat"]], 2)`, and the pointwise differences have mean
-`r signif(vuong[["mean_m"]], 2)` and standard deviation
-`r signif(vuong[["sd_m"]], 2)`, against an average pointwise
-log-likelihood of `r round(mean(ll_nb2), 2)`. The two fitted models barely
+0.02, and the pointwise differences have mean
+0.0013 and standard deviation
+0.053, against an average pointwise
+log-likelihood of -2.07. The two fitted models barely
 differ, and the $z$ statistic is a ratio of two small quantities. When
 $\hat\pi$ reaches 0, which happens often when there is no zero inflation,
 every $m_i$ is 0 and the statistic is not defined at all. The tests below
@@ -120,12 +112,15 @@ avoid these problems.
 Two datasets with the same covariate and mean: one ordinary NB2 count (the
 `d0` above) and one in which 20% of the observations are structural zeros.
 
-```{r sim-data}
+
+``` r
 set.seed(2025)
 d1 <- data.frame(x = x,
                  y = ifelse(runif(n) < 0.2, 0,
                             rnbinom(n, size = 4, mu = mu)))
 c(zeros_nb2_data = mean(d0$y == 0), zeros_zinb_data = mean(d1$y == 0))
+#>  zeros_nb2_data zeros_zinb_data 
+#>           0.145           0.313
 
 nb2_1 <- countreg(y ~ x, data = d1, family = "NB2", method = "BFGS")
 zinb_1 <- suppressWarnings(
@@ -154,7 +149,8 @@ the other side.
 `zero_test()` compares the observed number of zeros with the number
 expected under a fitted model:
 
-```{r baseline-zeros}
+
+``` r
 pois_0 <- countreg(y ~ x, data = d0, family = "POISSON", method = "BFGS")
 pois_1 <- countreg(y ~ x, data = d1, family = "POISSON", method = "BFGS")
 
@@ -169,19 +165,24 @@ zt <- rbind(
   "ZINB data, Poisson" = zero_summary(zero_test(pois_1)),
   "ZINB data, NB2" = zero_summary(zero_test(nb2_1)))
 round(zt, 4)
+#>                    observed expected lower_95 upper_95 p_value
+#> NB2 data, Poisson       145    90.81       74      108  0.0000
+#> NB2 data, NB2           145   140.27      120      161  0.6489
+#> ZINB data, Poisson      313   137.77      118      158  0.0000
+#> ZINB data, NB2          313   285.56      259      313  0.0497
 ```
 
 The Poisson model fails the test on both datasets
-(`r p_txt(zt["NB2 data, Poisson", "p_value"])` and
-`r p_txt(zt["ZINB data, Poisson", "p_value"])`), including the one with no
+(p < 0.0001 and
+p < 0.0001), including the one with no
 zero inflation at all: it expects only
-`r round(zt["NB2 data, Poisson", "expected"])` zeros where the NB2 data
-have `r zt["NB2 data, Poisson", "observed"]`. Against NB2, the NB2 data
-pass (`r p_txt(zt["NB2 data, NB2", "p_value"])`), and the zero-inflated
-data show `r zt["ZINB data, NB2", "observed"]` zeros against
-`r round(zt["ZINB data, NB2", "expected"])` expected
-(`r p_txt(zt["ZINB data, NB2", "p_value"])`), `r if (zt["ZINB data, NB2", "p_value"] < 0.05) "an excess, but only just" else "not a significant excess"`.
-The excess is much smaller than the `r round(0.2 * n)` structural zeros
+91 zeros where the NB2 data
+have 145. Against NB2, the NB2 data
+pass (p = 0.649), and the zero-inflated
+data show 313 zeros against
+286 expected
+(p = 0.0497), an excess, but only just.
+The excess is much smaller than the 200 structural zeros
 in the data, because the NB2 fit absorbs part of them; Steps 3 and 4
 detect the zero inflation more clearly.
 
@@ -198,15 +199,35 @@ et al., 2019, and Tang and Tang, 2019). `null_interval` is the central 95%
 range of $Z$ under the fitted model, and the p-value uses the mid-p
 convention for a discrete statistic.
 
-```{r zero-test}
+
+``` r
 zero_test(nb2_1)
+#> 
+#> 	Exact Poisson-binomial test of zero modification
+#> 
+#> data:  y ~ x (NB2)
+#> observed = 313, p-value = 0.05
+#> alternative hypothesis: two.sided
+#> sample estimates:
+#> expected 
+#>    285.6
 zero_test(nb2_1, alternative = "greater")   # inflation only
+#> 
+#> 	Exact Poisson-binomial test of zero modification
+#> 
+#> data:  y ~ x (NB2)
+#> observed = 313, p-value = 0.02
+#> alternative hypothesis: greater
+#> sample estimates:
+#> expected 
+#>    285.6
 ```
 
 The computation is short enough to show in full. The Poisson-binomial
 distribution is built by convolution:
 
-```{r zero-test-by-hand}
+
+``` r
 p0 <- predict(nb2_1, type = "prob", max_count = 0)[, 1]
 f <- 1
 for (pk in p0) f <- c(f * (1 - pk), 0) + c(0, f * pk)   # P(Z = 0..n)
@@ -215,6 +236,8 @@ upper <- sum(f[(z + 1):length(f)]) - 0.5 * f[z + 1]
 lower <- sum(f[1:(z + 1)]) - 0.5 * f[z + 1]
 c(by_hand = min(1, 2 * min(upper, lower)),
   zero_test = zero_test(nb2_1)$p.value)
+#>   by_hand zero_test 
+#>   0.04969   0.04969
 ```
 
 `zero_test()` does the same convolution in compiled code, so it stays fast
@@ -225,24 +248,32 @@ Because only $p_i$ is needed, the same test applies to any count value
 (Wilson and Einbeck, 2015). Testing each small count in turn shows where a
 model's probabilities go wrong:
 
-```{r value-scan}
+
+``` r
 scan <- t(sapply(0:5, function(k)
   zero_summary(zero_test(nb2_1, value = k))))
 rownames(scan) <- paste0("y = ", 0:5)
 round(scan, 4)
+#>       observed expected lower_95 upper_95 p_value
+#> y = 0      313   285.56      259      313  0.0497
+#> y = 1      161   216.47      191      242  0.0000
+#> y = 2      143   150.14      128      173  0.5313
+#> y = 3      123   102.61       84      122  0.0374
+#> y = 4       87    70.36       55       87  0.0445
+#> y = 5       53    48.69       36       62  0.5175
 ```
 
 Under NB2 the zero-inflated data show too many zeros
-(`r scan["y = 0", "observed"]` against
-`r round(scan["y = 0", "expected"])`) and, more clearly, too few ones
-(`r scan["y = 1", "observed"]` against
-`r round(scan["y = 1", "expected"])`,
-`r p_txt(scan["y = 1", "p_value"])`): to accommodate the extra zeros,
+(313 against
+286) and, more clearly, too few ones
+(161 against
+216,
+p < 0.0001): to accommodate the extra zeros,
 the NB2 fit takes a larger dispersion, which moves probability from the
 ones to both the zeros and the larger counts (here 3 and 4, observed
 more often than expected). Under the zero-inflated fit none of the counts
 0 to 5 departs from its expected frequency (the smallest p-value is
-`r signif(min(sapply(0:5, function(k) zero_test(zinb_1, value = k)$p.value)), 2)`).
+0.2).
 
 Two caveats keep this honest:
 
@@ -266,7 +297,8 @@ $\tfrac12\chi^2_0 + \tfrac12\chi^2_1$ (Self and Liang, 1987), so the
 p-value is half the $\chi^2_1$ tail. `regCompTest()` recognizes this
 restriction and reports the corrected p-value:
 
-```{r boundary-lrt}
+
+``` r
 lr0 <- regCompTest(zinb_0, model2 = nb2_0)
 lr1 <- regCompTest(zinb_1, model2 = nb2_1)
 lrt <- rbind(
@@ -275,15 +307,18 @@ lrt <- rbind(
   zinb_data = c(LR = lr1$LR, p_boundary = lr1$LR_pvalue,
                 p_naive_chisq1 = pchisq(lr1$LR, 1, lower.tail = FALSE)))
 signif(lrt, 4)
+#>               LR p_boundary p_naive_chisq1
+#> nb2_data   2.685  5.066e-02      1.013e-01
+#> zinb_data 47.540  2.694e-12      5.387e-12
 ```
 
 The naive $\chi^2_1$ p-value is twice the correct one, so it is
 conservative. On the zero-inflated data the evidence is overwhelming
-(LR = `r round(lrt["zinb_data", "LR"], 1)`), far stronger than the
+(LR = 47.5), far stronger than the
 count-of-zeros test above: the likelihood uses the whole distribution,
 including the shortage of ones. On the NB2 data the boundary p-value is
-`r signif(lrt["nb2_data", "p_boundary"], 3)`, `r if (lrt["nb2_data", "p_boundary"] < 0.05) "below" else if (lrt["nb2_data", "p_boundary"] < 0.1) "just above" else "well above"`
-the 5% level`r if (lrt["nb2_data", "p_boundary"] < 0.1) ". Data without zero inflation give a p-value this small in a minority of samples, which is what the level of a test allows; this sample is one of them, and the estimated zero-inflation probability above is small but not 0" else ""`.
+0.0507, just above
+the 5% level. Data without zero inflation give a p-value this small in a minority of samples, which is what the level of a test allows; this sample is one of them, and the estimated zero-inflation probability above is small but not 0.
 
 The correction has limits, and `regCompTest()` reports no LR test (with a
 reason in `LR_reason`) outside them:
@@ -315,51 +350,63 @@ that the reference distribution includes estimation uncertainty.
 and refits both models; `zero_test(method = "bootstrap")` does the same for
 the count of zeros.
 
-```{r bootstrap}
+
+``` r
 bt0 <- bootstrap_lrtest(nb2_0, zinb_0, B = B, seed = 1)
 bt0
+#> 
+#> 	Parametric bootstrap likelihood-ratio test
+#> 
+#> data:  restricted: y ~ x (NB2)
+#> full: y ~ x, zero ~1 (NB2, zero-inflated)
+#> LR = 2.7, B = 29, p-value = 0.1
 bt1 <- bootstrap_lrtest(nb2_1, zinb_1, B = B, seed = 2)
 bt1
+#> 
+#> 	Parametric bootstrap likelihood-ratio test
+#> 
+#> data:  restricted: y ~ x (NB2)
+#> full: y ~ x, zero ~1 (NB2, zero-inflated)
+#> LR = 48, B = 29, p-value = 0.03
 zt_boot <- zero_test(nb2_1, method = "bootstrap", B = B, seed = 3)
 zt_boot
+#> 
+#> 	Parametric bootstrap test of zero modification
+#> 
+#> data:  y ~ x (NB2)
+#> observed = 313, p-value = 0.03
+#> alternative hypothesis: two.sided
+#> sample estimates:
+#> expected 
+#>    285.6
 ```
 
-```{r bootstrap-text, echo = FALSE, results = "asis"}
-p_min <- 1 / (B + 1)
-at_min <- function(p) if (isTRUE(all.equal(p, p_min)))
-  paste0(" (the smallest attainable with ", B, " replicates)") else ""
-same <- (bt0$p.value < 0.05) == (lr0$LR_pvalue < 0.05) &&
-  (bt1$p.value < 0.05) == (lr1$LR_pvalue < 0.05)
-cat(paste0(
-  "The bootstrap LR test ",
-  if (same) "leads to the same conclusions as" else "disagrees with",
-  " the boundary-corrected test: ", p_txt(bt0$p.value), " on the NB2 data ",
-  "(asymptotic ", p_txt(lr0$LR_pvalue), ") and ", p_txt(bt1$p.value),
-  at_min(bt1$p.value), " on the zero-inflated data. The asymptotic ",
-  "p-value is stored in `asymptotic_p`. The bootstrap count-of-zeros test ",
-  "gives ", p_txt(zt_boot$p.value), at_min(zt_boot$p.value), ", against ",
-  p_txt(zero_test(nb2_1)$p.value), " for the exact version. Refitting NB2 ",
-  "to each dataset simulated from NB2 shows how much the fit itself pulls ",
-  "the expected number of zeros toward the observed one, and the bootstrap ",
-  "reference distribution takes that into account, so it is less ",
-  "conservative than the exact test.\n"))
-```
+The bootstrap LR test leads to the same conclusions as the boundary-corrected test: p = 0.1 on the NB2 data (asymptotic p = 0.0507) and p = 0.0333 (the smallest attainable with 29 replicates) on the zero-inflated data. The asymptotic p-value is stored in `asymptotic_p`. The bootstrap count-of-zeros test gives p = 0.0333 (the smallest attainable with 29 replicates), against p = 0.0497 for the exact version. Refitting NB2 to each dataset simulated from NB2 shows how much the fit itself pulls the expected number of zeros toward the observed one, and the bootstrap reference distribution takes that into account, so it is less conservative than the exact test.
 
 The bootstrap is the method to use when the zero model has covariates,
 where `regCompTest()` reports no LR test:
 
-```{r bootstrap-covariates}
+
+``` r
 zinb_x <- suppressWarnings(
   countreg(y ~ x, data = d1, family = "NB2", zero_formula = ~ x,
            method = "BFGS"))
 lr_x <- suppressWarnings(regCompTest(zinb_x, model2 = nb2_1))
 lr_x$LR_pvalue
+#> [1] NA
 lr_x$LR_reason
+#> [1] "the zero-model slopes are not identified when the zero-inflation probability is 0; use bootstrap_lrtest()"
 bootstrap_lrtest(nb2_1, zinb_x, B = B, seed = 4)
+#> 
+#> 	Parametric bootstrap likelihood-ratio test
+#> 
+#> data:  restricted: y ~ x (NB2)
+#> full: y ~ x, zero ~x (NB2, zero-inflated)
+#> LR = 48, B = 29, p-value = 0.03
 ```
 
-With `r B` replicates the smallest attainable p-value is
-`r signif(1 / (B + 1), 2)`; use several hundred replicates for reported
+With 29 replicates the smallest attainable p-value is
+0.033; use several hundred replicates for reported
 results. The number of failed refits is reported; if it is more than a few
 percent, the bootstrap p-value should not be trusted. Each replicate
 refits the larger model from two starting points (its own estimates and
@@ -373,10 +420,16 @@ A test on the zeros alone can miss a model that gets the zeros right and
 the ones and twos wrong. A rootogram (Kleiber and Zeileis, 2016) shows the
 fit at every count:
 
-```{r rootograms, fig.height = 3.5}
+
+``` r
 op <- par(mfrow = c(1, 2))
 rootogram(nb2_1, max_count = 10, main = "NB2")
 rootogram(zinb_1, max_count = 10, main = "Zero-inflated NB2")
+```
+
+![](figures/testing-for-excess-zeros-rootograms-1.png)
+
+``` r
 par(op)
 ```
 
@@ -389,7 +442,8 @@ rootograms and probability calibration in more detail.
 
 ## An applied example: articles by PhD biochemists
 
-```{r biochem, eval = has_pscl}
+
+``` r
 e <- new.env()
 utils::data("bioChemists", package = "pscl", envir = e)
 b <- e$bioChemists
@@ -400,31 +454,25 @@ zinb_b <- suppressWarnings(
            method = "BFGS"))
 zt_b <- zero_test(nb2_b)
 zt_b
+#> 
+#> 	Exact Poisson-binomial test of zero modification
+#> 
+#> data:  art ~ fem + mar + kid5 + phd + ment (NB2)
+#> observed = 275, p-value = 0.8
+#> alternative hypothesis: two.sided
+#> sample estimates:
+#> expected 
+#>    277.8
 lr_b <- regCompTest(zinb_b, model2 = nb2_b)
 c(LR = lr_b$LR, LR_pvalue = lr_b$LR_pvalue,
   pi_hat = plogis(coef(zinb_b)[["Zero:(Intercept)"]]))
+#>        LR LR_pvalue    pi_hat 
+#> 0.000e+00 1.000e+00 4.446e-06
 ```
 
-```{r biochem-skip, echo = FALSE, results = "asis", eval = !has_pscl}
-cat("*The pscl package is not installed, so this section is not run.*")
-```
 
-```{r biochem-text, echo = FALSE, results = "asis", eval = has_pscl}
-pi_b <- plogis(coef(zinb_b)[["Zero:(Intercept)"]])
-cat(paste0(
-  "NB2 already reproduces the share of zeros in these data (",
-  as.integer(zt_b$statistic), " observed, ", round(zt_b$estimate),
-  " expected, ", p_txt(zt_b$p.value), "), and a constant zero-inflation ",
-  "probability adds ",
-  if (lr_b$LR < 0.01) paste0(
-    "nothing: its estimated probability is essentially 0 (",
-    signif(pi_b, 1), "), so LR = ", signif(lr_b$LR, 1),
-    " and the boundary-corrected ", p_txt(lr_b$LR_pvalue), ".") else
-    paste0("little (LR = ", round(lr_b$LR, 2), ", boundary-corrected ",
-           p_txt(lr_b$LR_pvalue), ")."),
-  if (lr_b$LR < 0.01) " This is the degenerate case of the Vuong test in real data: the two fitted models coincide." else "",
-  "\n"))
-```
+
+NB2 already reproduces the share of zeros in these data (275 observed, 278 expected, p = 0.842), and a constant zero-inflation probability adds nothing: its estimated probability is essentially 0 (4e-06), so LR = 0 and the boundary-corrected p = 1. This is the degenerate case of the Vuong test in real data: the two fitted models coincide.
 The zero model *with covariates* in
 `vignette("zeros-hurdles-and-sampling", package = "flexCountReg")` does
 improve AIC, which says that the probability of a zero varies with the
@@ -469,9 +517,7 @@ The simulations use `set.seed(2024)` and `set.seed(2025)`; the bootstrap
 calls use seeds 1 to 4. The number of bootstrap replicates is read from the
 environment variable `FCR_VIGNETTE_B` (default 29).
 
-```{r restore-rng, include = FALSE}
-do.call(RNGkind, as.list(old_rng))
-```
+
 
 ## References
 

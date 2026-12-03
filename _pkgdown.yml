@@ -43,6 +43,9 @@ articles:
   - simulation-studies
   - user-defined-count-distributions
   - extending-count-distributions
+- title: Release posts
+  contents:
+  - articles/flexCountReg-1-0-0
 
 reference:
 - title: Count regression models
@@ -186,3 +189,6 @@ reference:
 # crandb.r-pkg.org, and a timeout there fails the whole site build.
 news:
   cran_dates: false
+  releases:
+  - text: "flexCountReg 1.0.0"
+    href: articles/flexCountReg-1-0-0.html

@@ -15,3 +15,4 @@
 ^inst/validation/simulation-studies/study-replicates\.csv$
 ^inst/validation/finite-mixtures/mixture-replicates\.csv$
 ^\.claude$
+^vignettes/articles$

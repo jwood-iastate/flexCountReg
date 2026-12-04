@@ -37,6 +37,8 @@ countreg_rp(
   cre = NULL,
   sp = NULL
 )
+
+countreg.rp(...)
 ```
 
 ## Arguments
@@ -277,6 +279,11 @@ countreg_rp(
   optional fixed smoothing parameters, one per penalty of the smooth
   terms (in the order of `model$smooth_table`); by default they are
   selected automatically.
+
+- ...:
+
+  for the deprecated alias `countreg.rp()`, the arguments of
+  `countreg_rp()`.
 
 ## Value
 

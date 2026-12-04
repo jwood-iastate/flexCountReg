@@ -264,10 +264,10 @@ Differences smaller than about two MCSEs are not evidence of anything.
 
 0 of the 800 fits gave a warning. These are NB2 fits to Poisson data,
 where the dispersion approaches its boundary (see
-[`vignette("numerical-reliability", package = "flexCountReg")`](https://jwood-iastate.github.io/flexCountReg/articles/numerical-reliability.html)).
-They are kept in the summaries, because the coefficient of \\x\\ is
-still estimated well; a study whose target was the dispersion would have
-to treat them separately.
+`vignette("numerical-reliability", package = "flexCountReg")`). They are
+kept in the summaries, because the coefficient of \\x\\ is still
+estimated well; a study whose target was the dispersion would have to
+treat them separately.
 
 ## 6. Panel data: keep the independent unit
 

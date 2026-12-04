@@ -21,6 +21,22 @@ poisLind.re(
   print.level = NULL,
   sp = NULL
 )
+
+poislind_re(
+  formula,
+  group_var,
+  data,
+  method = "NM",
+  max.iters = 1000,
+  verbose = FALSE,
+  stderr = "normal",
+  bootstraps = NULL,
+  offset = NULL,
+  weights = NULL,
+  keep_data = TRUE,
+  print.level = NULL,
+  sp = NULL
+)
 ```
 
 ## Arguments

@@ -830,6 +830,7 @@ random parameters, random effects and fixed effects.
 - [`countreg()`](https://jwood-iastate.github.io/flexCountReg/reference/countreg.md)
   : Count regression models
 - [`countreg_rp()`](https://jwood-iastate.github.io/flexCountReg/reference/countreg_rp.md)
+  [`countreg.rp()`](https://jwood-iastate.github.io/flexCountReg/reference/countreg_rp.md)
   : Random Parameters Count Regression Models
 - [`countreg_hier()`](https://jwood-iastate.github.io/flexCountReg/reference/countreg_hier.md)
   : Hierarchical (mixed-effects) count regression
@@ -864,6 +865,7 @@ random parameters, random effects and fixed effects.
 - [`renb()`](https://jwood-iastate.github.io/flexCountReg/reference/renb.md)
   : Estimate a Random Effects Negative Binomial regression model
 - [`poisLind.re()`](https://jwood-iastate.github.io/flexCountReg/reference/poisLindRE.md)
+  [`poislind_re()`](https://jwood-iastate.github.io/flexCountReg/reference/poisLindRE.md)
   : Function for estimating a Random Effects Poisson-Lindley regression
   model
 - [`repois()`](https://jwood-iastate.github.io/flexCountReg/reference/repois.md)

@@ -186,7 +186,7 @@ flexCountReg warns in the cases it can detect (for example a constant
 zero-inflation probability driven to 0, or an underreporting model whose
 reporting and count coefficients are nearly collinear). The simulations
 in
-[`vignette("underreporting-and-identification", package = "flexCountReg")`](https://jwood-iastate.github.io/flexCountReg/articles/underreporting-and-identification.html)
+`vignette("underreporting-and-identification", package = "flexCountReg")`
 show that refitting replicate samples is the most reliable check.
 
 ### Rank deficiency

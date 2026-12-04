@@ -5,6 +5,9 @@ the previous submission, I have:
 
 * Removed the link to https://www.gnu.org/software/gsl/doc/html/specfunc.html
   from man/NegativeBinomialLindley.Rd. The site was timing out.
+* Added usage sections for the exported aliases `countreg.rp()` and
+  `poislind_re()`, which r-devel on Debian reported as exported functions
+  without usage information.
 * Reduced the check time (the previous submission took 59 minutes on
   r-devel-windows-x86_64):
   * Ten specialized vignettes are now articles on the package website

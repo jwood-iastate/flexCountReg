@@ -271,7 +271,6 @@ poisLind.re <- function(formula, group_var, data,
 }
 
 #' @rdname poisLindRE
-#' @usage NULL
 #' @export
 poislind_re <- poisLind.re
 

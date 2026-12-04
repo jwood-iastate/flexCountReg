@@ -98,6 +98,8 @@
 #' @param sp optional fixed smoothing parameters, one per penalty of the
 #'   smooth terms (in the order of \code{model$smooth_table}); by default
 #'   they are selected automatically.
+#' @param ... for the deprecated alias \code{countreg.rp()}, the arguments
+#'   of \code{countreg_rp()}.
 #' @param keep_data logical; if \code{FALSE}, the training data are not stored
 #'   in the fitted object. \code{predict()} then needs \code{newdata}.
 #' @param offset the name of a variable, or vector of variable names, to be
@@ -882,7 +884,6 @@ countreg_rp <- function(formula, rpar_formula, data, family = "NB2",
 }
 
 #' @rdname countreg_rp
-#' @usage NULL
 #' @export
 countreg.rp <- function(...) {
   .fcr_deprecated_fun("countreg.rp", "countreg_rp")

@@ -37,6 +37,8 @@ countreg_rp(
   cre = NULL,
   sp = NULL
 )
+
+countreg.rp(...)
 }
 \arguments{
 \item{formula}{an R formula. This formula should specify the outcome and the
@@ -212,6 +214,9 @@ effects.}
 \item{sp}{optional fixed smoothing parameters, one per penalty of the
 smooth terms (in the order of \code{model$smooth_table}); by default
 they are selected automatically.}
+
+\item{...}{for the deprecated alias \code{countreg.rp()}, the arguments
+of \code{countreg_rp()}.}
 }
 \value{
 An object of class \code{flexCountReg} which is a list with the following components:

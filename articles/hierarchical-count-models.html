@@ -63,7 +63,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Hierarchical count models</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/jwood-iastate/flexCountReg/blob/main/vignettes/hierarchical-count-models.Rmd" class="external-link"><code>vignettes/hierarchical-count-models.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/jwood-iastate/flexCountReg/blob/main/vignettes/articles/hierarchical-count-models.Rmd" class="external-link"><code>vignettes/articles/hierarchical-count-models.Rmd</code></a></small>
       <div class="d-none name"><code>hierarchical-count-models.Rmd</code></div>
     </div>
 
@@ -156,7 +156,7 @@ They are shrunk towards zero, more so for sites with little information.
 <span><span class="co">#&gt; R-1  0.20312721</span></span>
 <span><span class="co">#&gt; R-2  0.08408975</span></span>
 <span><span class="co">#&gt; R-3 -0.05997694</span></span>
-<span><span class="co">#&gt; R-4  0.47914043</span></span>
+<span><span class="co">#&gt; R-4  0.47914042</span></span>
 <span><span class="co">#&gt; R-5  0.09240978</span></span>
 <span><span class="co">#&gt; R-6  0.38168445</span></span>
 <span><span class="fu"><a href="https://rdrr.io/pkg/nlme/man/VarCorr.html" class="external-link">VarCorr</a></span><span class="op">(</span><span class="va">h</span><span class="op">)</span></span>
@@ -195,7 +195,7 @@ its own effect of <code>cover</code>, with a correlation between them.
 <span><span class="fu"><a href="https://rdrr.io/pkg/nlme/man/VarCorr.html" class="external-link">VarCorr</a></span><span class="op">(</span><span class="va">h3</span><span class="op">)</span></span>
 <span><span class="co">#&gt;  Groups Name        Variance  Std.Dev. </span></span>
 <span><span class="co">#&gt;  site   (Intercept) 2.626e-01 5.125e-01</span></span>
-<span><span class="co">#&gt;  site   cover       1.984e-16 1.409e-08</span></span></code></pre></div>
+<span><span class="co">#&gt;  site   cover       1.913e-16 1.383e-08</span></span></code></pre></div>
 <p>The slope’s standard deviation is estimated at zero, so
 <code>cover</code> has the same effect at every site. A variance on the
 boundary is a <strong>singular fit</strong>: <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> says
@@ -341,10 +341,10 @@ slower than the others.</p>
 <span><span class="co">#&gt;  Wald test of correlated random effects (group means)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; data:  countreg_hier(formula = Total_crashes ~ lnaadt + speed50 + offset(lnlength) +      (1 | ID), data = w, family = "POISSON", cre = ~lnaadt)</span></span>
-<span><span class="co">#&gt; Wald chi-squared = 7.1609, df = 1, p-value = 0.007451</span></span>
+<span><span class="co">#&gt; Wald chi-squared = 7.1607, df = 1, p-value = 0.007452</span></span>
 <span><span class="co">#&gt; sample estimates:</span></span>
 <span><span class="co">#&gt; mean_lnaadt </span></span>
-<span><span class="co">#&gt;    1.855635</span></span></code></pre></div>
+<span><span class="co">#&gt;    1.855634</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="families-and-engines">11. Families and engines<a class="anchor" aria-label="anchor" href="#families-and-engines"></a>

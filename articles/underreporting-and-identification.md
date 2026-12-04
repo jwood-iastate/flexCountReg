@@ -199,7 +199,7 @@ recovery_table
 #>   design       parameter truth   mean median    sd converged warned
 #> 1   weak     (Intercept)   1.0  1.167  1.019 0.525        20     11
 #> 2   weak               x   0.5  0.501  0.505 0.024        20     11
-#> 3   weak Rep:(Intercept)   1.5  1.498  1.295 1.570        20     11
+#> 3   weak Rep:(Intercept)   1.5  1.498  1.295 1.571        20     11
 #> 4   weak           Rep:w  -2.0 -2.214 -1.820 1.061        20     11
 #> 5 strong     (Intercept)   1.0  0.990  0.974 0.084        20      0
 #> 6 strong               x   0.5  0.504  0.508 0.024        20      0
@@ -241,7 +241,7 @@ plot(pred$w, pred$p, type = "l", lwd = 2, col = 4, ylim = c(0, 1),
 lines(pred$w, plogis(3 - 5 * pred$w), lty = 2, col = 4)
 ```
 
-![](figures/underreporting-and-identification-predictions-1.png)
+![](underreporting-and-identification_files/figure-html/predictions-1.png)
 
 ``` r
 
@@ -287,11 +287,11 @@ sens <- t(sapply(models, function(m) {
     AIC = AIC(m))
 }))
 round(sens, 3)
-#>         beta_x true_mean_x0 p_w0  p_w1  AIC
-#> logit    0.517        2.685 0.96 0.114 6538
-#> probit   0.518        2.687 0.97 0.109 6538
-#> ignore   0.519           NA   NA    NA 6587
-#> known_p  0.517           NA   NA    NA 6534
+#>         beta_x true_mean_x0 p_w0  p_w1      AIC
+#> logit    0.517        2.685 0.96 0.114 6537.581
+#> probit   0.518        2.687 0.97 0.109 6538.008
+#> ignore   0.519           NA   NA    NA 6586.763
+#> known_p  0.517           NA   NA    NA 6533.877
 ```
 
 The true mean at \\x = 0\\ is \\e^1 \approx 2.718\\, and the true

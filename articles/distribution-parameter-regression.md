@@ -127,7 +127,7 @@ barplot(P[, 1:13], beside = TRUE, names.arg = 0:12,
 ```
 
 ![Fitted probabilities for the two profiles: same mean, different
-dispersion.](distribution-parameter-regression_files/figure-html/pmf-plot-1.png)
+dispersion.](figures/distribution-parameter-regression-pmf-plot-1.png)
 
 Fitted probabilities for the two profiles: same mean, different
 dispersion.

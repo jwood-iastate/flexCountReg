@@ -227,32 +227,33 @@ fit conjugate random effects in closed form.
 ``` r
 # \donttest{
 data("washington_roads")
+# A random intercept for each road segment. With it, an NB2 model's
+# overdispersion goes to zero on these data, so a Poisson model is used.
 h <- countreg_hier(Total_crashes ~ lnaadt + speed50 + offset(lnlength) +
-                     (1 | ID), data = washington_roads, family = "NB2")
+                     (1 | ID), data = washington_roads, family = "POISSON")
 summary(h)
-#> Hierarchical count model: NB2
+#> Hierarchical count model: POISSON
 #> Integration: adaptive Gauss-Hermite quadrature, 9 points
-#> Call: countreg_hier(formula = Total_crashes ~ lnaadt + speed50 + offset(lnlength) + (1 | ID), data = washington_roads, family = "NB2")
+#> Call: countreg_hier(formula = Total_crashes ~ lnaadt + speed50 + offset(lnlength) + (1 | ID), data = washington_roads, family = "POISSON")
 #> 
 #> Random effects:
 #>  Groups Name        Variance Std.Dev.
-#>  ID     (Intercept) 0.408    0.6388  
+#>  ID     (Intercept) 0.4084   0.6391  
 #> Number of obs: 1501; groups: ID, 507
 #> 
 #> Fixed coefficients and distribution parameters:
 #>             Estimate Std. Error z value Pr(>|z|)    
-#> (Intercept) -9.00121    0.50404 -17.858  < 2e-16 ***
-#> lnaadt       1.11659    0.05893  18.948  < 2e-16 ***
-#> speed50     -0.57519    0.13021  -4.417 9.99e-06 ***
-#> ln(alpha)   -6.80660   47.40990  -0.144    0.886    
+#> (Intercept) -9.00145    0.50391 -17.863  < 2e-16 ***
+#> lnaadt       1.11660    0.05893  18.948  < 2e-16 ***
+#> speed50     -0.57517    0.13021  -4.417 9.99e-06 ***
 #> 
 #> Random-effect standard deviations and correlations (Wald SEs):
 #>                   Estimate Std. Error
-#> sd_(Intercept)|ID   0.6388    0.06618
+#> sd_(Intercept)|ID   0.6391     0.0644
 #> 
-#> Log-likelihood: -1069.365   AIC: 2148.73   BIC: 2175.30
+#> Log-likelihood: -1069.365   AIC: 2146.731   BIC: 2167.986
 VarCorr(h)
 #>  Groups Name        Variance Std.Dev.
-#>  ID     (Intercept) 0.408    0.6388  
+#>  ID     (Intercept) 0.4084   0.6391  
 # }
 ```

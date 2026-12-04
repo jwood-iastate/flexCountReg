@@ -397,29 +397,29 @@ rp_nb2 <- countreg_rp(Total_crashes ~ lnaadt + lnlength,
                       data = washington_roads,
                       family = "NB2",
                       rpardists = c(speed50 = "n"),
-                      ndraws = 100)
+                      ndraws = 50)
 summary(rp_nb2)
 #> Call:
 #> countreg_rp(formula = Total_crashes ~ lnaadt + lnlength, rpar_formula = ~-1 + 
 #>     speed50, data = washington_roads, family = "NB2", rpardists = c(speed50 = "n"), 
-#>     ndraws = 100)
+#>     ndraws = 50)
 #> 
 #> Model: countreg_rp | family: NB2 | optimizer: BFGS
-#> Iterations: 41 
+#> Iterations: 39 
 #> Convergence: successful convergence 
 #> 
 #> Coefficients (standard errors: Hessian-based):
 #>                Estimate Std. Error z value Pr(>|z|)    
-#> (Intercept)      -8.760      0.442  -19.82  < 2e-16 ***
-#> lnaadt            1.080      0.052   20.79  < 2e-16 ***
-#> lnlength          0.756      0.069   10.95  < 2e-16 ***
-#> speed50:Mean     -0.745      0.167   -4.47  7.7e-06 ***
-#> speed50:St.Dev    0.640      0.201    3.18   0.0015 ** 
-#> ln(alpha)        -1.297      0.316   -4.10  4.1e-05 ***
+#> (Intercept)     -8.7506     0.4415  -19.82  < 2e-16 ***
+#> lnaadt           1.0794     0.0519   20.79  < 2e-16 ***
+#> lnlength         0.7570     0.0691   10.96  < 2e-16 ***
+#> speed50:Mean    -0.7294     0.1665   -4.38  1.2e-05 ***
+#> speed50:St.Dev   0.6177     0.2112    2.93   0.0034 ** 
+#> ln(alpha)       -1.2763     0.3125   -4.08  4.4e-05 ***
 #> ---
 #> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 #> 
-#> Log-likelihood: -1083.165 | AIC: 2178.33 | BIC: 2210.213 
+#> Log-likelihood: -1083.407 | AIC: 2178.813 | BIC: 2210.697 
 #> N: 1501
 
 # 2. Random Parameters with Panel Structure (if 'site_id' exists)
@@ -428,7 +428,7 @@ summary(rp_nb2)
 #                        data = washington_roads,
 #                        group_var = "site_id",
 #                        family = "NB2",
-#                        ndraws = 100)
+#                        ndraws = 50)
 
 # 3. Generalized Random Parameters Model with Heterogeneity
 rp_gen <- countreg_rp(Total_crashes ~ lnaadt,
@@ -438,31 +438,31 @@ rp_gen <- countreg_rp(Total_crashes ~ lnaadt,
                       data = washington_roads,
                       family = "NB2",
                       rpardists = c(speed50 = "n"),
-                      ndraws = 100)
+                      ndraws = 50)
 summary(rp_gen)
 #> Call:
 #> countreg_rp(formula = Total_crashes ~ lnaadt, rpar_formula = ~-1 + 
 #>     speed50, data = washington_roads, family = "NB2", rpardists = c(speed50 = "n"), 
 #>     dis_param_formula_1 = ~lnlength, het_mean_formula = ~AADT10kplus, 
-#>     ndraws = 100)
+#>     ndraws = 50)
 #> 
 #> Model: countreg_rp | family: NB2 | optimizer: BFGS
-#> Iterations: 45 
+#> Iterations: 41 
 #> Convergence: successful convergence 
 #> 
 #> Coefficients (standard errors: Hessian-based):
 #>                             Estimate Std. Error z value Pr(>|z|)    
-#> (Intercept)                  -8.4867     0.4521  -18.77  < 2e-16 ***
-#> lnaadt                        0.9575     0.0531   18.04  < 2e-16 ***
-#> speed50:Mean                 -0.8133     0.1894   -4.29  1.8e-05 ***
-#> speed50:St.Dev                0.7099     0.2279    3.12   0.0018 ** 
-#> HetMean:speed50:AADT10kplus   1.5787     0.6084    2.60   0.0095 ** 
-#> ln(alpha):(Intercept)        -1.2101     0.5325   -2.27   0.0231 *  
-#> ln(alpha):lnlength           -0.5031     0.4293   -1.17   0.2413    
+#> (Intercept)                  -8.4615     0.4503  -18.79  < 2e-16 ***
+#> lnaadt                        0.9539     0.0529   18.05  < 2e-16 ***
+#> speed50:Mean                 -0.7623     0.1884   -4.05  5.2e-05 ***
+#> speed50:St.Dev                0.6326     0.2609    2.43   0.0153 *  
+#> HetMean:speed50:AADT10kplus   1.5472     0.5917    2.61   0.0089 ** 
+#> ln(alpha):(Intercept)        -1.1079     0.5102   -2.17   0.0299 *  
+#> ln(alpha):lnlength           -0.4346     0.4203   -1.03   0.3011    
 #> ---
 #> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 #> 
-#> Log-likelihood: -1139.169 | AIC: 2292.337 | BIC: 2329.534 
+#> Log-likelihood: -1139.694 | AIC: 2293.388 | BIC: 2330.585 
 #> N: 1501
 
 # 4. Random Parameters Poisson Model with panel specification
@@ -472,29 +472,29 @@ rp_poisson <- countreg_rp(Total_crashes ~ lnaadt,
                       data = washington_roads,
                       family = "POISSON",
                       rpardists = c(speed50 = "n"),
-                      ndraws = 100,
+                      ndraws = 50,
                       group_var = "ID")
 summary(rp_poisson)
 #> Call:
 #> countreg_rp(formula = Total_crashes ~ lnaadt, rpar_formula = ~-1 + 
 #>     speed50, data = washington_roads, family = "POISSON", rpardists = c(speed50 = "n"), 
-#>     het_mean_formula = ~AADT10kplus, ndraws = 100, group_var = "ID")
+#>     het_mean_formula = ~AADT10kplus, ndraws = 50, group_var = "ID")
 #> 
 #> Model: countreg_rp | family: POISSON | optimizer: BFGS
-#> Iterations: 34 
+#> Iterations: 55 
 #> Convergence: successful convergence 
 #> 
 #> Coefficients (standard errors: Hessian-based):
 #>                             Estimate Std. Error z value Pr(>|z|)    
-#> (Intercept)                  -8.6547     0.4108  -21.07  < 2e-16 ***
+#> (Intercept)                  -8.6549     0.4108  -21.07  < 2e-16 ***
 #> lnaadt                        0.9730     0.0467   20.84  < 2e-16 ***
-#> speed50:Mean                 -0.8427     0.1611   -5.23  1.7e-07 ***
-#> speed50:St.Dev                0.8015     0.1565    5.12  3.0e-07 ***
-#> HetMean:speed50:AADT10kplus   1.1471     0.5484    2.09    0.036 *  
+#> speed50:Mean                 -0.8390     0.1620   -5.18  2.2e-07 ***
+#> speed50:St.Dev                0.8087     0.1624    4.98  6.3e-07 ***
+#> HetMean:speed50:AADT10kplus   1.1090     0.5710    1.94    0.052 .  
 #> ---
 #> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 #> 
-#> Log-likelihood: -1161.328 | AIC: 2332.656 | BIC: 2353.798 
+#> Log-likelihood: -1161.836 | AIC: 2333.673 | BIC: 2354.815 
 #> N: 1501 | panels: 507
 # }
 ```

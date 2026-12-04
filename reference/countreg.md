@@ -779,7 +779,7 @@ Note that the COM distribution parameter \\\lambda\\ is solved for using
 \\\mu\\ and \\\nu\\, so the regression model provides direct predictions
 for the mean.
 
-### Families added in version 0.1.2
+### Families added in version 1.0.0
 
 All of these families are parameterized by their mean, \\E\[Y\] = \mu =
 \exp(X\beta)\\, so the coefficients are effects on the expected count
@@ -952,25 +952,27 @@ summary(nb2)
 # Estimate a Poisson-Lognormal model (integration with the poilog package)
 if (requireNamespace("poilog", quietly = TRUE)) {
   pln <- countreg(Total_crashes ~ lnaadt + lnlength + speed50 + AADT10kplus,
-                  data = washington_roads, family = "PLN", engine="poilog")
+                  data = washington_roads, family = "PLN", engine="poilog",
+                  method = "BHHH")
   summary(pln)
 }
 #> Call:
 #> countreg(formula = Total_crashes ~ lnaadt + lnlength + speed50 + 
-#>     AADT10kplus, data = washington_roads, family = "PLN", engine = "poilog")
+#>     AADT10kplus, data = washington_roads, family = "PLN", method = "BHHH", 
+#>     engine = "poilog")
 #> 
-#> Model: countreg | family: PLN | optimizer: NM
-#> Iterations: 733 
-#> Convergence: successful convergence 
+#> Model: countreg | family: PLN | optimizer: BHHH
+#> Iterations: 6 
+#> Convergence: successive function values within relative tolerance limit (reltol) 
 #> 
 #> Coefficients (standard errors: Hessian-based):
 #>             Estimate Std. Error z value Pr(>|z|)    
-#> (Intercept)  -7.5072     0.4717  -15.92  < 2e-16 ***
-#> lnaadt        0.9101     0.0564   16.13  < 2e-16 ***
-#> lnlength      0.8474     0.0701   12.09  < 2e-16 ***
-#> speed50      -0.4588     0.1075   -4.27  2.0e-05 ***
-#> AADT10kplus   0.8089     0.1306    6.19  5.9e-10 ***
-#> ln(sigma)    -0.7343     0.1504   -4.88  1.0e-06 ***
+#> (Intercept)  -7.5071     0.4622  -16.24  < 2e-16 ***
+#> lnaadt        0.9101     0.0553   16.44  < 2e-16 ***
+#> lnlength      0.8476     0.0701   12.10  < 2e-16 ***
+#> speed50      -0.4594     0.1075   -4.27  1.9e-05 ***
+#> AADT10kplus   0.8089     0.1295    6.24  4.3e-10 ***
+#> ln(sigma)    -0.7344     0.1503   -4.89  1.0e-06 ***
 #> ---
 #> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 #> 
@@ -1013,33 +1015,35 @@ summary(plogn_underreport)
 #> Log-likelihood: -1065.466 | AIC: 2148.933 | BIC: 2196.758 
 #> N: 1501
 
-# Estimate a Conway-Maxwell-Poisson model
-com_model <- countreg(Total_crashes ~ lnaadt + lnlength + speed50 + 
+# Estimate a Conway-Maxwell-Poisson model, on every third road segment to
+# keep the example quick
+wr_sub <- washington_roads[seq(1, nrow(washington_roads), by = 3), ]
+com_model <- countreg(Total_crashes ~ lnaadt + lnlength + speed50 +
                       AADT10kplus,
-                      data = washington_roads, family = "COM", method="BHHH")
+                      data = wr_sub, family = "COM", method="BHHH")
 summary(com_model)
 #> Call:
 #> countreg(formula = Total_crashes ~ lnaadt + lnlength + speed50 + 
-#>     AADT10kplus, data = washington_roads, family = "COM", method = "BHHH")
+#>     AADT10kplus, data = wr_sub, family = "COM", method = "BHHH")
 #> 
 #> Model: countreg | family: COM | optimizer: BHHH
-#> Iterations: 6 
+#> Iterations: 8 
 #> Convergence: successive function values within relative tolerance limit (reltol) 
 #> 
 #> Coefficients (standard errors: Hessian-based):
 #>             Estimate Std. Error z value Pr(>|z|)    
-#> (Intercept)  -7.4230     0.6246  -11.88  < 2e-16 ***
-#> lnaadt        0.9127     0.0770   11.86  < 2e-16 ***
-#> lnlength      0.8400     0.0734   11.45  < 2e-16 ***
-#> speed50      -0.4451     0.1079   -4.13  3.7e-05 ***
-#> AADT10kplus   0.7872     0.1355    5.81  6.2e-09 ***
-#> ln(nu)       -0.6199     0.2086   -2.97    0.003 ** 
+#> (Intercept)   -7.703      0.875   -8.80  < 2e-16 ***
+#> lnaadt         0.940      0.104    9.00  < 2e-16 ***
+#> lnlength       0.881      0.128    6.87  6.4e-12 ***
+#> speed50       -0.307      0.185   -1.66   0.0976 .  
+#> AADT10kplus    0.730      0.227    3.22   0.0013 ** 
+#> ln(nu)        -0.610      0.318   -1.91   0.0555 .  
 #> ---
 #> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 #> 
-#> Log-likelihood: -1066.063 | AIC: 2144.126 | BIC: 2176.009 
-#> N: 1501
-#> LR test vs Poisson: chi-sq = 19.719 on 1 df, p-value = 8.97e-06 
+#> Log-likelihood: -344.277 | AIC: 700.554 | BIC: 725.853 
+#> N: 501
+#> LR test vs Poisson: chi-sq = 5.938 on 1 df, p-value = 0.0148 
 
 # Estimate a Generalized-Poisson Version 1 model
 gp1_model <- countreg(Total_crashes ~ lnaadt + lnlength + speed50 + 

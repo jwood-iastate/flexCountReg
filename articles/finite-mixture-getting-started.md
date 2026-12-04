@@ -298,7 +298,7 @@ legend("topright", c("mixture", "pi_1 f_1", "pi_2 f_2", "observed"),
        col = c("grey70", "black", "black", "firebrick"), bty = "n")
 ```
 
-![](finite-mixture-getting-started_files/figure-html/pmf-plot-1.png)
+![](figures/finite-mixture-getting-started-pmf-plot-1.png)
 
 The last bar is the tail bin \\Y \> 12\\. Note that the component curves
 are weighted contributions; they are not the probabilities of class
@@ -324,7 +324,7 @@ A rootogram compares observed and expected frequencies over all rows:
 rootogram(fit2, main = "Two-component Poisson mixture")
 ```
 
-![](finite-mixture-getting-started_files/figure-html/rootogram-1.png)
+![](figures/finite-mixture-getting-started-rootogram-1.png)
 
 ## Comparing numbers of components
 
@@ -351,8 +351,8 @@ data.frame(model = c("Poisson", "NB2", "2 Poisson components",
 #> 4 3 Poisson components -1031.950  5 2073.901 2094.974
 fit3$model$classes[, c("label", "prior_share", "mean_count")]
 #>                 label prior_share   mean_count
-#> Component1 Component1  0.03284512 2.046596e-05
-#> Component2 Component2  0.59408926 1.127026e+00
+#> Component1 Component1  0.03284513 3.147581e-05
+#> Component2 Component2  0.59408925 1.127026e+00
 #> Component3 Component3  0.37306562 4.938665e+00
 ```
 
@@ -431,5 +431,6 @@ Next steps:
   for covariates, class-membership models and panels.
 - [`vignette("choosing-a-count-distribution", package = "flexCountReg")`](https://jwood-iastate.github.io/flexCountReg/articles/choosing-a-count-distribution.md)
   for single-component alternatives.
-- [`vignette("numerical-reliability", package = "flexCountReg")`](https://jwood-iastate.github.io/flexCountReg/articles/numerical-reliability.md)
+- the [numerical reliability
+  article](https://jwood-iastate.github.io/flexCountReg/articles/numerical-reliability.html)
   for reading convergence and information diagnostics.

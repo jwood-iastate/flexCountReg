@@ -172,11 +172,9 @@ visible:</p>
 <span>  <span class="fu"><a href="https://rdrr.io/r/graphics/lines.html" class="external-link">lines</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/lowess.html" class="external-link">lowess</a></span><span class="op">(</span><span class="va">sim</span><span class="op">$</span><span class="va">x</span>, <span class="va">r</span><span class="op">)</span>, lwd <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/graphics/abline.html" class="external-link">abline</a></span><span class="op">(</span>h <span class="op">=</span> <span class="fl">0</span>, lty <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div>
-<div class="figure">
-<img src="diagnosing-count-models_files/figure-html/resid-x-1.png" class="r-plt" alt="Response residuals against x for the curved mean, before (left) and after (right) adding x^2." width="672"><p class="caption">
-Response residuals against x for the curved mean, before (left) and
-after (right) adding x^2.
-</p>
+<div class="float">
+<img src="figures/diagnosing-count-models-resid-x-1.png" alt="Response residuals against x for the curved mean, before (left) and after (right) adding x^2."><div class="figcaption">Response residuals against x for the curved
+mean, before (left) and after (right) adding x^2.</div>
 </div>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span><span class="va">op</span><span class="op">)</span></span>
@@ -200,11 +198,9 @@ one that ends below zero a count observed more often.</p>
 <span><span class="va">op</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/rootogram.html">rootogram</a></span><span class="op">(</span><span class="va">disp_pois</span>, max_count <span class="op">=</span> <span class="fl">12</span>, main <span class="op">=</span> <span class="st">"Poisson"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/rootogram.html">rootogram</a></span><span class="op">(</span><span class="va">disp_nb2</span>, max_count <span class="op">=</span> <span class="fl">12</span>, main <span class="op">=</span> <span class="st">"NB2"</span><span class="op">)</span></span></code></pre></div>
-<div class="figure">
-<img src="diagnosing-count-models_files/figure-html/rootogram-disp-1.png" class="r-plt" alt="Hanging rootograms for the overdispersed count: Poisson (left) and NB2 (right)." width="672"><p class="caption">
-Hanging rootograms for the overdispersed count: Poisson (left) and NB2
-(right).
-</p>
+<div class="float">
+<img src="figures/diagnosing-count-models-rootogram-disp-1.png" alt="Hanging rootograms for the overdispersed count: Poisson (left) and NB2 (right)."><div class="figcaption">Hanging rootograms for the overdispersed count:
+Poisson (left) and NB2 (right).</div>
 </div>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span><span class="va">op</span><span class="op">)</span></span></code></pre></div>
@@ -244,11 +240,9 @@ read too much into a single plot:</p>
 <span><span class="va">op</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/qqnorm.html" class="external-link">qqnorm</a></span><span class="op">(</span><span class="va">q1</span>, main <span class="op">=</span> <span class="st">"seed 1"</span><span class="op">)</span>; <span class="fu"><a href="https://rdrr.io/r/stats/qqnorm.html" class="external-link">qqline</a></span><span class="op">(</span><span class="va">q1</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/qqnorm.html" class="external-link">qqnorm</a></span><span class="op">(</span><span class="va">q2</span>, main <span class="op">=</span> <span class="st">"seed 2"</span><span class="op">)</span>; <span class="fu"><a href="https://rdrr.io/r/stats/qqnorm.html" class="external-link">qqline</a></span><span class="op">(</span><span class="va">q2</span><span class="op">)</span></span></code></pre></div>
-<div class="figure">
-<img src="diagnosing-count-models_files/figure-html/qres-seeds-1.png" class="r-plt" alt="Normal Q-Q plots of quantile residuals for the correctly specified model, with two different seeds." width="672"><p class="caption">
-Normal Q-Q plots of quantile residuals for the correctly specified
-model, with two different seeds.
-</p>
+<div class="float">
+<img src="figures/diagnosing-count-models-qres-seeds-1.png" alt="Normal Q-Q plots of quantile residuals for the correctly specified model, with two different seeds."><div class="figcaption">Normal Q-Q plots of quantile residuals for the
+correctly specified model, with two different seeds.</div>
 </div>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span><span class="va">op</span><span class="op">)</span></span>
@@ -266,11 +260,9 @@ not.</p>
 <span>       ylab <span class="op">=</span> <span class="st">"Quantile residual"</span>, main <span class="op">=</span> <span class="va">f</span><span class="op">$</span><span class="va">model</span><span class="op">$</span><span class="va">family</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/graphics/abline.html" class="external-link">abline</a></span><span class="op">(</span>h <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">2</span>, <span class="fl">0</span>, <span class="fl">2</span><span class="op">)</span>, lty <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div>
-<div class="figure">
-<img src="diagnosing-count-models_files/figure-html/qres-disp-1.png" class="r-plt" alt="Quantile residuals against fitted means for the overdispersed count: Poisson (left) and NB2 (right)." width="672"><p class="caption">
-Quantile residuals against fitted means for the overdispersed count:
-Poisson (left) and NB2 (right).
-</p>
+<div class="float">
+<img src="figures/diagnosing-count-models-qres-disp-1.png" alt="Quantile residuals against fitted means for the overdispersed count: Poisson (left) and NB2 (right)."><div class="figcaption">Quantile residuals against fitted means for the
+overdispersed count: Poisson (left) and NB2 (right).</div>
 </div>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span><span class="va">op</span><span class="op">)</span></span></code></pre></div>
@@ -386,19 +378,15 @@ judge this.</p>
 and the quadratic model removes it:</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/cureplot.html">cureplot</a></span><span class="op">(</span><span class="va">curve_lin</span>, indvar <span class="op">=</span> <span class="st">"x"</span><span class="op">)</span></span></code></pre></div>
-<div class="figure">
-<img src="diagnosing-count-models_files/figure-html/cure-1.png" class="r-plt" alt="CURE plots for the curved mean: linear (top) and quadratic (bottom) models." width="672"><p class="caption">
-CURE plots for the curved mean: linear (top) and quadratic (bottom)
-models.
-</p>
+<div class="float">
+<img src="figures/diagnosing-count-models-cure-1.png" alt="CURE plots for the curved mean: linear (top) and quadratic (bottom) models."><div class="figcaption">CURE plots for the curved mean: linear (top) and
+quadratic (bottom) models.</div>
 </div>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/cureplot.html">cureplot</a></span><span class="op">(</span><span class="va">curve_quad</span>, indvar <span class="op">=</span> <span class="st">"x"</span><span class="op">)</span></span></code></pre></div>
-<div class="figure">
-<img src="diagnosing-count-models_files/figure-html/cure-2.png" class="r-plt" alt="CURE plots for the curved mean: linear (top) and quadratic (bottom) models." width="672"><p class="caption">
-CURE plots for the curved mean: linear (top) and quadratic (bottom)
-models.
-</p>
+<div class="float">
+<img src="figures/diagnosing-count-models-cure-2.png" alt="CURE plots for the curved mean: linear (top) and quadratic (bottom) models."><div class="figcaption">CURE plots for the curved mean: linear (top) and
+quadratic (bottom) models.</div>
 </div>
 <p>The linear model’s cumulative residuals rise, fall and rise again and
 leave the bounds: it under-predicts at both ends of <code>x</code> and
@@ -421,19 +409,15 @@ has only a linear term in <code>x</code>:</p>
 <span>                     method <span class="op">=</span> <span class="st">"BFGS"</span><span class="op">)</span></span></code></pre></div>
 <div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/cureplot.html">cureplot</a></span><span class="op">(</span><span class="va">no_ind</span>, indvar <span class="op">=</span> <span class="st">"x"</span><span class="op">)</span></span></code></pre></div>
-<div class="figure">
-<img src="diagnosing-count-models_files/figure-html/cure-step-1.png" class="r-plt" alt="CURE plots along x without (top) and with (bottom) the indicator for x &gt; 0.5." width="672"><p class="caption">
-CURE plots along x without (top) and with (bottom) the indicator for x
-&gt; 0.5.
-</p>
+<div class="float">
+<img src="figures/diagnosing-count-models-cure-step-1.png" alt="CURE plots along x without (top) and with (bottom) the indicator for x &gt; 0.5."><div class="figcaption">CURE plots along x without (top) and with
+(bottom) the indicator for x &gt; 0.5.</div>
 </div>
 <div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/cureplot.html">cureplot</a></span><span class="op">(</span><span class="va">with_ind</span>, indvar <span class="op">=</span> <span class="st">"x"</span><span class="op">)</span></span></code></pre></div>
-<div class="figure">
-<img src="diagnosing-count-models_files/figure-html/cure-step-2.png" class="r-plt" alt="CURE plots along x without (top) and with (bottom) the indicator for x &gt; 0.5." width="672"><p class="caption">
-CURE plots along x without (top) and with (bottom) the indicator for x
-&gt; 0.5.
-</p>
+<div class="float">
+<img src="figures/diagnosing-count-models-cure-step-2.png" alt="CURE plots along x without (top) and with (bottom) the indicator for x &gt; 0.5."><div class="figcaption">CURE plots along x without (top) and with
+(bottom) the indicator for x &gt; 0.5.</div>
 </div>
 <p>Without the indicator, the curve falls until about
 <code>x = 0.5</code> and then climbs steeply: the linear term is a
@@ -468,10 +452,9 @@ negative binomial model for total crashes with log traffic volume
 <span>                    family <span class="op">=</span> <span class="st">"NB2"</span>, method <span class="op">=</span> <span class="st">"BFGS"</span><span class="op">)</span></span></code></pre></div>
 <div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/cureplot.html">cureplot</a></span><span class="op">(</span><span class="va">nb_base</span>, indvar <span class="op">=</span> <span class="st">"lnaadt"</span><span class="op">)</span></span></code></pre></div>
-<div class="figure">
-<img src="diagnosing-count-models_files/figure-html/cure-wa-base-1.png" class="r-plt" alt="CURE plot along lnaadt for the model without the high-volume indicator." width="672"><p class="caption">
-CURE plot along lnaadt for the model without the high-volume indicator.
-</p>
+<div class="float">
+<img src="figures/diagnosing-count-models-cure-wa-base-1.png" alt="CURE plot along lnaadt for the model without the high-volume indicator."><div class="figcaption">CURE plot along lnaadt for the model without the
+high-volume indicator.</div>
 </div>
 <p>The curve stays within the bounds up to <code>lnaadt</code> of about
 8.8, then falls steeply below the lower bound until about 9.2 and climbs
@@ -491,10 +474,9 @@ interaction:</p>
 <span>                   family <span class="op">=</span> <span class="st">"NB2"</span>, method <span class="op">=</span> <span class="st">"BFGS"</span><span class="op">)</span></span></code></pre></div>
 <div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/cureplot.html">cureplot</a></span><span class="op">(</span><span class="va">nb_ind</span>, indvar <span class="op">=</span> <span class="st">"lnaadt"</span><span class="op">)</span></span></code></pre></div>
-<div class="figure">
-<img src="diagnosing-count-models_files/figure-html/cure-wa-ind-1.png" class="r-plt" alt="CURE plot along lnaadt with the high-volume indicator." width="672"><p class="caption">
-CURE plot along lnaadt with the high-volume indicator.
-</p>
+<div class="float">
+<img src="figures/diagnosing-count-models-cure-wa-ind-1.png" alt="CURE plot along lnaadt with the high-volume indicator."><div class="figcaption">CURE plot along lnaadt with the high-volume
+indicator.</div>
 </div>
 <p>With the indicator, the curve no longer climbs at the high end. The
 average residuals below and above the threshold, and AIC, agree:</p>
@@ -626,10 +608,9 @@ NB1 model’s quantile residuals show no trend with the fitted mean:</p>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict</a></span><span class="op">(</span><span class="va">insects</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/residuals.html" class="external-link">residuals</a></span><span class="op">(</span><span class="va">insects</span>, type <span class="op">=</span> <span class="st">"quantile"</span><span class="op">)</span>,</span>
 <span>     xlab <span class="op">=</span> <span class="st">"Fitted mean"</span>, ylab <span class="op">=</span> <span class="st">"Quantile residual"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/abline.html" class="external-link">abline</a></span><span class="op">(</span>h <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">2</span>, <span class="fl">0</span>, <span class="fl">2</span><span class="op">)</span>, lty <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<div class="figure">
-<img src="diagnosing-count-models_files/figure-html/insects-1.png" class="r-plt" alt="Quantile residuals of the NB1 model for InsectSprays." width="672"><p class="caption">
-Quantile residuals of the NB1 model for InsectSprays.
-</p>
+<div class="float">
+<img src="figures/diagnosing-count-models-insects-1.png" alt="Quantile residuals of the NB1 model for InsectSprays."><div class="figcaption">Quantile residuals of the NB1 model for
+InsectSprays.</div>
 </div>
 </div>
 <div class="section level2">

@@ -3,14 +3,13 @@
 This article is for contributors. To *fit* a distribution that is not
 built in, you do not need any of this: define it with
 [`new_count_family()`](https://jwood-iastate.github.io/flexCountReg/reference/new_count_family.md),
-as shown in
-[`vignette("user-defined-count-distributions")`](https://jwood-iastate.github.io/flexCountReg/articles/user-defined-count-distributions.md).
-This article explains what a new *built-in* count distribution has to
-provide for it to work throughout flexCountReg, by tracing the existing
-NB2 family through the source code. Code that uses `flexCountReg:::`
-reaches *internal* objects: they are shown here to explain the
-implementation, may change between versions, and are not part of the
-user-facing interface. Users only see the `family` argument of
+as shown in `vignette("user-defined-count-distributions")`. This article
+explains what a new *built-in* count distribution has to provide for it
+to work throughout flexCountReg, by tracing the existing NB2 family
+through the source code. Code that uses `flexCountReg:::` reaches
+*internal* objects: they are shown here to explain the implementation,
+may change between versions, and are not part of the user-facing
+interface. Users only see the `family` argument of
 [`countreg()`](https://jwood-iastate.github.io/flexCountReg/reference/countreg.md)
 and
 [`countreg_rp()`](https://jwood-iastate.github.io/flexCountReg/reference/countreg_rp.md)
@@ -49,7 +48,7 @@ as well as in the code.
 
 ## 2. Source-file map
 
-| Piece | Where | NB2 | A family added in 0.1.2 (DPO) |
+| Piece | Where | NB2 | A family added in 1.0.0 (DPO) |
 |----|----|----|----|
 | Public d/p/q/r functions | `R/<name>.R` | base R [`dnbinom()`](https://rdrr.io/r/stats/NegBinomial.html) etc. | `R/dpo.R`: [`ddpo()`](https://jwood-iastate.github.io/flexCountReg/reference/DoublePoisson.md), [`pdpo()`](https://jwood-iastate.github.io/flexCountReg/reference/DoublePoisson.md), [`qdpo()`](https://jwood-iastate.github.io/flexCountReg/reference/DoublePoisson.md), [`rdpo()`](https://jwood-iastate.github.io/flexCountReg/reference/DoublePoisson.md) |
 | Shared argument handling | `R/count_dist_utils.R` | – | `.fcr_d()`, `.fcr_p()`, `.fcr_q()`, `.fcr_r()` |
@@ -61,7 +60,7 @@ as well as in the code.
 | Overview documentation | `R/count_families.R` ([`?count_families`](https://jwood-iastate.github.io/flexCountReg/reference/count_families.md)) | row in each table | row in each table |
 | Reference index | `_pkgdown.yml` “Count distributions” (also lists them in the README) | – | `DoublePoisson` |
 | Tests | `tests/testthat/` | several | `test-new-distributions.R`, `test-new-families-regression.R`, `test-count-families-doc.R` |
-| News | `NEWS.md` | – | entry for 0.1.2 |
+| News | `NEWS.md` | – | entry for 1.0.0 |
 
 ## 3. The regression family entry
 
@@ -195,7 +194,7 @@ capabilities
 ## 4. Public distribution functions
 
 A family is more than a likelihood: users need its d/p/q/r functions.
-The families added in 0.1.2 implement four small internal functions and
+The families added in 1.0.0 implement four small internal functions and
 pass them to shared wrappers in `R/count_dist_utils.R`, which give every
 distribution the argument conventions of base R: recycling, zero-length
 inputs, `NA` and `NaN`, `NaN` with a warning for invalid parameters,

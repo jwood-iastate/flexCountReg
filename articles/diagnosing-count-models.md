@@ -88,7 +88,7 @@ for (f in list(curve_lin, curve_quad)) {
 
 ![Response residuals against x for the curved mean, before (left) and
 after (right) adding
-x^2.](diagnosing-count-models_files/figure-html/resid-x-1.png)
+x^2.](figures/diagnosing-count-models-resid-x-1.png)
 
 Response residuals against x for the curved mean, before (left) and
 after (right) adding x^2.
@@ -122,7 +122,7 @@ rootogram(disp_nb2, max_count = 12, main = "NB2")
 ```
 
 ![Hanging rootograms for the overdispersed count: Poisson (left) and NB2
-(right).](diagnosing-count-models_files/figure-html/rootogram-disp-1.png)
+(right).](figures/diagnosing-count-models-rootogram-disp-1.png)
 
 Hanging rootograms for the overdispersed count: Poisson (left) and NB2
 (right).
@@ -177,7 +177,7 @@ qqnorm(q2, main = "seed 2"); qqline(q2)
 
 ![Normal Q-Q plots of quantile residuals for the correctly specified
 model, with two different
-seeds.](diagnosing-count-models_files/figure-html/qres-seeds-1.png)
+seeds.](figures/diagnosing-count-models-qres-seeds-1.png)
 
 Normal Q-Q plots of quantile residuals for the correctly specified
 model, with two different seeds.
@@ -206,7 +206,7 @@ for (f in list(disp_pois, disp_nb2)) {
 
 ![Quantile residuals against fitted means for the overdispersed count:
 Poisson (left) and NB2
-(right).](diagnosing-count-models_files/figure-html/qres-disp-1.png)
+(right).](figures/diagnosing-count-models-qres-disp-1.png)
 
 Quantile residuals against fitted means for the overdispersed count:
 Poisson (left) and NB2 (right).
@@ -295,7 +295,7 @@ cureplot(curve_lin, indvar = "x")
 ```
 
 ![CURE plots for the curved mean: linear (top) and quadratic (bottom)
-models.](diagnosing-count-models_files/figure-html/cure-1.png)
+models.](figures/diagnosing-count-models-cure-1.png)
 
 CURE plots for the curved mean: linear (top) and quadratic (bottom)
 models.
@@ -306,7 +306,7 @@ cureplot(curve_quad, indvar = "x")
 ```
 
 ![CURE plots for the curved mean: linear (top) and quadratic (bottom)
-models.](diagnosing-count-models_files/figure-html/cure-2.png)
+models.](figures/diagnosing-count-models-cure-2.png)
 
 CURE plots for the curved mean: linear (top) and quadratic (bottom)
 models.
@@ -339,7 +339,7 @@ cureplot(no_ind, indvar = "x")
 ```
 
 ![CURE plots along x without (top) and with (bottom) the indicator for x
-\> 0.5.](diagnosing-count-models_files/figure-html/cure-step-1.png)
+\> 0.5.](figures/diagnosing-count-models-cure-step-1.png)
 
 CURE plots along x without (top) and with (bottom) the indicator for x
 \> 0.5.
@@ -350,7 +350,7 @@ cureplot(with_ind, indvar = "x")
 ```
 
 ![CURE plots along x without (top) and with (bottom) the indicator for x
-\> 0.5.](diagnosing-count-models_files/figure-html/cure-step-2.png)
+\> 0.5.](figures/diagnosing-count-models-cure-step-2.png)
 
 CURE plots along x without (top) and with (bottom) the indicator for x
 \> 0.5.
@@ -399,7 +399,7 @@ cureplot(nb_base, indvar = "lnaadt")
 ```
 
 ![CURE plot along lnaadt for the model without the high-volume
-indicator.](diagnosing-count-models_files/figure-html/cure-wa-base-1.png)
+indicator.](figures/diagnosing-count-models-cure-wa-base-1.png)
 
 CURE plot along lnaadt for the model without the high-volume indicator.
 
@@ -428,7 +428,7 @@ cureplot(nb_ind, indvar = "lnaadt")
 ```
 
 ![CURE plot along lnaadt with the high-volume
-indicator.](diagnosing-count-models_files/figure-html/cure-wa-ind-1.png)
+indicator.](figures/diagnosing-count-models-cure-wa-ind-1.png)
 
 CURE plot along lnaadt with the high-volume indicator.
 
@@ -527,7 +527,7 @@ abline(h = c(-2, 0, 2), lty = c(2, 1, 2))
 ```
 
 ![Quantile residuals of the NB1 model for
-InsectSprays.](diagnosing-count-models_files/figure-html/insects-1.png)
+InsectSprays.](figures/diagnosing-count-models-insects-1.png)
 
 Quantile residuals of the NB1 model for InsectSprays.
 

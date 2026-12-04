@@ -63,7 +63,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Underreporting: observed counts, true counts and identification</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/jwood-iastate/flexCountReg/blob/main/vignettes/underreporting-and-identification.Rmd" class="external-link"><code>vignettes/underreporting-and-identification.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/jwood-iastate/flexCountReg/blob/main/vignettes/articles/underreporting-and-identification.Rmd" class="external-link"><code>vignettes/articles/underreporting-and-identification.Rmd</code></a></small>
       <div class="d-none name"><code>underreporting-and-identification.Rmd</code></div>
     </div>
 
@@ -281,7 +281,7 @@ a full simulation study):</p>
 <span><span class="co">#&gt;   design       parameter truth   mean median    sd converged warned</span></span>
 <span><span class="co">#&gt; 1   weak     (Intercept)   1.0  1.167  1.019 0.525        20     11</span></span>
 <span><span class="co">#&gt; 2   weak               x   0.5  0.501  0.505 0.024        20     11</span></span>
-<span><span class="co">#&gt; 3   weak Rep:(Intercept)   1.5  1.498  1.295 1.570        20     11</span></span>
+<span><span class="co">#&gt; 3   weak Rep:(Intercept)   1.5  1.498  1.295 1.571        20     11</span></span>
 <span><span class="co">#&gt; 4   weak           Rep:w  -2.0 -2.214 -1.820 1.061        20     11</span></span>
 <span><span class="co">#&gt; 5 strong     (Intercept)   1.0  0.990  0.974 0.084        20      0</span></span>
 <span><span class="co">#&gt; 6 strong               x   0.5  0.504  0.508 0.024        20      0</span></span>
@@ -320,7 +320,7 @@ lines:</p>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">pred</span><span class="op">$</span><span class="va">w</span>, <span class="va">pred</span><span class="op">$</span><span class="va">p</span>, type <span class="op">=</span> <span class="st">"l"</span>, lwd <span class="op">=</span> <span class="fl">2</span>, col <span class="op">=</span> <span class="fl">4</span>, ylim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span>,</span>
 <span>     xlab <span class="op">=</span> <span class="st">"w"</span>, ylab <span class="op">=</span> <span class="st">"Probability"</span>, main <span class="op">=</span> <span class="st">"Reporting probability"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/lines.html" class="external-link">lines</a></span><span class="op">(</span><span class="va">pred</span><span class="op">$</span><span class="va">w</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Logistic.html" class="external-link">plogis</a></span><span class="op">(</span><span class="fl">3</span> <span class="op">-</span> <span class="fl">5</span> <span class="op">*</span> <span class="va">pred</span><span class="op">$</span><span class="va">w</span><span class="op">)</span>, lty <span class="op">=</span> <span class="fl">2</span>, col <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span></code></pre></div>
-<p><img src="figures/underreporting-and-identification-predictions-1.png"></p>
+<p><img src="underreporting-and-identification_files/figure-html/predictions-1.png" class="r-plt" alt="" width="672"></p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span><span class="va">op</span><span class="op">)</span></span></code></pre></div>
 <p>The reported count is what a new observation is expected to show; the
@@ -362,11 +362,11 @@ information):</p>
 <span>    AIC <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/AIC.html" class="external-link">AIC</a></span><span class="op">(</span><span class="va">m</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">sens</span>, <span class="fl">3</span><span class="op">)</span></span>
-<span><span class="co">#&gt;         beta_x true_mean_x0 p_w0  p_w1  AIC</span></span>
-<span><span class="co">#&gt; logit    0.517        2.685 0.96 0.114 6538</span></span>
-<span><span class="co">#&gt; probit   0.518        2.687 0.97 0.109 6538</span></span>
-<span><span class="co">#&gt; ignore   0.519           NA   NA    NA 6587</span></span>
-<span><span class="co">#&gt; known_p  0.517           NA   NA    NA 6534</span></span></code></pre></div>
+<span><span class="co">#&gt;         beta_x true_mean_x0 p_w0  p_w1      AIC</span></span>
+<span><span class="co">#&gt; logit    0.517        2.685 0.96 0.114 6537.581</span></span>
+<span><span class="co">#&gt; probit   0.518        2.687 0.97 0.109 6538.008</span></span>
+<span><span class="co">#&gt; ignore   0.519           NA   NA    NA 6586.763</span></span>
+<span><span class="co">#&gt; known_p  0.517           NA   NA    NA 6533.877</span></span></code></pre></div>
 <p>The true mean at <span class="math inline">\(x = 0\)</span> is <span class="math inline">\(e^1 \approx 2.718\)</span>, and the true reporting
 probabilities are 0.953 at <span class="math inline">\(w = 0\)</span>
 and 0.119 at <span class="math inline">\(w = 1\)</span>. The known-<span class="math inline">\(p\)</span> model has no reporting parameters (its

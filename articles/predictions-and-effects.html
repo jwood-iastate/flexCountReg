@@ -270,10 +270,9 @@ on the tension, so a single wool effect is not meaningful:</p>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/axis.html" class="external-link">axis</a></span><span class="op">(</span><span class="fl">1</span>, at <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span>, labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/levels.html" class="external-link">levels</a></span><span class="op">(</span><span class="va">w</span><span class="op">$</span><span class="va">tension</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/segments.html" class="external-link">segments</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">ci</span><span class="op">$</span><span class="va">lwr</span>, <span class="va">x</span>, <span class="va">ci</span><span class="op">$</span><span class="va">upr</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/legend.html" class="external-link">legend</a></span><span class="op">(</span><span class="st">"topright"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"wool A"</span>, <span class="st">"wool B"</span><span class="op">)</span>, pch <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">19</span><span class="op">)</span>, bty <span class="op">=</span> <span class="st">"n"</span><span class="op">)</span></span></code></pre></div>
-<div class="figure">
-<img src="predictions-and-effects_files/figure-html/warp-plot-1.png" class="r-plt" alt="Expected breaks by tension for each wool, with 95% confidence intervals." width="672"><p class="caption">
-Expected breaks by tension for each wool, with 95% confidence intervals.
-</p>
+<div class="float">
+<img src="figures/predictions-and-effects-warp-plot-1.png" alt="Expected breaks by tension for each wool, with 95% confidence intervals."><div class="figcaption">Expected breaks by tension for each wool, with
+95% confidence intervals.</div>
 </div>
 <p>The difference between wools within each tension, with delta-method
 standard errors, comes from <code><a href="../reference/margEffTable.html">margEffTable()</a></code> applied to the
@@ -360,10 +359,9 @@ age set to each value in turn:</p>
 <span><span class="op">}</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fl">100</span> <span class="op">*</span> <span class="va">ages</span>, <span class="va">avg_visits</span>, type <span class="op">=</span> <span class="st">"b"</span>, xlab <span class="op">=</span> <span class="st">"Age (years)"</span>,</span>
 <span>     ylab <span class="op">=</span> <span class="st">"Average expected visits"</span><span class="op">)</span></span></code></pre></div>
-<div class="figure">
-<img src="predictions-and-effects_files/figure-html/dv-curve-1.png" class="r-plt" alt="Average expected doctor visits in two weeks by age." width="672"><p class="caption">
-Average expected doctor visits in two weeks by age.
-</p>
+<div class="float">
+<img src="figures/predictions-and-effects-dv-curve-1.png" alt="Average expected doctor visits in two weeks by age."><div class="figcaption">Average expected doctor visits in two weeks by
+age.</div>
 </div>
 </div>
 <div class="section level2">

@@ -857,7 +857,7 @@ for the mean.</p>
 </div>
 
 <div class="section">
-<h3 id="families-added-in-version-">Families added in version 0.1.2<a class="anchor" aria-label="anchor" href="#families-added-in-version-"></a></h3>
+<h3 id="families-added-in-version-">Families added in version 1.0.0<a class="anchor" aria-label="anchor" href="#families-added-in-version-"></a></h3>
 
 
 <p>All of these families are parameterized by their mean,
@@ -1006,25 +1006,27 @@ Accident Analysis &amp; Prevention, 45.</p>
 <span class="r-in"><span><span class="co"># Estimate a Poisson-Lognormal model (integration with the poilog package)</span></span></span>
 <span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"poilog"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span></span>
 <span class="r-in"><span>  <span class="va">pln</span> <span class="op">&lt;-</span> <span class="fu">countreg</span><span class="op">(</span><span class="va">Total_crashes</span> <span class="op">~</span> <span class="va">lnaadt</span> <span class="op">+</span> <span class="va">lnlength</span> <span class="op">+</span> <span class="va">speed50</span> <span class="op">+</span> <span class="va">AADT10kplus</span>,</span></span>
-<span class="r-in"><span>                  data <span class="op">=</span> <span class="va">washington_roads</span>, family <span class="op">=</span> <span class="st">"PLN"</span>, engine<span class="op">=</span><span class="st">"poilog"</span><span class="op">)</span></span></span>
+<span class="r-in"><span>                  data <span class="op">=</span> <span class="va">washington_roads</span>, family <span class="op">=</span> <span class="st">"PLN"</span>, engine<span class="op">=</span><span class="st">"poilog"</span>,</span></span>
+<span class="r-in"><span>                  method <span class="op">=</span> <span class="st">"BHHH"</span><span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">pln</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Call:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> countreg(formula = Total_crashes ~ lnaadt + lnlength + speed50 + </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     AADT10kplus, data = washington_roads, family = "PLN", engine = "poilog")</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     AADT10kplus, data = washington_roads, family = "PLN", method = "BHHH", </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     engine = "poilog")</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Model: countreg | family: PLN | optimizer: NM</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Iterations: 733 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Convergence: successful convergence </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Model: countreg | family: PLN | optimizer: BHHH</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Iterations: 6 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Convergence: successive function values within relative tolerance limit (reltol) </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Coefficients (standard errors: Hessian-based):</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>             Estimate Std. Error z value Pr(&gt;|z|)    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept)  -7.5072     0.4717  -15.92  &lt; 2e-16 ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> lnaadt        0.9101     0.0564   16.13  &lt; 2e-16 ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> lnlength      0.8474     0.0701   12.09  &lt; 2e-16 ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> speed50      -0.4588     0.1075   -4.27  2.0e-05 ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> AADT10kplus   0.8089     0.1306    6.19  5.9e-10 ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> ln(sigma)    -0.7343     0.1504   -4.88  1.0e-06 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept)  -7.5071     0.4622  -16.24  &lt; 2e-16 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> lnaadt        0.9101     0.0553   16.44  &lt; 2e-16 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> lnlength      0.8476     0.0701   12.10  &lt; 2e-16 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> speed50      -0.4594     0.1075   -4.27  1.9e-05 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> AADT10kplus   0.8089     0.1295    6.24  4.3e-10 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ln(sigma)    -0.7344     0.1503   -4.89  1.0e-06 ***</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ---</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
@@ -1067,33 +1069,35 @@ Accident Analysis &amp; Prevention, 45.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Log-likelihood: -1065.466 | AIC: 2148.933 | BIC: 2196.758 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> N: 1501</span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Estimate a Conway-Maxwell-Poisson model</span></span></span>
-<span class="r-in"><span><span class="va">com_model</span> <span class="op">&lt;-</span> <span class="fu">countreg</span><span class="op">(</span><span class="va">Total_crashes</span> <span class="op">~</span> <span class="va">lnaadt</span> <span class="op">+</span> <span class="va">lnlength</span> <span class="op">+</span> <span class="va">speed50</span> <span class="op">+</span> </span></span>
+<span class="r-in"><span><span class="co"># Estimate a Conway-Maxwell-Poisson model, on every third road segment to</span></span></span>
+<span class="r-in"><span><span class="co"># keep the example quick</span></span></span>
+<span class="r-in"><span><span class="va">wr_sub</span> <span class="op">&lt;-</span> <span class="va">washington_roads</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">washington_roads</span><span class="op">)</span>, by <span class="op">=</span> <span class="fl">3</span><span class="op">)</span>, <span class="op">]</span></span></span>
+<span class="r-in"><span><span class="va">com_model</span> <span class="op">&lt;-</span> <span class="fu">countreg</span><span class="op">(</span><span class="va">Total_crashes</span> <span class="op">~</span> <span class="va">lnaadt</span> <span class="op">+</span> <span class="va">lnlength</span> <span class="op">+</span> <span class="va">speed50</span> <span class="op">+</span></span></span>
 <span class="r-in"><span>                      <span class="va">AADT10kplus</span>,</span></span>
-<span class="r-in"><span>                      data <span class="op">=</span> <span class="va">washington_roads</span>, family <span class="op">=</span> <span class="st">"COM"</span>, method<span class="op">=</span><span class="st">"BHHH"</span><span class="op">)</span></span></span>
+<span class="r-in"><span>                      data <span class="op">=</span> <span class="va">wr_sub</span>, family <span class="op">=</span> <span class="st">"COM"</span>, method<span class="op">=</span><span class="st">"BHHH"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">com_model</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Call:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> countreg(formula = Total_crashes ~ lnaadt + lnlength + speed50 + </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     AADT10kplus, data = washington_roads, family = "COM", method = "BHHH")</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     AADT10kplus, data = wr_sub, family = "COM", method = "BHHH")</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Model: countreg | family: COM | optimizer: BHHH</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Iterations: 6 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Iterations: 8 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Convergence: successive function values within relative tolerance limit (reltol) </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Coefficients (standard errors: Hessian-based):</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>             Estimate Std. Error z value Pr(&gt;|z|)    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept)  -7.4230     0.6246  -11.88  &lt; 2e-16 ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> lnaadt        0.9127     0.0770   11.86  &lt; 2e-16 ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> lnlength      0.8400     0.0734   11.45  &lt; 2e-16 ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> speed50      -0.4451     0.1079   -4.13  3.7e-05 ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> AADT10kplus   0.7872     0.1355    5.81  6.2e-09 ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> ln(nu)       -0.6199     0.2086   -2.97    0.003 ** </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept)   -7.703      0.875   -8.80  &lt; 2e-16 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> lnaadt         0.940      0.104    9.00  &lt; 2e-16 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> lnlength       0.881      0.128    6.87  6.4e-12 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> speed50       -0.307      0.185   -1.66   0.0976 .  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> AADT10kplus    0.730      0.227    3.22   0.0013 ** </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ln(nu)        -0.610      0.318   -1.91   0.0555 .  </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ---</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Log-likelihood: -1066.063 | AIC: 2144.126 | BIC: 2176.009 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> N: 1501</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> LR test vs Poisson: chi-sq = 19.719 on 1 df, p-value = 8.97e-06 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Log-likelihood: -344.277 | AIC: 700.554 | BIC: 725.853 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> N: 501</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> LR test vs Poisson: chi-sq = 5.938 on 1 df, p-value = 0.0148 </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Estimate a Generalized-Poisson Version 1 model</span></span></span>
 <span class="r-in"><span><span class="va">gp1_model</span> <span class="op">&lt;-</span> <span class="fu">countreg</span><span class="op">(</span><span class="va">Total_crashes</span> <span class="op">~</span> <span class="va">lnaadt</span> <span class="op">+</span> <span class="va">lnlength</span> <span class="op">+</span> <span class="va">speed50</span> <span class="op">+</span> </span></span>

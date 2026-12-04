@@ -93,13 +93,13 @@ mu <- predict(fit)
 alpha <- exp(coef(fit)[["ln(alpha)"]])
 summary(data.frame(mean_ratio = rowMeans(sims) / mu,
                    var_ratio = apply(sims, 1, var) / (mu + alpha * mu^2)))
-#>    mean_ratio      var_ratio    
-#>  Min.   :0.918   Min.   :0.834  
-#>  1st Qu.:0.985   1st Qu.:0.968  
-#>  Median :1.001   Median :1.004  
-#>  Mean   :1.001   Mean   :1.005  
-#>  3rd Qu.:1.017   3rd Qu.:1.040  
-#>  Max.   :1.069   Max.   :1.182
+#>    mean_ratio       var_ratio     
+#>  Min.   :0.9178   Min.   :0.8341  
+#>  1st Qu.:0.9855   1st Qu.:0.9678  
+#>  Median :1.0014   Median :1.0038  
+#>  Mean   :1.0008   Mean   :1.0048  
+#>  3rd Qu.:1.0173   3rd Qu.:1.0403  
+#>  Max.   :1.0688   Max.   :1.1824
 ```
 
 Both ratios are centred on 1, with the spread expected from 2,000 draws.
@@ -173,13 +173,13 @@ results <- do.call(rbind, lapply(split(scenarios, scenarios$id),
 results <- merge(scenarios[c("id", "family", "n")], results,
                  by.x = "id", by.y = "scenario")
 head(results)
-#>   id  family   n rep procedure estimate      se status note truth
-#> 1  1 POISSON 100   1   POISSON   0.4113 0.07481     ok        0.4
-#> 2  1 POISSON 100   1       NB2   0.4113 0.07482     ok        0.4
-#> 3  1 POISSON 100   2   POISSON   0.5252 0.07525     ok        0.4
-#> 4  1 POISSON 100   2       NB2   0.5252 0.07526     ok        0.4
-#> 5  1 POISSON 100   3   POISSON   0.5620 0.06897     ok        0.4
-#> 6  1 POISSON 100   3       NB2   0.5619 0.06912     ok        0.4
+#>   id  family   n rep procedure  estimate         se status note truth
+#> 1  1 POISSON 100   1   POISSON 0.4112948 0.07481077     ok        0.4
+#> 2  1 POISSON 100   1       NB2 0.4113006 0.07481524     ok        0.4
+#> 3  1 POISSON 100   2   POISSON 0.5252295 0.07525128     ok        0.4
+#> 4  1 POISSON 100   2       NB2 0.5252188 0.07525542     ok        0.4
+#> 5  1 POISSON 100   3   POISSON 0.5619560 0.06897158     ok        0.4
+#> 6  1 POISSON 100   3       NB2 0.5619552 0.06897677     ok        0.4
 table(results$procedure, results$status)
 #>          
 #>            ok
@@ -225,9 +225,9 @@ summary_table[order(summary_table$data, summary_table$n), -c(4, 5)] |>
 #> 2.POISSON     NB2 100   POISSON  0.006447   0.01077 0.1077  0.0697 0.1074
 #> 4.NB2         NB2 400       NB2 -0.003456   0.00541 0.0541  0.0516 0.0540
 #> 4.POISSON     NB2 400   POISSON -0.001721   0.00586 0.0586  0.0338 0.0584
-#> 1.NB2     POISSON 100       NB2  0.009171   0.00607 0.0607  0.0714 0.0611
+#> 1.NB2     POISSON 100       NB2  0.009175   0.00607 0.0607  0.0714 0.0611
 #> 1.POISSON POISSON 100   POISSON  0.008750   0.00606 0.0606  0.0700 0.0609
-#> 3.NB2     POISSON 400       NB2  0.000856   0.00321 0.0321  0.0341 0.0320
+#> 3.NB2     POISSON 400       NB2  0.000857   0.00321 0.0321  0.0341 0.0320
 #> 3.POISSON POISSON 400   POISSON  0.000782   0.00320 0.0320  0.0335 0.0318
 #>           coverage mcse_coverage
 #> 2.NB2         0.94        0.0237
@@ -264,7 +264,7 @@ Differences smaller than about two MCSEs are not evidence of anything.
 
 0 of the 800 fits gave a warning. These are NB2 fits to Poisson data,
 where the dispersion approaches its boundary (see
-[`vignette("numerical-reliability", package = "flexCountReg")`](https://jwood-iastate.github.io/flexCountReg/articles/numerical-reliability.md)).
+[`vignette("numerical-reliability", package = "flexCountReg")`](https://jwood-iastate.github.io/flexCountReg/articles/numerical-reliability.html)).
 They are kept in the summaries, because the coefficient of \\x\\ is
 still estimated well; a study whose target was the dispersion would have
 to treat them separately.
@@ -324,17 +324,17 @@ panel$cover <- abs(panel$estimate - panel$truth) <=
   qnorm(0.975) * panel$se
 aggregate(cbind(estimate, se, cover, converged) ~ procedure + term,
           data = panel, FUN = mean)
-#>              procedure term estimate      se cover converged
-#> 1 negative multinomial    x   0.3027 0.04191  0.94         1
-#> 2       pooled Poisson    x   0.3004 0.03796  0.88         1
-#> 3 negative multinomial    z   0.4021 0.08419  0.98         1
-#> 4       pooled Poisson    z   0.3933 0.03882  0.72         1
+#>              procedure term  estimate         se cover converged
+#> 1 negative multinomial    x 0.3026586 0.04191190  0.94         1
+#> 2       pooled Poisson    x 0.3004392 0.03796208  0.88         1
+#> 3 negative multinomial    z 0.4021180 0.08419030  0.98         1
+#> 4       pooled Poisson    z 0.3933019 0.03882494  0.72         1
 aggregate(estimate ~ procedure + term, data = panel, FUN = sd)
-#>              procedure term estimate
-#> 1 negative multinomial    x  0.04688
-#> 2       pooled Poisson    x  0.05319
-#> 3 negative multinomial    z  0.07529
-#> 4       pooled Poisson    z  0.07447
+#>              procedure term   estimate
+#> 1 negative multinomial    x 0.04688169
+#> 2       pooled Poisson    x 0.05319242
+#> 3 negative multinomial    z 0.07529461
+#> 4       pooled Poisson    z 0.07446998
 ```
 
 The pooled model’s standard error for the unit-level covariate \\z\\ is

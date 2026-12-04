@@ -349,7 +349,7 @@ one; the weighted contributions sum to <span class="math inline">\(\pi_k\)</span
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/legend.html" class="external-link">legend</a></span><span class="op">(</span><span class="st">"topright"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mixture"</span>, <span class="st">"pi_1 f_1"</span>, <span class="st">"pi_2 f_2"</span>, <span class="st">"observed"</span><span class="op">)</span>,</span>
 <span>       lty <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">2</span>, <span class="cn">NA</span><span class="op">)</span>, lwd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">6</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="cn">NA</span><span class="op">)</span>, pch <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="cn">NA</span>, <span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">19</span><span class="op">)</span>,</span>
 <span>       col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"grey70"</span>, <span class="st">"black"</span>, <span class="st">"black"</span>, <span class="st">"firebrick"</span><span class="op">)</span>, bty <span class="op">=</span> <span class="st">"n"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="finite-mixture-getting-started_files/figure-html/pmf-plot-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="figures/finite-mixture-getting-started-pmf-plot-1.png"></p>
 <p>The last bar is the tail bin <span class="math inline">\(Y &gt;
 12\)</span>. Note that the component curves are weighted contributions;
 they are not the probabilities of class membership given a count. Those
@@ -367,7 +367,7 @@ posterior probabilities are a different quantity:</p>
 rows:</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/rootogram.html">rootogram</a></span><span class="op">(</span><span class="va">fit2</span>, main <span class="op">=</span> <span class="st">"Two-component Poisson mixture"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="finite-mixture-getting-started_files/figure-html/rootogram-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="figures/finite-mixture-getting-started-rootogram-1.png"></p>
 </div>
 <div class="section level2">
 <h2 id="comparing-numbers-of-components">Comparing numbers of components<a class="anchor" aria-label="anchor" href="#comparing-numbers-of-components"></a>
@@ -393,8 +393,8 @@ mixture are compared on the same rows with information criteria:</p>
 <span><span class="co">#&gt; 4 3 Poisson components -1031.950  5 2073.901 2094.974</span></span>
 <span><span class="va">fit3</span><span class="op">$</span><span class="va">model</span><span class="op">$</span><span class="va">classes</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"label"</span>, <span class="st">"prior_share"</span>, <span class="st">"mean_count"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt;                 label prior_share   mean_count</span></span>
-<span><span class="co">#&gt; Component1 Component1  0.03284512 2.046596e-05</span></span>
-<span><span class="co">#&gt; Component2 Component2  0.59408926 1.127026e+00</span></span>
+<span><span class="co">#&gt; Component1 Component1  0.03284513 3.147581e-05</span></span>
+<span><span class="co">#&gt; Component2 Component2  0.59408925 1.127026e+00</span></span>
 <span><span class="co">#&gt; Component3 Component3  0.37306562 4.938665e+00</span></span></code></pre></div>
 <p>No likelihood-ratio p-value is given for the number of components.
 The usual chi-square reference distribution does not apply when
@@ -475,9 +475,9 @@ for covariates, class-membership models and panels.</li>
 <li>
 <code><a href="../articles/choosing-a-count-distribution.html">vignette("choosing-a-count-distribution", package = "flexCountReg")</a></code>
 for single-component alternatives.</li>
-<li>
-<code><a href="../articles/numerical-reliability.html">vignette("numerical-reliability", package = "flexCountReg")</a></code>
-for reading convergence and information diagnostics.</li>
+<li>the <a href="https://jwood-iastate.github.io/flexCountReg/articles/numerical-reliability.html">numerical
+reliability article</a> for reading convergence and information
+diagnostics.</li>
 </ul>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -62,20 +62,21 @@ of covariance matrices with attributes `"stddev"` and `"correlation"`.
 # \donttest{
 data("washington_roads")
 h <- countreg_hier(Total_crashes ~ lnaadt + offset(lnlength) + (1 | ID),
-                   data = washington_roads, family = "POISSON")
+                   data = washington_roads, family = "POISSON",
+                   engine = "laplace")
 fixef(h)
 #> (Intercept)      lnaadt 
-#>   -9.445363    1.148339 
+#>   -9.432895    1.145880 
 head(ranef(h)$ID)
 #>   (Intercept)
-#> 1  -0.4459850
-#> 2   0.4177328
-#> 3  -0.4282198
-#> 4   0.5740780
-#> 5  -0.4678016
-#> 6   0.1352786
+#> 1  -0.4539272
+#> 2   0.4318153
+#> 3  -0.4323446
+#> 4   0.5955161
+#> 5  -0.4761538
+#> 6   0.1437356
 VarCorr(h)
 #>  Groups Name        Variance Std.Dev.
-#>  ID     (Intercept) 0.4658   0.6825  
+#>  ID     (Intercept) 0.4916   0.7011  
 # }
 ```

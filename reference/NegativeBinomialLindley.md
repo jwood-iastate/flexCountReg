@@ -242,8 +242,8 @@ ROOT Forum, *Problem in Hypergeometric functions with GSL*, including
 the April 19, 2010 correction and October 3, 2014 follow-up:
 <https://root-forum.cern.ch/t/problem-in-hypergeometric-functions-with-gsl/9507>.
 
-GNU Scientific Library Reference Manual, Hypergeometric Functions:
-<https://www.gnu.org/software/gsl/doc/html/specfunc.html>.
+GNU Scientific Library Reference Manual, section "Hypergeometric
+Functions".
 
 ## See also
 

@@ -8,7 +8,7 @@ has its own family, mean formula and distribution-parameter formulas.
 
 This is the direct way to model counts by category. A total and its
 split across categories is the other way; see
-[`vignette("total-allocation-models")`](https://jwood-iastate.github.io/flexCountReg/articles/total-allocation-models.md).
+`vignette("total-allocation-models")`.
 
 ``` r
 
@@ -51,7 +51,7 @@ summary(m)
 #> (Intercept)  -7.4115     1.1903  -6.227 4.77e-10 ***
 #> lnaadt        0.6661     0.1418   4.698 2.63e-06 ***
 #> speed50      -1.2201     0.4146  -2.943  0.00325 ** 
-#> ln(eta)       0.7900     1.9900   0.397  0.69137    
+#> ln(eta)       0.7900     1.9897   0.397  0.69132    
 #> 
 #> Log-likelihood: -1247.0544  AIC: 2510.1088  BIC: 2552.6199
 ```
@@ -66,9 +66,9 @@ m2 <- countreg_mv(list(pdo = pdo ~ lnaadt + speed50 + offset(lnlength),
                        injury = injury ~ lnaadt + offset(lnlength)),
                   data = w, family = c(pdo = "NB2", injury = "PIG"))
 AIC(m, m2)
-#>    df  AIC
-#> m   8 2510
-#> m2  7 2519
+#>    df      AIC
+#> m   8 2510.109
+#> m2  7 2519.182
 ```
 
 `dis_param_formula_1` and `dis_param_formula_2` take one formula for
@@ -119,8 +119,8 @@ diff <- b[a[1]] - b[a[2]]
 se <- sqrt(V[a[1], a[1]] + V[a[2], a[2]] - 2 * V[a[1], a[2]])
 c(difference = unname(diff), z = unname(diff / se),
   p = 2 * pnorm(-abs(unname(diff / se))))
-#> difference          z          p 
-#>  0.5083085  3.3436919  0.0008267
+#>   difference            z            p 
+#> 0.5083084635 3.3436966915 0.0008267007
 ```
 
 Traffic increases PDO crashes clearly more than injury crashes (p \<
@@ -140,10 +140,10 @@ at once:
 
 nd <- w[c(1, 50, 200), ]
 predict(m, newdata = nd)
-#>          pdo  injury
-#> [1,] 0.77455 0.03006
-#> [2,] 0.09928 0.01309
-#> [3,] 0.78250 0.04239
+#>             pdo     injury
+#> [1,] 0.77454644 0.03005740
+#> [2,] 0.09928381 0.01309018
+#> [3,] 0.78249900 0.04238618
 lapply(predict(m, newdata = nd, type = "prob", max_count = 3), round, 3)
 #> $pdo
 #>          0     1     2     3
@@ -177,7 +177,7 @@ outcomes:
 rootogram(m)
 ```
 
-![](figures/multivariate-count-models-rootogram-1.png)
+![](multivariate-count-models_files/figure-html/rootogram-1.png)
 
 ## 5. Correlated outcomes
 
@@ -235,9 +235,9 @@ summary(mr)
 #> 
 #> Log-likelihood: -1227.0638  AIC: 2472.1276  BIC: 2519.9526
 AIC(m, mr)
-#>    df  AIC
-#> m   8 2510
-#> mr  9 2472
+#>    df      AIC
+#> m   8 2510.109
+#> mr  9 2472.128
 ```
 
 The estimated correlation of the random intercepts is about 0.64:
@@ -271,7 +271,7 @@ three PDO crashes:
 
 nd <- w[c(1, 50, 200), ]
 predict(mr, newdata = nd, type = "joint", y = c(pdo = 1, injury = 1))
-#> [1] 0.008987 0.001443 0.012634
+#> [1] 0.008986714 0.001443140 0.012633591
 round(predict(mr, newdata = nd, type = "prob", max_count = 2)$injury, 4)
 #>           0      1      2
 #> [1,] 0.9702 0.0291 0.0006
@@ -358,7 +358,7 @@ summary(mc)
 #> (Intercept)  -7.4266     1.1820  -6.283 3.32e-10 ***
 #> lnaadt        0.6682     0.1408   4.747 2.07e-06 ***
 #> speed50      -1.2045     0.4147  -2.905  0.00367 ** 
-#> ln(eta)       0.7634     1.9573   0.390  0.69651    
+#> ln(eta)       0.7627     1.9563   0.390  0.69661    
 #> 
 #> Copula:
 #>                  Estimate Std. Error z value Pr(>|z|)

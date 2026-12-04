@@ -187,7 +187,7 @@ legend("topright", c("wool A", "wool B"), pch = c(1, 19), bty = "n")
 ```
 
 ![Expected breaks by tension for each wool, with 95% confidence
-intervals.](predictions-and-effects_files/figure-html/warp-plot-1.png)
+intervals.](figures/predictions-and-effects-warp-plot-1.png)
 
 Expected breaks by tension for each wool, with 95% confidence intervals.
 
@@ -296,7 +296,7 @@ plot(100 * ages, avg_visits, type = "b", xlab = "Age (years)",
 ```
 
 ![Average expected doctor visits in two weeks by
-age.](predictions-and-effects_files/figure-html/dv-curve-1.png)
+age.](figures/predictions-and-effects-dv-curve-1.png)
 
 Average expected doctor visits in two weeks by age.
 

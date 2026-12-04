@@ -63,7 +63,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Adding a count distribution to flexCountReg</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/jwood-iastate/flexCountReg/blob/main/vignettes/extending-count-distributions.Rmd" class="external-link"><code>vignettes/extending-count-distributions.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/jwood-iastate/flexCountReg/blob/main/vignettes/articles/extending-count-distributions.Rmd" class="external-link"><code>vignettes/articles/extending-count-distributions.Rmd</code></a></small>
       <div class="d-none name"><code>extending-count-distributions.Rmd</code></div>
     </div>
 
@@ -72,7 +72,7 @@
 <p>This article is for contributors. To <em>fit</em> a distribution that
 is not built in, you do not need any of this: define it with
 <code><a href="../reference/new_count_family.html">new_count_family()</a></code>, as shown in
-<code><a href="../articles/user-defined-count-distributions.html">vignette("user-defined-count-distributions")</a></code>. This article
+<code>vignette("user-defined-count-distributions")</code>. This article
 explains what a new <em>built-in</em> count distribution has to provide
 for it to work throughout flexCountReg, by tracing the existing NB2
 family through the source code. Code that uses
@@ -122,7 +122,7 @@ code.</p>
 <th>Piece</th>
 <th>Where</th>
 <th>NB2</th>
-<th>A family added in 0.1.2 (DPO)</th>
+<th>A family added in 1.0.0 (DPO)</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
@@ -216,7 +216,7 @@ the README)</td>
 <td>News</td>
 <td><code>NEWS.md</code></td>
 <td>–</td>
-<td>entry for 0.1.2</td>
+<td>entry for 1.0.0</td>
 </tr>
 </tbody>
 </table>
@@ -387,7 +387,7 @@ with the opt-in features:</p>
 <h2 id="public-distribution-functions">4. Public distribution functions<a class="anchor" aria-label="anchor" href="#public-distribution-functions"></a>
 </h2>
 <p>A family is more than a likelihood: users need its d/p/q/r functions.
-The families added in 0.1.2 implement four small internal functions and
+The families added in 1.0.0 implement four small internal functions and
 pass them to shared wrappers in <code>R/count_dist_utils.R</code>, which
 give every distribution the argument conventions of base R: recycling,
 zero-length inputs, <code>NA</code> and <code>NaN</code>,

@@ -139,7 +139,7 @@ for (s in show) {
 }
 ```
 
-![](prediction-for-panel-data_files/figure-html/profiles-1.png)
+![](figures/prediction-for-panel-data-profiles-1.png)
 
 ``` r
 

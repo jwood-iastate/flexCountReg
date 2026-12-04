@@ -416,29 +416,29 @@ Prevention</em>, 220, 108147.</p>
 <span class="r-in"><span>                      data <span class="op">=</span> <span class="va">washington_roads</span>,</span></span>
 <span class="r-in"><span>                      family <span class="op">=</span> <span class="st">"NB2"</span>,</span></span>
 <span class="r-in"><span>                      rpardists <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>speed50 <span class="op">=</span> <span class="st">"n"</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>                      ndraws <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span></span>
+<span class="r-in"><span>                      ndraws <span class="op">=</span> <span class="fl">50</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">rp_nb2</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Call:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> countreg_rp(formula = Total_crashes ~ lnaadt + lnlength, rpar_formula = ~-1 + </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     speed50, data = washington_roads, family = "NB2", rpardists = c(speed50 = "n"), </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     ndraws = 100)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     ndraws = 50)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Model: countreg_rp | family: NB2 | optimizer: BFGS</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Iterations: 41 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Iterations: 39 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Convergence: successful convergence </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Coefficients (standard errors: Hessian-based):</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                Estimate Std. Error z value Pr(&gt;|z|)    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept)      -8.760      0.442  -19.82  &lt; 2e-16 ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> lnaadt            1.080      0.052   20.79  &lt; 2e-16 ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> lnlength          0.756      0.069   10.95  &lt; 2e-16 ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> speed50:Mean     -0.745      0.167   -4.47  7.7e-06 ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> speed50:St.Dev    0.640      0.201    3.18   0.0015 ** </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> ln(alpha)        -1.297      0.316   -4.10  4.1e-05 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept)     -8.7506     0.4415  -19.82  &lt; 2e-16 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> lnaadt           1.0794     0.0519   20.79  &lt; 2e-16 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> lnlength         0.7570     0.0691   10.96  &lt; 2e-16 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> speed50:Mean    -0.7294     0.1665   -4.38  1.2e-05 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> speed50:St.Dev   0.6177     0.2112    2.93   0.0034 ** </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ln(alpha)       -1.2763     0.3125   -4.08  4.4e-05 ***</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ---</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Log-likelihood: -1083.165 | AIC: 2178.33 | BIC: 2210.213 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Log-likelihood: -1083.407 | AIC: 2178.813 | BIC: 2210.697 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> N: 1501</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># 2. Random Parameters with Panel Structure (if 'site_id' exists)</span></span></span>
@@ -447,7 +447,7 @@ Prevention</em>, 220, 108147.</p>
 <span class="r-in"><span><span class="co">#                        data = washington_roads,</span></span></span>
 <span class="r-in"><span><span class="co">#                        group_var = "site_id",</span></span></span>
 <span class="r-in"><span><span class="co">#                        family = "NB2",</span></span></span>
-<span class="r-in"><span><span class="co">#                        ndraws = 100)</span></span></span>
+<span class="r-in"><span><span class="co">#                        ndraws = 50)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># 3. Generalized Random Parameters Model with Heterogeneity</span></span></span>
 <span class="r-in"><span><span class="va">rp_gen</span> <span class="op">&lt;-</span> <span class="fu">countreg_rp</span><span class="op">(</span><span class="va">Total_crashes</span> <span class="op">~</span> <span class="va">lnaadt</span>,</span></span>
@@ -457,31 +457,31 @@ Prevention</em>, 220, 108147.</p>
 <span class="r-in"><span>                      data <span class="op">=</span> <span class="va">washington_roads</span>,</span></span>
 <span class="r-in"><span>                      family <span class="op">=</span> <span class="st">"NB2"</span>,</span></span>
 <span class="r-in"><span>                      rpardists <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>speed50 <span class="op">=</span> <span class="st">"n"</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>                      ndraws <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span></span>
+<span class="r-in"><span>                      ndraws <span class="op">=</span> <span class="fl">50</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">rp_gen</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Call:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> countreg_rp(formula = Total_crashes ~ lnaadt, rpar_formula = ~-1 + </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     speed50, data = washington_roads, family = "NB2", rpardists = c(speed50 = "n"), </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     dis_param_formula_1 = ~lnlength, het_mean_formula = ~AADT10kplus, </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     ndraws = 100)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     ndraws = 50)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Model: countreg_rp | family: NB2 | optimizer: BFGS</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Iterations: 45 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Iterations: 41 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Convergence: successful convergence </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Coefficients (standard errors: Hessian-based):</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                             Estimate Std. Error z value Pr(&gt;|z|)    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept)                  -8.4867     0.4521  -18.77  &lt; 2e-16 ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> lnaadt                        0.9575     0.0531   18.04  &lt; 2e-16 ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> speed50:Mean                 -0.8133     0.1894   -4.29  1.8e-05 ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> speed50:St.Dev                0.7099     0.2279    3.12   0.0018 ** </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> HetMean:speed50:AADT10kplus   1.5787     0.6084    2.60   0.0095 ** </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> ln(alpha):(Intercept)        -1.2101     0.5325   -2.27   0.0231 *  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> ln(alpha):lnlength           -0.5031     0.4293   -1.17   0.2413    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept)                  -8.4615     0.4503  -18.79  &lt; 2e-16 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> lnaadt                        0.9539     0.0529   18.05  &lt; 2e-16 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> speed50:Mean                 -0.7623     0.1884   -4.05  5.2e-05 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> speed50:St.Dev                0.6326     0.2609    2.43   0.0153 *  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> HetMean:speed50:AADT10kplus   1.5472     0.5917    2.61   0.0089 ** </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ln(alpha):(Intercept)        -1.1079     0.5102   -2.17   0.0299 *  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ln(alpha):lnlength           -0.4346     0.4203   -1.03   0.3011    </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ---</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Log-likelihood: -1139.169 | AIC: 2292.337 | BIC: 2329.534 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Log-likelihood: -1139.694 | AIC: 2293.388 | BIC: 2330.585 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> N: 1501</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># 4. Random Parameters Poisson Model with panel specification</span></span></span>
@@ -491,29 +491,29 @@ Prevention</em>, 220, 108147.</p>
 <span class="r-in"><span>                      data <span class="op">=</span> <span class="va">washington_roads</span>,</span></span>
 <span class="r-in"><span>                      family <span class="op">=</span> <span class="st">"POISSON"</span>,</span></span>
 <span class="r-in"><span>                      rpardists <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>speed50 <span class="op">=</span> <span class="st">"n"</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>                      ndraws <span class="op">=</span> <span class="fl">100</span>,</span></span>
+<span class="r-in"><span>                      ndraws <span class="op">=</span> <span class="fl">50</span>,</span></span>
 <span class="r-in"><span>                      group_var <span class="op">=</span> <span class="st">"ID"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">rp_poisson</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Call:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> countreg_rp(formula = Total_crashes ~ lnaadt, rpar_formula = ~-1 + </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     speed50, data = washington_roads, family = "POISSON", rpardists = c(speed50 = "n"), </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     het_mean_formula = ~AADT10kplus, ndraws = 100, group_var = "ID")</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     het_mean_formula = ~AADT10kplus, ndraws = 50, group_var = "ID")</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Model: countreg_rp | family: POISSON | optimizer: BFGS</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Iterations: 34 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Iterations: 55 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Convergence: successful convergence </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Coefficients (standard errors: Hessian-based):</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                             Estimate Std. Error z value Pr(&gt;|z|)    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept)                  -8.6547     0.4108  -21.07  &lt; 2e-16 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept)                  -8.6549     0.4108  -21.07  &lt; 2e-16 ***</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> lnaadt                        0.9730     0.0467   20.84  &lt; 2e-16 ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> speed50:Mean                 -0.8427     0.1611   -5.23  1.7e-07 ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> speed50:St.Dev                0.8015     0.1565    5.12  3.0e-07 ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> HetMean:speed50:AADT10kplus   1.1471     0.5484    2.09    0.036 *  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> speed50:Mean                 -0.8390     0.1620   -5.18  2.2e-07 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> speed50:St.Dev                0.8087     0.1624    4.98  6.3e-07 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> HetMean:speed50:AADT10kplus   1.1090     0.5710    1.94    0.052 .  </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ---</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Log-likelihood: -1161.328 | AIC: 2332.656 | BIC: 2353.798 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Log-likelihood: -1161.836 | AIC: 2333.673 | BIC: 2354.815 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> N: 1501 | panels: 507</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>

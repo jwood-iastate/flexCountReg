@@ -253,10 +253,10 @@ model: the mixture can describe the counts well even when individual
 units cannot be classified.</li>
 <li>
 <strong>Starts</strong> and <strong>observed information</strong>
-(see
-<code><a href="../articles/numerical-reliability.html">vignette("numerical-reliability", package = "flexCountReg")</a></code>):
-how many starts reached the selected solution, whether the information
-matrix is positive definite, and the largest gradient component.</li>
+(see the <a href="https://jwood-iastate.github.io/flexCountReg/articles/numerical-reliability.html">numerical
+reliability article</a>): how many starts reached the selected solution,
+whether the information matrix is positive definite, and the largest
+gradient component.</li>
 </ul>
 <p>The estimates are close to the generating values (class 1: <span class="math inline">\(0.3, 0.2\)</span>; class 2: <span class="math inline">\(1.6, 0.6\)</span>; <span class="math inline">\(\ln\alpha = -1.39\)</span>; membership <span class="math inline">\(-0.8, 1.6\)</span>), with sampling error. The
 start table is in <code>lc_sd$model$starts</code>.</p>

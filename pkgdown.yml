@@ -6,29 +6,29 @@ articles:
   data-exposure-weights: data-exposure-weights.html
   diagnosing-count-models: diagnosing-count-models.html
   distribution-parameter-regression: distribution-parameter-regression.html
-  extending-count-distributions: extending-count-distributions.html
+  articles/extending-count-distributions: extending-count-distributions.html
   finite-mixture-getting-started: finite-mixture-getting-started.html
-  fixed-effects-count-models: fixed-effects-count-models.html
+  articles/fixed-effects-count-models: fixed-effects-count-models.html
   getting-started: getting-started.html
-  hierarchical-count-models: hierarchical-count-models.html
+  articles/hierarchical-count-models: hierarchical-count-models.html
   inference-prediction-and-comparison: inference-prediction-and-comparison.html
   latent-class-regression: latent-class-regression.html
-  multivariate-count-models: multivariate-count-models.html
-  numerical-reliability: numerical-reliability.html
+  articles/multivariate-count-models: multivariate-count-models.html
+  articles/numerical-reliability: numerical-reliability.html
   prediction-for-panel-data: prediction-for-panel-data.html
   predictions-and-effects: predictions-and-effects.html
   predictive-validation: predictive-validation.html
   random-parameters-and-panels: random-parameters-and-panels.html
-  simulation-studies: simulation-studies.html
+  articles/simulation-studies: simulation-studies.html
   smooth-effects: smooth-effects.html
-  temporal-instability: temporal-instability.html
+  articles/temporal-instability: temporal-instability.html
   testing-for-excess-zeros: testing-for-excess-zeros.html
   tidymodels: tidymodels.html
-  total-allocation-models: total-allocation-models.html
-  underreporting-and-identification: underreporting-and-identification.html
-  user-defined-count-distributions: user-defined-count-distributions.html
+  articles/total-allocation-models: total-allocation-models.html
+  articles/underreporting-and-identification: underreporting-and-identification.html
+  articles/user-defined-count-distributions: user-defined-count-distributions.html
   zeros-hurdles-and-sampling: zeros-hurdles-and-sampling.html
-last_built: 2026-12-03T21:09Z
+last_built: 2026-12-04T20:01Z
 urls:
   reference: https://jwood-iastate.github.io/flexCountReg/reference
   article: https://jwood-iastate.github.io/flexCountReg/articles

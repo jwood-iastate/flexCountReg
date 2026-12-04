@@ -101,7 +101,7 @@ head(ranef(h)$site)
 #> R-1  0.20312721
 #> R-2  0.08408975
 #> R-3 -0.05997694
-#> R-4  0.47914043
+#> R-4  0.47914042
 #> R-5  0.09240978
 #> R-6  0.38168445
 VarCorr(h)
@@ -145,7 +145,7 @@ h3 <- countreg_hier(count ~ cover + mined + (cover || site), data = s,
 VarCorr(h3)
 #>  Groups Name        Variance  Std.Dev. 
 #>  site   (Intercept) 2.626e-01 5.125e-01
-#>  site   cover       1.984e-16 1.409e-08
+#>  site   cover       1.913e-16 1.383e-08
 ```
 
 The slope’s standard deviation is estimated at zero, so `cover` has the
@@ -313,10 +313,10 @@ cre_test(hc)
 #>  Wald test of correlated random effects (group means)
 #> 
 #> data:  countreg_hier(formula = Total_crashes ~ lnaadt + speed50 + offset(lnlength) +      (1 | ID), data = w, family = "POISSON", cre = ~lnaadt)
-#> Wald chi-squared = 7.1609, df = 1, p-value = 0.007451
+#> Wald chi-squared = 7.1607, df = 1, p-value = 0.007452
 #> sample estimates:
 #> mean_lnaadt 
-#>    1.855635
+#>    1.855634
 ```
 
 ## 11. Families and engines

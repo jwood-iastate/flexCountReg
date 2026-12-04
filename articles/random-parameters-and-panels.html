@@ -134,11 +134,11 @@ group the rows by patient.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">rbind</span>, <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>pooled <span class="op">=</span> <span class="va">pooled</span>, RENB <span class="op">=</span> <span class="va">panel</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">m</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="https://generics.r-lib.org/reference/glance.html" class="external-link">glance</a></span><span class="op">(</span><span class="va">m</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"logLik"</span>, <span class="st">"AIC"</span>, <span class="st">"BIC"</span>, <span class="st">"nobs"</span>, <span class="st">"n_groups"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 5</span></span></span>
+<span><span class="co">#&gt; # A tibble: 2 × 5</span></span>
 <span><span class="co">#&gt;   logLik   AIC   BIC  nobs n_groups</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">*</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>  -<span style="color: #BB0000;">651.</span> <span style="text-decoration: underline;">1</span>314. <span style="text-decoration: underline;">1</span>335.   236       <span style="color: #BB0000;">NA</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>  -<span style="color: #BB0000;">632.</span> <span style="text-decoration: underline;">1</span>277. <span style="text-decoration: underline;">1</span>292.   236       59</span></span></code></pre></div>
+<span><span class="co">#&gt; *  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;int&gt;    &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1  -651. 1314. 1335.   236       NA</span></span>
+<span><span class="co">#&gt; 2  -632. 1277. 1292.   236       59</span></span></code></pre></div>
 <p>For panel models, <code><a href="https://rdrr.io/r/stats/AIC.html" class="external-link">BIC()</a></code> uses the number of panels
 (<code>n_groups</code>, 59 patients) as the sample size, because the
 panels are the independent units. The same unit applies to every form of
@@ -275,15 +275,15 @@ its own coefficient for each heterogeneity variable:</p>
 <span>                      data <span class="op">=</span> <span class="va">washington_roads</span>, offset <span class="op">=</span> <span class="st">"lnlength"</span>,</span>
 <span>                      group_var <span class="op">=</span> <span class="st">"ID"</span>, ndraws <span class="op">=</span> <span class="fl">100</span>, method <span class="op">=</span> <span class="st">"BFGS"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://generics.r-lib.org/reference/tidy.html" class="external-link">tidy</a></span><span class="op">(</span><span class="va">rp_het</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 6</span></span></span>
+<span><span class="co">#&gt; # A tibble: 6 × 6</span></span>
 <span><span class="co">#&gt;   term                          component estimate std.error statistic   p.value</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> (Intercept)                   mean        -<span style="color: #BB0000;">8.96</span>     0.457     -<span style="color: #BB0000;">19.6</span>  8.77<span style="color: #949494;">e</span><span style="color: #BB0000;">- 86</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> lnaadt                        mean         1.13     0.052<span style="text-decoration: underline;">5</span>     21.6  3.51<span style="color: #949494;">e</span><span style="color: #BB0000;">-103</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> speed50:Mean                  random_m…   -<span style="color: #BB0000;">0.878</span>    0.160      -<span style="color: #BB0000;">5.48</span> 4.28<span style="color: #949494;">e</span><span style="color: #BB0000;">-  8</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> speed50:St.Dev                random_s…    0.502    0.160       3.13 1.73<span style="color: #949494;">e</span><span style="color: #BB0000;">-  3</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> HetMean:speed50:ShouldWidth04 heteroge…    0.709    0.238       2.98 2.87<span style="color: #949494;">e</span><span style="color: #BB0000;">-  3</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> ln(alpha)                     distribu…   -<span style="color: #BB0000;">1.12</span>     0.269      -<span style="color: #BB0000;">4.18</span> 2.96<span style="color: #949494;">e</span><span style="color: #BB0000;">-  5</span></span></span></code></pre></div>
+<span><span class="co">#&gt;   &lt;chr&gt;                         &lt;chr&gt;        &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 (Intercept)                   mean        -8.96     0.457     -19.6  8.77e- 86</span></span>
+<span><span class="co">#&gt; 2 lnaadt                        mean         1.13     0.0525     21.6  3.51e-103</span></span>
+<span><span class="co">#&gt; 3 speed50:Mean                  random_m…   -0.878    0.160      -5.48 4.28e-  8</span></span>
+<span><span class="co">#&gt; 4 speed50:St.Dev                random_s…    0.502    0.160       3.13 1.73e-  3</span></span>
+<span><span class="co">#&gt; 5 HetMean:speed50:ShouldWidth04 heteroge…    0.709    0.238       2.98 2.87e-  3</span></span>
+<span><span class="co">#&gt; 6 ln(alpha)                     distribu…   -1.12     0.269      -4.18 2.96e-  5</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="predictions">Predictions<a class="anchor" aria-label="anchor" href="#predictions"></a>
@@ -354,9 +354,6 @@ model (<code><a href="../reference/poisLindRE.html">poisLind.re()</a></code>) an
 <span>  NM2 <span class="op">=</span> <span class="fu"><a href="../reference/negmultinom.html">negmultinom</a></span><span class="op">(</span><span class="va">Total_crashes</span> <span class="op">~</span> <span class="va">lnaadt</span> <span class="op">+</span> <span class="va">speed50</span>, group_var <span class="op">=</span> <span class="st">"ID"</span>,</span>
 <span>                    data <span class="op">=</span> <span class="va">washington_roads</span>, offset <span class="op">=</span> <span class="st">"lnlength"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning: The Hessian is not negative definite at the estimates, so the standard</span></span>
-<span><span class="co">#&gt; errors of ln(a-1) are NA. The estimate may be on the boundary of the parameter</span></span>
-<span><span class="co">#&gt; space or not at a maximum.</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">rbind</span>, <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">re_models</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">nm</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span>model <span class="op">=</span> <span class="va">nm</span>,</span>
 <span>        <span class="fu"><a href="https://generics.r-lib.org/reference/glance.html" class="external-link">glance</a></span><span class="op">(</span><span class="va">re_models</span><span class="op">[[</span><span class="va">nm</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"logLik"</span>, <span class="st">"AIC"</span>, <span class="st">"BIC"</span>, <span class="st">"nobs"</span>,</span>
@@ -375,13 +372,13 @@ parameter space, where the likelihood is flat, so its standard error is
 not identified and is reported as <code>NA</code>:</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://generics.r-lib.org/reference/tidy.html" class="external-link">tidy</a></span><span class="op">(</span><span class="va">re_models</span><span class="op">$</span><span class="va">PoisLindRE</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 4 × 6</span></span></span>
+<span><span class="co">#&gt; # A tibble: 4 × 6</span></span>
 <span><span class="co">#&gt;   term        component    estimate std.error statistic  p.value</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> (Intercept) mean           -<span style="color: #BB0000;">8.77</span>     0.497    -<span style="color: #BB0000;">17.6</span>   1.36<span style="color: #949494;">e</span><span style="color: #BB0000;">-69</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> lnaadt      mean            1.11     0.058<span style="text-decoration: underline;">5</span>    19.0   8.55<span style="color: #949494;">e</span><span style="color: #BB0000;">-81</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> speed50     mean           -<span style="color: #BB0000;">0.561</span>    0.132     -<span style="color: #BB0000;">4.24</span>  2.21<span style="color: #949494;">e</span><span style="color: #BB0000;">- 5</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> ln(theta)   distribution   -<span style="color: #BB0000;">7.13</span>    12.0       -<span style="color: #BB0000;">0.597</span> 5.51<span style="color: #949494;">e</span><span style="color: #BB0000;">- 1</span></span></span></code></pre></div>
+<span><span class="co">#&gt;   &lt;chr&gt;       &lt;chr&gt;           &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 (Intercept) mean           -8.77     0.497    -17.6   1.36e-69</span></span>
+<span><span class="co">#&gt; 2 lnaadt      mean            1.11     0.0585    19.0   8.55e-81</span></span>
+<span><span class="co">#&gt; 3 speed50     mean           -0.561    0.132     -4.24  2.21e- 5</span></span>
+<span><span class="co">#&gt; 4 ln(theta)   distribution   -7.13    12.0       -0.597 5.51e- 1</span></span></code></pre></div>
 <p>Its fit statistics are close to those of the other two models, but
 with one parameter not identified its reported uncertainty is
 incomplete. When models fit about equally well, prefer one whose
@@ -398,13 +395,13 @@ standard errors resample whole panels:</p>
 <span>                         data <span class="op">=</span> <span class="va">washington_roads</span>, offset <span class="op">=</span> <span class="st">"lnlength"</span>,</span>
 <span>                         method <span class="op">=</span> <span class="st">"BFGS"</span>, stderr <span class="op">=</span> <span class="st">"robust"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://generics.r-lib.org/reference/tidy.html" class="external-link">tidy</a></span><span class="op">(</span><span class="va">re_robust</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 4 × 6</span></span></span>
+<span><span class="co">#&gt; # A tibble: 4 × 6</span></span>
 <span><span class="co">#&gt;   term        component    estimate std.error statistic  p.value</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> (Intercept) mean           -<span style="color: #BB0000;">8.77</span>     0.564     -<span style="color: #BB0000;">15.5</span>  1.61<span style="color: #949494;">e</span><span style="color: #BB0000;">-54</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> lnaadt      mean            1.11     0.066<span style="text-decoration: underline;">1</span>     16.8  1.17<span style="color: #949494;">e</span><span style="color: #BB0000;">-63</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> speed50     mean           -<span style="color: #BB0000;">0.561</span>    0.131      -<span style="color: #BB0000;">4.28</span> 1.84<span style="color: #949494;">e</span><span style="color: #BB0000;">- 5</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> ln(theta)   distribution   -<span style="color: #BB0000;">7.13</span>     0.635     -<span style="color: #BB0000;">11.2</span>  2.61<span style="color: #949494;">e</span><span style="color: #BB0000;">-29</span></span></span></code></pre></div>
+<span><span class="co">#&gt;   &lt;chr&gt;       &lt;chr&gt;           &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 (Intercept) mean           -8.77     0.564     -15.5  1.61e-54</span></span>
+<span><span class="co">#&gt; 2 lnaadt      mean            1.11     0.0661     16.8  1.17e-63</span></span>
+<span><span class="co">#&gt; 3 speed50     mean           -0.561    0.131      -4.28 1.84e- 5</span></span>
+<span><span class="co">#&gt; 4 ln(theta)   distribution   -7.13     0.635     -11.2  2.61e-29</span></span></code></pre></div>
 <p>Cross-sectional models can also be fitted with
 <code>stderr = "robust"</code> or <code>"boot"</code>; for repeated
 observations of the same units, prefer a panel model or clustered
@@ -432,10 +429,9 @@ patients.</li>
 <li>
 <code><a href="../articles/predictive-validation.html">vignette("predictive-validation", package = "flexCountReg")</a></code>
 builds grouped cross-validation step by step.</li>
-<li>
-<code><a href="../articles/numerical-reliability.html">vignette("numerical-reliability", package = "flexCountReg")</a></code>
-shows how to check the number of draws and other numerical
-settings.</li>
+<li>the <a href="https://jwood-iastate.github.io/flexCountReg/articles/numerical-reliability.html">numerical
+reliability article</a> shows how to check the number of draws and other
+numerical settings.</li>
 </ul>
 </div>
 <div class="section level2">

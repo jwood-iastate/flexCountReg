@@ -171,32 +171,31 @@ poislind.mod <- poisLind.re(
     ShouldWidth04 + AADTover10k,
   data      = washington_roads,
   group_var = "ID",
-  method    = "NM",
-  max.iters = 1000
+  method    = "BFGS"
 )
 summary(poislind.mod)
 #> Call:
 #> poisLind.re(formula = Animal ~ lnaadt + lnlength + speed50 + 
 #>     ShouldWidth04 + AADTover10k, group_var = "ID", data = washington_roads, 
-#>     method = "NM", max.iters = 1000)
+#>     method = "BFGS")
 #> 
-#> Model: poislind_re | optimizer: NM
-#> Iterations: 828 
+#> Model: poislind_re | optimizer: BFGS
+#> Iterations: 32 
 #> Convergence: successful convergence 
 #> 
 #> Coefficients (standard errors: Hessian-based):
 #>               Estimate Std. Error z value Pr(>|z|)    
-#> (Intercept)     -9.623      1.392   -6.91  4.8e-12 ***
-#> lnaadt           1.036      0.164    6.33  2.4e-10 ***
-#> lnlength         1.456      0.236    6.18  6.4e-10 ***
-#> speed50         -0.855      0.336   -2.55    0.011 *  
-#> ShouldWidth04   -0.434      0.291   -1.49    0.136    
+#> (Intercept)     -9.614      1.391   -6.91  4.9e-12 ***
+#> lnaadt           1.035      0.163    6.33  2.4e-10 ***
+#> lnlength         1.456      0.236    6.18  6.3e-10 ***
+#> speed50         -0.855      0.335   -2.55    0.011 *  
+#> ShouldWidth04   -0.435      0.291   -1.50    0.134    
 #> AADTover10k     -0.756      0.525   -1.44    0.150    
-#> ln(theta)        6.068    378.115    0.02    0.987    
+#> ln(theta)        3.676     35.019    0.10    0.916    
 #> ---
 #> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 #> 
-#> Log-likelihood: -263.098 | AIC: 540.195 | BIC: 569.795 
+#> Log-likelihood: -263.098 | AIC: 540.196 | BIC: 569.795 
 #> N: 1501 | panels: 507
 # }
 ```

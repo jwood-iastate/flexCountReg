@@ -63,7 +63,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Fitting your own count distribution</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/jwood-iastate/flexCountReg/blob/main/vignettes/user-defined-count-distributions.Rmd" class="external-link"><code>vignettes/user-defined-count-distributions.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/jwood-iastate/flexCountReg/blob/main/vignettes/articles/user-defined-count-distributions.Rmd" class="external-link"><code>vignettes/articles/user-defined-count-distributions.Rmd</code></a></small>
       <div class="d-none name"><code>user-defined-count-distributions.Rmd</code></div>
     </div>
 
@@ -213,7 +213,7 @@ the distribution parameters are labelled by their link:
 <span><span class="co">#&gt; ---</span></span>
 <span><span class="co">#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Log-likelihood: -1085 | AIC: 2182 | BIC: 2214 </span></span>
+<span><span class="co">#&gt; Log-likelihood: -1084.923 | AIC: 2181.847 | BIC: 2213.73 </span></span>
 <span><span class="co">#&gt; N: 1501</span></span></code></pre></div>
 <p>Compare it with the built-in negative binomial, which is the special
 case <span class="math inline">\(\omega = 0\)</span>:</p>
@@ -221,8 +221,8 @@ case <span class="math inline">\(\omega = 0\)</span>:</p>
 <code class="sourceCode R"><span><span class="va">m_nb2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/countreg.html">countreg</a></span><span class="op">(</span><span class="va">f</span>, data <span class="op">=</span> <span class="va">washington_roads</span>, family <span class="op">=</span> <span class="st">"NB2"</span>,</span>
 <span>                  method <span class="op">=</span> <span class="st">"BFGS"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>NB2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/AIC.html" class="external-link">AIC</a></span><span class="op">(</span><span class="va">m_nb2</span><span class="op">)</span>, OINB <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/AIC.html" class="external-link">AIC</a></span><span class="op">(</span><span class="va">m_oinb</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt;  NB2 OINB </span></span>
-<span><span class="co">#&gt; 2180 2182</span></span></code></pre></div>
+<span><span class="co">#&gt;      NB2     OINB </span></span>
+<span><span class="co">#&gt; 2179.884 2181.847</span></span></code></pre></div>
 <p>These road segments have no excess ones. The estimate of <span class="math inline">\(\omega\)</span> is 0.0038, at the boundary of its
 space, so its standard error is not available (the warning above), and
 the AIC prefers the negative binomial. The frequency table in Section 5
@@ -239,13 +239,13 @@ counts of a negative binomial sample are replaced by ones:</p>
 <span><span class="va">s_oinb</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/countreg.html">countreg</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, data <span class="op">=</span> <span class="va">sim</span>, family <span class="op">=</span> <span class="va">oinb</span>, method <span class="op">=</span> <span class="st">"BFGS"</span><span class="op">)</span></span>
 <span><span class="va">s_nb2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/countreg.html">countreg</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, data <span class="op">=</span> <span class="va">sim</span>, family <span class="op">=</span> <span class="st">"NB2"</span>, method <span class="op">=</span> <span class="st">"BFGS"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>NB2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/AIC.html" class="external-link">AIC</a></span><span class="op">(</span><span class="va">s_nb2</span><span class="op">)</span>, OINB <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/AIC.html" class="external-link">AIC</a></span><span class="op">(</span><span class="va">s_oinb</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt;  NB2 OINB </span></span>
-<span><span class="co">#&gt; 7538 7297</span></span>
+<span><span class="co">#&gt;      NB2     OINB </span></span>
+<span><span class="co">#&gt; 7538.036 7297.448</span></span>
 <span><span class="co"># omega (true 0.2) and alpha (true 0.5)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>omega <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Logistic.html" class="external-link">plogis</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">s_oinb</span><span class="op">)</span><span class="op">[[</span><span class="st">"logit(omega)"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>,</span>
 <span>  alpha <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">exp</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">s_oinb</span><span class="op">)</span><span class="op">[[</span><span class="st">"ln(alpha)"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt;  omega  alpha </span></span>
-<span><span class="co">#&gt; 0.2066 0.5076</span></span></code></pre></div>
+<span><span class="co">#&gt;     omega     alpha </span></span>
+<span><span class="co">#&gt; 0.2066053 0.5075688</span></span></code></pre></div>
 <p>As with the built-in families, each distribution parameter can have
 its own regression: <code>dis_param_formula_1</code> models the first
 parameter (<span class="math inline">\(\alpha\)</span>) and
@@ -255,7 +255,7 @@ parameter (<span class="math inline">\(\alpha\)</span>) and
 <span>                    dis_param_formula_2 <span class="op">=</span> <span class="op">~</span> <span class="va">speed50</span>, method <span class="op">=</span> <span class="st">"BFGS"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">m_oinb2</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"logit(omega):(Intercept)"</span>, <span class="st">"logit(omega):speed50"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt; logit(omega):(Intercept)     logit(omega):speed50 </span></span>
-<span><span class="co">#&gt;                   -4.750                   -3.187</span></span></code></pre></div>
+<span><span class="co">#&gt;                -4.749657                -3.187266</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="everything-else-works-from-the-pmf">5. Everything else works from the PMF<a class="anchor" aria-label="anchor" href="#everything-else-works-from-the-pmf"></a>
@@ -266,14 +266,14 @@ PMF.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">nd</span> <span class="op">&lt;-</span> <span class="va">washington_roads</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span>, <span class="op">]</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict</a></span><span class="op">(</span><span class="va">m_oinb</span>, newdata <span class="op">=</span> <span class="va">nd</span><span class="op">)</span>                      <span class="co"># E[Y]</span></span>
-<span><span class="co">#&gt; [1] 0.7790 0.7086 1.0442</span></span>
+<span><span class="co">#&gt; [1] 0.7789732 0.7085595 1.0441579</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict</a></span><span class="op">(</span><span class="va">m_oinb</span>, newdata <span class="op">=</span> <span class="va">nd</span>, type <span class="op">=</span> <span class="st">"prob"</span><span class="op">)</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span>, <span class="fl">3</span><span class="op">)</span></span>
 <span><span class="co">#&gt;          0     1     2     3     4</span></span>
 <span><span class="co">#&gt; [1,] 0.501 0.309 0.126 0.044 0.014</span></span>
 <span><span class="co">#&gt; [2,] 0.530 0.303 0.115 0.037 0.011</span></span>
 <span><span class="co">#&gt; [3,] 0.410 0.316 0.161 0.070 0.028</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/residuals.html" class="external-link">residuals</a></span><span class="op">(</span><span class="va">m_oinb</span>, type <span class="op">=</span> <span class="st">"quantile"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] -1.2686  1.2135  1.1184 -0.1828 -1.3905  0.5136</span></span>
+<span><span class="co">#&gt; [1] -1.2686338  1.2134864  1.1183553 -0.1828045 -1.3905276  0.5135716</span></span>
 <span><span class="va">sims</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/simulate.html" class="external-link">simulate</a></span><span class="op">(</span><span class="va">m_oinb</span>, nsim <span class="op">=</span> <span class="fl">2</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
 <p>Observed and expected frequencies of the small counts show whether
 extra ones are needed. For the road data both models predict more ones
@@ -285,10 +285,10 @@ than were observed:</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span>observed <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/tabulate.html" class="external-link">tabulate</a></span><span class="op">(</span><span class="va">washington_roads</span><span class="op">$</span><span class="va">Total_crashes</span> <span class="op">+</span> <span class="fl">1</span>, <span class="fl">5</span><span class="op">)</span>,</span>
 <span>      NB2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu">expected</span><span class="op">(</span><span class="va">m_nb2</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span>,</span>
 <span>      OINB <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu">expected</span><span class="op">(</span><span class="va">m_oinb</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt;             0     1    2    3    4</span></span>
-<span><span class="co">#&gt; observed 1101 242.0 91.0 30.0 23.0</span></span>
-<span><span class="co">#&gt; NB2      1095 254.2 84.0 35.2 16.3</span></span>
-<span><span class="co">#&gt; OINB     1094 256.0 82.9 34.9 16.2</span></span></code></pre></div>
+<span><span class="co">#&gt;               0     1    2    3    4</span></span>
+<span><span class="co">#&gt; observed 1101.0 242.0 91.0 30.0 23.0</span></span>
+<span><span class="co">#&gt; NB2      1095.1 254.2 84.0 35.2 16.3</span></span>
+<span><span class="co">#&gt; OINB     1094.5 256.0 82.9 34.9 16.2</span></span></code></pre></div>
 <p>The family also works in random-parameter models and finite
 mixtures:</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
@@ -298,9 +298,9 @@ mixtures:</p>
 <span>                    group_var <span class="op">=</span> <span class="st">"ID"</span>, ndraws <span class="op">=</span> <span class="fl">50</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">m_rp</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    (Intercept)         lnaadt       lnlength   speed50:Mean speed50:St.Dev </span></span>
-<span><span class="co">#&gt;        -8.8710         1.0941         0.7681        -0.7065         0.5809 </span></span>
+<span><span class="co">#&gt;     -8.8709961      1.0940735      0.7680520     -0.7064730      0.5809304 </span></span>
 <span><span class="co">#&gt;      ln(alpha)   logit(omega) </span></span>
-<span><span class="co">#&gt;        -1.2604        -5.5365</span></span></code></pre></div>
+<span><span class="co">#&gt;     -1.2604041     -5.5365437</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="saving-and-sharing-a-fitted-model">6. Saving and sharing a fitted model<a class="anchor" aria-label="anchor" href="#saving-and-sharing-a-fitted-model"></a>
@@ -313,7 +313,7 @@ defining the family again:</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/readRDS.html" class="external-link">saveRDS</a></span><span class="op">(</span><span class="va">m_oinb</span>, <span class="va">path</span><span class="op">)</span></span>
 <span><span class="va">m_again</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/readRDS.html" class="external-link">readRDS</a></span><span class="op">(</span><span class="va">path</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict</a></span><span class="op">(</span><span class="va">m_again</span>, newdata <span class="op">=</span> <span class="va">nd</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 0.7790 0.7086 1.0442</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 0.7789732 0.7085595 1.0441579</span></span></code></pre></div>
 <p>Two families with the same <code>name</code> but different
 definitions are kept apart: each is identified by its name and a hash of
 its definition.</p>
@@ -383,7 +383,7 @@ the log PMF in the mean and in each distribution parameter. That is
 accurate and needs only two extra PMF evaluations per parameter, but a
 closed-form built-in family is faster. If a distribution is widely
 useful, it can be added to the package as a built-in family;
-<code><a href="../articles/extending-count-distributions.html">vignette("extending-count-distributions")</a></code> explains how.</p>
+<code>vignette("extending-count-distributions")</code> explains how.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

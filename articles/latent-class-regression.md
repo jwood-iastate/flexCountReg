@@ -192,8 +192,9 @@ membership model. Below it:
   every unit has probabilities \\1/K\\. Low entropy does not mean a bad
   model: the mixture can describe the counts well even when individual
   units cannot be classified.
-- **Starts** and **observed information** (see
-  [`vignette("numerical-reliability", package = "flexCountReg")`](https://jwood-iastate.github.io/flexCountReg/articles/numerical-reliability.md)):
+- **Starts** and **observed information** (see the [numerical
+  reliability
+  article](https://jwood-iastate.github.io/flexCountReg/articles/numerical-reliability.html)):
   how many starts reached the selected solution, whether the information
   matrix is positive definite, and the largest gradient component.
 

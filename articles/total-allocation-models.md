@@ -326,7 +326,7 @@ cbind(multinomial = coef(m), fractional = coef(mf))
 works in every formula of
 [`countreg_alloc()`](https://jwood-iastate.github.io/flexCountReg/reference/countreg_alloc.md),
 including the allocation and threshold formulas. See
-[`vignette("temporal-instability")`](https://jwood-iastate.github.io/flexCountReg/articles/temporal-instability.md).
+`vignette("temporal-instability")`.
 
 ## 8. Random parameters
 
@@ -461,24 +461,24 @@ summary(ms)
 #> 
 #> Total:
 #>             Estimate Std. Error z value Pr(>|z|)    
-#> (Intercept) -9.03206    0.44980 -20.080  < 2e-16 ***
+#> (Intercept) -9.03209    0.44980 -20.080  < 2e-16 ***
 #> lnaadt       1.11961    0.05182  21.606  < 2e-16 ***
-#> speed50     -0.58733    0.11152  -5.267 1.39e-07 ***
+#> speed50     -0.58737    0.11152  -5.267 1.39e-07 ***
 #> 
 #> Allocation:
 #>                    Estimate Std. Error z value Pr(>|z|)   
-#> Allocation:lnaadt  -0.22217    0.07233  -3.072  0.00213 **
-#> Allocation:speed50 -0.40379    0.20247  -1.994  0.04611 * 
+#> Allocation:lnaadt  -0.22218    0.07233  -3.072  0.00213 **
+#> Allocation:speed50 -0.40385    0.20247  -1.995  0.04609 * 
 #> 
 #> Thresholds:
 #>                        Estimate Std. Error z value Pr(>|z|)
-#> Threshold1:(Intercept)  -0.7094     0.6275  -1.131    0.258
+#> Threshold1:(Intercept)  -0.7095     0.6275  -1.131    0.258
 #> Threshold2:(Intercept)   0.1389     0.1431   0.970    0.332
 #> 
 #> Shared site-year term (loadings):
 #>                               Estimate Std. Error z value Pr(>|z|)    
-#> shared:Total:(Intercept)       0.61192    0.06763   9.048   <2e-16 ***
-#> shared:Allocation:(Intercept) -0.19886    0.15109  -1.316    0.188    
+#> shared:Total:(Intercept)       0.61195    0.06763   9.049   <2e-16 ***
+#> shared:Allocation:(Intercept) -0.19883    0.15109  -1.316    0.188    
 #> 
 #> Shared site-year term: one standard normal draw per row in total, alloc (20 adaptive Gauss-Hermite nodes)
 #> 

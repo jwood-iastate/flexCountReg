@@ -63,7 +63,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Simulation studies for count models</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/jwood-iastate/flexCountReg/blob/main/vignettes/simulation-studies.Rmd" class="external-link"><code>vignettes/simulation-studies.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/jwood-iastate/flexCountReg/blob/main/vignettes/articles/simulation-studies.Rmd" class="external-link"><code>vignettes/articles/simulation-studies.Rmd</code></a></small>
       <div class="d-none name"><code>simulation-studies.Rmd</code></div>
     </div>
 
@@ -147,13 +147,13 @@ fitted parameters:</p>
 <span><span class="va">alpha</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">exp</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">[[</span><span class="st">"ln(alpha)"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>mean_ratio <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colSums.html" class="external-link">rowMeans</a></span><span class="op">(</span><span class="va">sims</span><span class="op">)</span> <span class="op">/</span> <span class="va">mu</span>,</span>
 <span>                   var_ratio <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/apply.html" class="external-link">apply</a></span><span class="op">(</span><span class="va">sims</span>, <span class="fl">1</span>, <span class="va">var</span><span class="op">)</span> <span class="op">/</span> <span class="op">(</span><span class="va">mu</span> <span class="op">+</span> <span class="va">alpha</span> <span class="op">*</span> <span class="va">mu</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt;    mean_ratio      var_ratio    </span></span>
-<span><span class="co">#&gt;  Min.   :0.918   Min.   :0.834  </span></span>
-<span><span class="co">#&gt;  1st Qu.:0.985   1st Qu.:0.968  </span></span>
-<span><span class="co">#&gt;  Median :1.001   Median :1.004  </span></span>
-<span><span class="co">#&gt;  Mean   :1.001   Mean   :1.005  </span></span>
-<span><span class="co">#&gt;  3rd Qu.:1.017   3rd Qu.:1.040  </span></span>
-<span><span class="co">#&gt;  Max.   :1.069   Max.   :1.182</span></span></code></pre></div>
+<span><span class="co">#&gt;    mean_ratio       var_ratio     </span></span>
+<span><span class="co">#&gt;  Min.   :0.9178   Min.   :0.8341  </span></span>
+<span><span class="co">#&gt;  1st Qu.:0.9855   1st Qu.:0.9678  </span></span>
+<span><span class="co">#&gt;  Median :1.0014   Median :1.0038  </span></span>
+<span><span class="co">#&gt;  Mean   :1.0008   Mean   :1.0048  </span></span>
+<span><span class="co">#&gt;  3rd Qu.:1.0173   3rd Qu.:1.0403  </span></span>
+<span><span class="co">#&gt;  Max.   :1.0688   Max.   :1.1824</span></span></code></pre></div>
 <p>Both ratios are centred on 1, with the spread expected from 2,000
 draws.</p>
 </div>
@@ -224,13 +224,13 @@ own:</p>
 <span><span class="va">results</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/merge.html" class="external-link">merge</a></span><span class="op">(</span><span class="va">scenarios</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"id"</span>, <span class="st">"family"</span>, <span class="st">"n"</span><span class="op">)</span><span class="op">]</span>, <span class="va">results</span>,</span>
 <span>                 by.x <span class="op">=</span> <span class="st">"id"</span>, by.y <span class="op">=</span> <span class="st">"scenario"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">results</span><span class="op">)</span></span>
-<span><span class="co">#&gt;   id  family   n rep procedure estimate      se status note truth</span></span>
-<span><span class="co">#&gt; 1  1 POISSON 100   1   POISSON   0.4113 0.07481     ok        0.4</span></span>
-<span><span class="co">#&gt; 2  1 POISSON 100   1       NB2   0.4113 0.07482     ok        0.4</span></span>
-<span><span class="co">#&gt; 3  1 POISSON 100   2   POISSON   0.5252 0.07525     ok        0.4</span></span>
-<span><span class="co">#&gt; 4  1 POISSON 100   2       NB2   0.5252 0.07526     ok        0.4</span></span>
-<span><span class="co">#&gt; 5  1 POISSON 100   3   POISSON   0.5620 0.06897     ok        0.4</span></span>
-<span><span class="co">#&gt; 6  1 POISSON 100   3       NB2   0.5619 0.06912     ok        0.4</span></span>
+<span><span class="co">#&gt;   id  family   n rep procedure  estimate         se status note truth</span></span>
+<span><span class="co">#&gt; 1  1 POISSON 100   1   POISSON 0.4112948 0.07481077     ok        0.4</span></span>
+<span><span class="co">#&gt; 2  1 POISSON 100   1       NB2 0.4113006 0.07481524     ok        0.4</span></span>
+<span><span class="co">#&gt; 3  1 POISSON 100   2   POISSON 0.5252295 0.07525128     ok        0.4</span></span>
+<span><span class="co">#&gt; 4  1 POISSON 100   2       NB2 0.5252188 0.07525542     ok        0.4</span></span>
+<span><span class="co">#&gt; 5  1 POISSON 100   3   POISSON 0.5619560 0.06897158     ok        0.4</span></span>
+<span><span class="co">#&gt; 6  1 POISSON 100   3       NB2 0.5619552 0.06897677     ok        0.4</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">results</span><span class="op">$</span><span class="va">procedure</span>, <span class="va">results</span><span class="op">$</span><span class="va">status</span><span class="op">)</span></span>
 <span><span class="co">#&gt;          </span></span>
 <span><span class="co">#&gt;            ok</span></span>
@@ -273,9 +273,9 @@ and successful counts are shown so that the conditioning is visible.</p>
 <span><span class="co">#&gt; 2.POISSON     NB2 100   POISSON  0.006447   0.01077 0.1077  0.0697 0.1074</span></span>
 <span><span class="co">#&gt; 4.NB2         NB2 400       NB2 -0.003456   0.00541 0.0541  0.0516 0.0540</span></span>
 <span><span class="co">#&gt; 4.POISSON     NB2 400   POISSON -0.001721   0.00586 0.0586  0.0338 0.0584</span></span>
-<span><span class="co">#&gt; 1.NB2     POISSON 100       NB2  0.009171   0.00607 0.0607  0.0714 0.0611</span></span>
+<span><span class="co">#&gt; 1.NB2     POISSON 100       NB2  0.009175   0.00607 0.0607  0.0714 0.0611</span></span>
 <span><span class="co">#&gt; 1.POISSON POISSON 100   POISSON  0.008750   0.00606 0.0606  0.0700 0.0609</span></span>
-<span><span class="co">#&gt; 3.NB2     POISSON 400       NB2  0.000856   0.00321 0.0321  0.0341 0.0320</span></span>
+<span><span class="co">#&gt; 3.NB2     POISSON 400       NB2  0.000857   0.00321 0.0321  0.0341 0.0320</span></span>
 <span><span class="co">#&gt; 3.POISSON POISSON 400   POISSON  0.000782   0.00320 0.0320  0.0335 0.0318</span></span>
 <span><span class="co">#&gt;           coverage mcse_coverage</span></span>
 <span><span class="co">#&gt; 2.NB2         0.94        0.0237</span></span>
@@ -309,7 +309,7 @@ Differences smaller than about two MCSEs are not evidence of
 anything.</p>
 <p>0 of the 800 fits gave a warning. These are NB2 fits to Poisson data,
 where the dispersion approaches its boundary (see
-<code><a href="../articles/numerical-reliability.html">vignette("numerical-reliability", package = "flexCountReg")</a></code>).
+<code><a href="https://jwood-iastate.github.io/flexCountReg/articles/numerical-reliability.html">vignette("numerical-reliability", package = "flexCountReg")</a></code>).
 They are kept in the summaries, because the coefficient of <span class="math inline">\(x\)</span> is still estimated well; a study whose
 target was the dispersion would have to treat them separately.</p>
 </div>
@@ -360,17 +360,17 @@ a unit. The pooled Poisson model ignores the grouping:</p>
 <span>  <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">qnorm</a></span><span class="op">(</span><span class="fl">0.975</span><span class="op">)</span> <span class="op">*</span> <span class="va">panel</span><span class="op">$</span><span class="va">se</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html" class="external-link">aggregate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span><span class="va">estimate</span>, <span class="va">se</span>, <span class="va">cover</span>, <span class="va">converged</span><span class="op">)</span> <span class="op">~</span> <span class="va">procedure</span> <span class="op">+</span> <span class="va">term</span>,</span>
 <span>          data <span class="op">=</span> <span class="va">panel</span>, FUN <span class="op">=</span> <span class="va">mean</span><span class="op">)</span></span>
-<span><span class="co">#&gt;              procedure term estimate      se cover converged</span></span>
-<span><span class="co">#&gt; 1 negative multinomial    x   0.3027 0.04191  0.94         1</span></span>
-<span><span class="co">#&gt; 2       pooled Poisson    x   0.3004 0.03796  0.88         1</span></span>
-<span><span class="co">#&gt; 3 negative multinomial    z   0.4021 0.08419  0.98         1</span></span>
-<span><span class="co">#&gt; 4       pooled Poisson    z   0.3933 0.03882  0.72         1</span></span>
+<span><span class="co">#&gt;              procedure term  estimate         se cover converged</span></span>
+<span><span class="co">#&gt; 1 negative multinomial    x 0.3026586 0.04191190  0.94         1</span></span>
+<span><span class="co">#&gt; 2       pooled Poisson    x 0.3004392 0.03796208  0.88         1</span></span>
+<span><span class="co">#&gt; 3 negative multinomial    z 0.4021180 0.08419030  0.98         1</span></span>
+<span><span class="co">#&gt; 4       pooled Poisson    z 0.3933019 0.03882494  0.72         1</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html" class="external-link">aggregate</a></span><span class="op">(</span><span class="va">estimate</span> <span class="op">~</span> <span class="va">procedure</span> <span class="op">+</span> <span class="va">term</span>, data <span class="op">=</span> <span class="va">panel</span>, FUN <span class="op">=</span> <span class="va">sd</span><span class="op">)</span></span>
-<span><span class="co">#&gt;              procedure term estimate</span></span>
-<span><span class="co">#&gt; 1 negative multinomial    x  0.04688</span></span>
-<span><span class="co">#&gt; 2       pooled Poisson    x  0.05319</span></span>
-<span><span class="co">#&gt; 3 negative multinomial    z  0.07529</span></span>
-<span><span class="co">#&gt; 4       pooled Poisson    z  0.07447</span></span></code></pre></div>
+<span><span class="co">#&gt;              procedure term   estimate</span></span>
+<span><span class="co">#&gt; 1 negative multinomial    x 0.04688169</span></span>
+<span><span class="co">#&gt; 2       pooled Poisson    x 0.05319242</span></span>
+<span><span class="co">#&gt; 3 negative multinomial    z 0.07529461</span></span>
+<span><span class="co">#&gt; 4       pooled Poisson    z 0.07446998</span></span></code></pre></div>
 <p>The pooled model’s standard error for the unit-level covariate <span class="math inline">\(z\)</span> is far below the spread of its
 estimates, and its intervals undercover; the negative multinomial model
 accounts for the shared effect. Bootstrap or cross-validation in such a

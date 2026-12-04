@@ -264,7 +264,7 @@ rp_nb2 <- countreg_rp(Total_crashes ~ lnaadt + lnlength,
                       data = washington_roads,
                       family = "NB2",
                       rpardists = c(speed50 = "n"),
-                      ndraws = 100)
+                      ndraws = 50)
 
 # Method A: Simulated (Default)
 pred_sim <- predict(rp_nb2, newdata = washington_roads, method = "Simulated")

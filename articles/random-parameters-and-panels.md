@@ -270,9 +270,6 @@ re_models <- list(
   NM2 = negmultinom(Total_crashes ~ lnaadt + speed50, group_var = "ID",
                     data = washington_roads, offset = "lnlength")
 )
-#> Warning: The Hessian is not negative definite at the estimates, so the standard
-#> errors of ln(a-1) are NA. The estimate may be on the boundary of the parameter
-#> space or not at a maximum.
 do.call(rbind, lapply(names(re_models), function(nm) {
   cbind(model = nm,
         glance(re_models[[nm]])[, c("logLik", "AIC", "BIC", "nobs",
@@ -351,7 +348,8 @@ makes the models look better than they are.
   separates predictions for new patients from those for known patients.
 - [`vignette("predictive-validation", package = "flexCountReg")`](https://jwood-iastate.github.io/flexCountReg/articles/predictive-validation.md)
   builds grouped cross-validation step by step.
-- [`vignette("numerical-reliability", package = "flexCountReg")`](https://jwood-iastate.github.io/flexCountReg/articles/numerical-reliability.md)
+- the [numerical reliability
+  article](https://jwood-iastate.github.io/flexCountReg/articles/numerical-reliability.html)
   shows how to check the number of draws and other numerical settings.
 
 ## References

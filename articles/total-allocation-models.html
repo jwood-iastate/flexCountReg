@@ -63,7 +63,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Total-plus-allocation models: counts by severity</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/jwood-iastate/flexCountReg/blob/main/vignettes/total-allocation-models.Rmd" class="external-link"><code>vignettes/total-allocation-models.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/jwood-iastate/flexCountReg/blob/main/vignettes/articles/total-allocation-models.Rmd" class="external-link"><code>vignettes/articles/total-allocation-models.Rmd</code></a></small>
       <div class="d-none name"><code>total-allocation-models.Rmd</code></div>
     </div>
 
@@ -374,7 +374,7 @@ version. It is a quasi-likelihood, so:</p>
 </h2>
 <p><code><a href="../reference/tv.html">tv()</a></code> works in every formula of
 <code><a href="../reference/countreg_alloc.html">countreg_alloc()</a></code>, including the allocation and threshold
-formulas. See <code><a href="../articles/temporal-instability.html">vignette("temporal-instability")</a></code>.</p>
+formulas. See <code>vignette("temporal-instability")</code>.</p>
 </div>
 <div class="section level2">
 <h2 id="random-parameters">8. Random parameters<a class="anchor" aria-label="anchor" href="#random-parameters"></a>
@@ -502,24 +502,24 @@ gives the same model, so only their relative sign is identified.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Total:</span></span>
 <span><span class="co">#&gt;             Estimate Std. Error z value Pr(&gt;|z|)    </span></span>
-<span><span class="co">#&gt; (Intercept) -9.03206    0.44980 -20.080  &lt; 2e-16 ***</span></span>
+<span><span class="co">#&gt; (Intercept) -9.03209    0.44980 -20.080  &lt; 2e-16 ***</span></span>
 <span><span class="co">#&gt; lnaadt       1.11961    0.05182  21.606  &lt; 2e-16 ***</span></span>
-<span><span class="co">#&gt; speed50     -0.58733    0.11152  -5.267 1.39e-07 ***</span></span>
+<span><span class="co">#&gt; speed50     -0.58737    0.11152  -5.267 1.39e-07 ***</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Allocation:</span></span>
 <span><span class="co">#&gt;                    Estimate Std. Error z value Pr(&gt;|z|)   </span></span>
-<span><span class="co">#&gt; Allocation:lnaadt  -0.22217    0.07233  -3.072  0.00213 **</span></span>
-<span><span class="co">#&gt; Allocation:speed50 -0.40379    0.20247  -1.994  0.04611 * </span></span>
+<span><span class="co">#&gt; Allocation:lnaadt  -0.22218    0.07233  -3.072  0.00213 **</span></span>
+<span><span class="co">#&gt; Allocation:speed50 -0.40385    0.20247  -1.995  0.04609 * </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Thresholds:</span></span>
 <span><span class="co">#&gt;                        Estimate Std. Error z value Pr(&gt;|z|)</span></span>
-<span><span class="co">#&gt; Threshold1:(Intercept)  -0.7094     0.6275  -1.131    0.258</span></span>
+<span><span class="co">#&gt; Threshold1:(Intercept)  -0.7095     0.6275  -1.131    0.258</span></span>
 <span><span class="co">#&gt; Threshold2:(Intercept)   0.1389     0.1431   0.970    0.332</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Shared site-year term (loadings):</span></span>
 <span><span class="co">#&gt;                               Estimate Std. Error z value Pr(&gt;|z|)    </span></span>
-<span><span class="co">#&gt; shared:Total:(Intercept)       0.61192    0.06763   9.048   &lt;2e-16 ***</span></span>
-<span><span class="co">#&gt; shared:Allocation:(Intercept) -0.19886    0.15109  -1.316    0.188    </span></span>
+<span><span class="co">#&gt; shared:Total:(Intercept)       0.61195    0.06763   9.049   &lt;2e-16 ***</span></span>
+<span><span class="co">#&gt; shared:Allocation:(Intercept) -0.19883    0.15109  -1.316    0.188    </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Shared site-year term: one standard normal draw per row in total, alloc (20 adaptive Gauss-Hermite nodes)</span></span>
 <span><span class="co">#&gt; </span></span>

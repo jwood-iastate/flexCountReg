@@ -195,8 +195,8 @@ computer.
   probability function (with optional mean, variance, CDF and
   random-draw functions) for use as `family` in `countreg()`,
   `countreg_rp()`, `countreg_mix()` and `countreg_lc()`;
-  `check_count_family()` tests it numerically. See
-  `vignette("user-defined-count-distributions", package = "flexCountReg")`.
+  `check_count_family()` tests it numerically. See the
+  [article on user-defined count distributions](https://jwood-iastate.github.io/flexCountReg/articles/user-defined-count-distributions.html).
 - `count_reg()` is a [parsnip](https://parsnip.tidymodels.org/) model
   specification with every estimator of the package as an engine, for
   use with tidymodels workflows, resampling and tuning (see
@@ -636,7 +636,8 @@ predict(fit, new_data = washington_roads[1:5, ])
 
 ## Learning more
 
-The vignettes cover the main workflows. Start with
+The vignettes cover the main workflows, and articles on the website cover
+more specialized topics. Start with
 `vignette("getting-started", package = "flexCountReg")`.
 
 *Start here*
@@ -664,23 +665,23 @@ The vignettes cover the main workflows. Start with
 - Smooth effects: generalized additive count models:
   `vignette("smooth-effects", package = "flexCountReg")`
 - Time-varying effects: temporal instability:
-  `vignette("temporal-instability", package = "flexCountReg")`
+  [website article](https://jwood-iastate.github.io/flexCountReg/articles/temporal-instability.html)
 - Understanding zeros, hurdles and the sampling process:
   `vignette("zeros-hurdles-and-sampling", package = "flexCountReg")`
 - Testing for excess zeros (and why not the Vuong test):
   `vignette("testing-for-excess-zeros", package = "flexCountReg")`
 - Underreporting: observed counts, true counts and identification:
-  `vignette("underreporting-and-identification", package = "flexCountReg")`
+  [website article](https://jwood-iastate.github.io/flexCountReg/articles/underreporting-and-identification.html)
 - Random parameters and panel models:
   `vignette("random-parameters-and-panels", package = "flexCountReg")`
 - Hierarchical count models:
-  `vignette("hierarchical-count-models", package = "flexCountReg")`
+  [website article](https://jwood-iastate.github.io/flexCountReg/articles/hierarchical-count-models.html)
 - Fixed-effects count models:
-  `vignette("fixed-effects-count-models", package = "flexCountReg")`
+  [website article](https://jwood-iastate.github.io/flexCountReg/articles/fixed-effects-count-models.html)
 - Total-plus-allocation models: counts by severity:
-  `vignette("total-allocation-models", package = "flexCountReg")`
+  [website article](https://jwood-iastate.github.io/flexCountReg/articles/total-allocation-models.html)
 - Multivariate count models:
-  `vignette("multivariate-count-models", package = "flexCountReg")`
+  [website article](https://jwood-iastate.github.io/flexCountReg/articles/multivariate-count-models.html)
 
 *Finite mixtures and latent classes*
 
@@ -701,10 +702,10 @@ The vignettes cover the main workflows. Start with
 *Advanced*
 
 - Numerical reliability: convergence, integration and difficult fits:
-  `vignette("numerical-reliability", package = "flexCountReg")`
+  [website article](https://jwood-iastate.github.io/flexCountReg/articles/numerical-reliability.html)
 - Simulation studies for count models:
-  `vignette("simulation-studies", package = "flexCountReg")`
+  [website article](https://jwood-iastate.github.io/flexCountReg/articles/simulation-studies.html)
 - Fitting your own count distribution:
-  `vignette("user-defined-count-distributions", package = "flexCountReg")`
+  [website article](https://jwood-iastate.github.io/flexCountReg/articles/user-defined-count-distributions.html)
 - Adding a count distribution to flexCountReg:
-  `vignette("extending-count-distributions", package = "flexCountReg")`
+  [website article](https://jwood-iastate.github.io/flexCountReg/articles/extending-count-distributions.html)

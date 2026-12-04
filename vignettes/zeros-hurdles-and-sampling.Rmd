@@ -7,11 +7,7 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r, include = FALSE}
-knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7,
-                      fig.height = 4)
-has_pscl <- requireNamespace("pscl", quietly = TRUE)
-```
+
 
 Many count datasets have a high density of zeros. That alone says little: a 
 count distribution with a small mean or a large variance produces many zeros by
@@ -24,7 +20,8 @@ or hurdle model is appropriate, see Zeileis et al. (2008) and Lord et al.
 separate zero process exists, and that the zero-inflated and hurdle models are 
 not interchangeable.
 
-```{r setup}
+
+``` r
 library(flexCountReg)
 ```
 
@@ -54,7 +51,8 @@ Three datasets of 1,000 counts with the same covariate `x` are simulated: an
 ordinary NB2 count, a zero-inflated NB2 count (25% structural zeros) and a
 hurdle count. All three have many zeros:
 
-```{r simulate}
+
+``` r
 set.seed(12)
 n <- 1000
 x <- rnorm(n)
@@ -67,12 +65,15 @@ draw_pos <- function(m) { repeat { v <- rnbinom(1, size = 1, mu = m)
 y_h <- ifelse(runif(n) < 0.55, vapply(mu, draw_pos, 0), 0)
 sims <- data.frame(x, y_nb, y_zi, y_h)
 sapply(sims[-1], function(y) mean(y == 0))
+#>  y_nb  y_zi   y_h 
+#> 0.417 0.585 0.445
 ```
 
 For each dataset, fit NB2, a zero-inflated NB2 and a hurdle NB2 with a
 constant zero model, and compare AIC:
 
-```{r sim-fits}
+
+``` r
 fit_three <- function(resp) {
   f <- reformulate("x", resp)
   list(NB2 = countreg(f, data = sims, family = "NB2", method = "BFGS"),
@@ -86,21 +87,22 @@ sim_fits <- lapply(c(ordinary = "y_nb", zero_inflated = "y_zi",
                      hurdle = "y_h"), fit_three)
 aic <- t(sapply(sim_fits, function(m) sapply(m, AIC)))
 round(aic, 1)
+#>                  NB2   ZINB hurdle
+#> ordinary      3303.8 3305.7 3352.6
+#> zero_inflated 2704.1 2700.5 2727.1
+#> hurdle        3205.6 3205.0 3192.8
 ```
 
-```{r sim-best, include = FALSE}
-best <- colnames(aic)[apply(aic, 1, which.min)]
-gap_zi <- aic["zero_inflated", "NB2"] - aic["zero_inflated", "ZINB"]
-```
+
 
 The lowest AIC in each row belongs to
-`r paste(best, collapse = ", ")` (ordinary, zero-inflated and hurdle data
+NB2, ZINB, hurdle (ordinary, zero-inflated and hurdle data
 in turn). For the ordinary count, the estimated structural-zero
 probability is small
-(`r signif(plogis(coef(sim_fits$ordinary$ZINB)[["Zero:(Intercept)"]]), 2)`)
+(0.032)
 and the extra parameter only costs AIC. For the zero-inflated data, with
 25% structural zeros and 1,000 rows, the zero-inflated model improves the
-AIC of NB2 by only `r round(gap_zi, 1)`: an NB2 distribution with a larger
+AIC of NB2 by only 3.7: an NB2 distribution with a larger
 dispersion can reproduce much of the same zero share. Real zero processes
 are rarely as clean as these, so expect small differences.
 
@@ -112,21 +114,23 @@ gender `fem`, marital status `mar`, the number of children under six
 `kid5`, the prestige of the PhD department `phd` and the number of articles
 of the mentor `ment` (not of the student).
 
-```{r biochem, eval = has_pscl}
+
+``` r
 e <- new.env()
 utils::data("bioChemists", package = "pscl", envir = e)
 b <- e$bioChemists
 c(n = nrow(b), share_zero = mean(b$art == 0), mean = mean(b$art),
   variance = var(b$art))
+#>           n  share_zero        mean    variance 
+#> 915.0000000   0.3005464   1.6928962   3.7097416
 ```
 
-```{r biochem-skip, echo = FALSE, results = "asis", eval = !has_pscl}
-cat("*The pscl package is not installed, so this section is not run.*")
-```
+
 
 ### Baselines: how many zeros does an ordinary model expect?
 
-```{r baselines, eval = has_pscl}
+
+``` r
 f <- art ~ fem + mar + kid5 + phd + ment
 pois <- countreg(f, data = b, family = "POISSON", method = "BFGS")
 nb2 <- countreg(f, data = b, family = "NB2", method = "BFGS")
@@ -134,6 +138,8 @@ zeros <- c(observed = mean(b$art == 0),
            poisson = mean(predict(pois, type = "prob", max_count = 0)[, 1]),
            nb2 = mean(predict(nb2, type = "prob", max_count = 0)[, 1]))
 round(zeros, 3)
+#> observed  poisson      nb2 
+#>    0.301    0.209    0.304
 ```
 
 The Poisson model expects too few zeros, but the NB2 model, which allows
@@ -143,7 +149,8 @@ not by themselves call for a separate zero process.
 
 ### Zero-inflated and hurdle models
 
-```{r zero-models, eval = has_pscl}
+
+``` r
 zinb_const <- countreg(f, data = b, family = "NB2", zero_formula = ~ 1,
                        method = "BFGS")
 zinb <- countreg(f, data = b, family = "NB2",
@@ -157,9 +164,13 @@ With a constant zero model, the structural-zero probability is driven to the
 boundary: the warning above says that its likelihood is flat, and its
 standard error is `NA`:
 
-```{r zinb-const, eval = has_pscl}
+
+``` r
 summary(zinb_const)$coefficients["Zero:(Intercept)", 1:2]
+#>   Estimate Std. Error 
+#>  -12.32352   67.68774
 plogis(coef(zinb_const)[["Zero:(Intercept)"]])
+#> [1] 4.445914e-06
 ```
 
 With covariates, the zero model can describe *which* students have more
@@ -168,25 +179,40 @@ fewer structural zeros among students of productive mentors; in the hurdle
 model the `Zero:` coefficients describe the probability of publishing at
 least one article:
 
-```{r zero-coefs, eval = has_pscl}
+
+``` r
 zc <- function(m) {
   co <- summary(m)$coefficients
   co[grep("^Zero:", rownames(co)), 1:2]
 }
 zc(zinb)
+#>                    Estimate Std. Error
+#> Zero:(Intercept) -0.8786574  0.4036952
+#> Zero:ment        -0.6113860  0.2458692
+#> Zero:kid5         0.1564024  0.3617611
 zc(hnb)
+#>                     Estimate Std. Error
+#> Zero:(Intercept)  0.23680759 0.29551909
+#> Zero:femWomen    -0.25115053 0.15910530
+#> Zero:marMarried   0.32623627 0.18081834
+#> Zero:kid5        -0.28525097 0.11113046
+#> Zero:phd          0.02221526 0.07955718
+#> Zero:ment         0.08012173 0.01301809
 ```
 
 flexCountReg's likelihoods and zero-model coefficients agree with those of
 pscl:
 
-```{r pscl-check, eval = has_pscl}
+
+``` r
 z_ref <- pscl::zeroinfl(art ~ fem + mar + kid5 + phd + ment | ment + kid5,
                         data = b, dist = "negbin")
 h_ref <- pscl::hurdle(art ~ fem + mar + kid5 + phd + ment, data = b,
                       dist = "negbin")
 c(zinb = as.numeric(logLik(zinb)), pscl_zinb = as.numeric(logLik(z_ref)),
   hurdle = as.numeric(logLik(hnb)), pscl_hurdle = as.numeric(logLik(h_ref)))
+#>        zinb   pscl_zinb      hurdle pscl_hurdle 
+#>   -1553.194   -1553.194   -1552.597   -1552.597
 ```
 
 ### Probability accounting
@@ -195,7 +221,8 @@ Each model's fitted probabilities can be compared with the observed
 frequencies, count by count, on the same rows. The overall expected count
 (including the zero component) is the mean prediction:
 
-```{r accounting, eval = has_pscl}
+
+``` r
 models <- list(Poisson = pois, NB2 = nb2, ZINB = zinb, hurdle = hnb)
 probs <- sapply(models, function(m)
   colMeans(predict(m, type = "prob", max_count = 5)))
@@ -205,6 +232,14 @@ acct <- rbind(round(cbind(observed = tabulate(b$art + 1, 6) / nrow(b),
                                    sapply(models, function(m)
                                      mean(predict(m)))), 3))
 acct
+#>            observed Poisson   NB2  ZINB hurdle
+#> 0             0.301   0.209 0.304 0.313  0.301
+#> 1             0.269   0.310 0.272 0.255  0.277
+#> 2             0.195   0.242 0.180 0.181  0.178
+#> 3             0.092   0.135 0.106 0.111  0.105
+#> 4             0.073   0.061 0.060 0.063  0.060
+#> 5             0.030   0.025 0.033 0.035  0.034
+#> mean_count    1.693   1.693 1.705 1.696  1.698
 ```
 
 The mean predictions of all four models are close to the observed mean, so
@@ -212,10 +247,16 @@ the mean alone cannot separate them. The NB2, zero-inflated and hurdle
 models reproduce the zeros and small counts about equally well; the Poisson
 model does not.
 
-```{r compare, eval = has_pscl}
+
+``` r
 data.frame(model = names(models),
            logLik = sapply(models, function(m) as.numeric(logLik(m))),
            AIC = sapply(models, AIC), row.names = NULL)
+#>     model    logLik      AIC
+#> 1 Poisson -1651.056 3314.113
+#> 2     NB2 -1560.958 3135.917
+#> 3    ZINB -1553.194 3126.388
+#> 4  hurdle -1552.597 3131.193
 ```
 
 The zero-inflated and hurdle models with covariates have lower AIC than NB2.

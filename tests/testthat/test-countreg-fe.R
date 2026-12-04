@@ -69,6 +69,7 @@ test_that("Poisson FE equals the dummy-variable Poisson (one and two ways)", {
 })
 
 test_that("NB2 FE equals the dummy-variable NB2 (glm.nb)", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   d <- nb_panel()
   n <- suppressMessages(countreg_fe(y ~ x1 + x2, fixef = ~ id, data = d,
                                     family = "NB2"))
@@ -112,6 +113,7 @@ test_that("Poisson by concentration equals the conditional likelihood", {
 })
 
 test_that("predictions, new groups and the jackknife", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   d <- nb_panel()
   n <- suppressMessages(countreg_fe(y ~ x1 + x2, fixef = ~ id, data = d,
                                     family = "NB2"))
@@ -156,6 +158,7 @@ test_that("inputs are checked and unidentified regressors removed", {
 })
 
 test_that("estimates and clustered SEs equal fixest", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   skip_if_not_installed("fixest")
   w <- fe_wr()
   f <- Total_crashes ~ lnaadt + x2 + offset(lnlength)

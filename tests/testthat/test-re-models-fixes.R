@@ -50,6 +50,7 @@ test_that("missing values, offsets and group_var are validated", {
 })
 
 test_that("bootstrap resamples whole clusters and SEs are named", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   set.seed(8)
   prep <- prepare_model_data(Total_crashes ~ lnaadt, washington_roads,
                              group_var = "ID")

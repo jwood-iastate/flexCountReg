@@ -176,6 +176,7 @@ test_that("COM Quantiles with lambda", {
 # Random samples ----
 
 test_that("COM Samples", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   
   set.seed(666)
   comsamples <- rcom(1e6, mu = 0.72, nu = 0.7)

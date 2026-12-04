@@ -20,6 +20,7 @@ test_that("tidy follows broom conventions with a component column", {
 })
 
 test_that("tidy components for random-parameter models", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   m <- countreg_rp(Total_crashes ~ lnlength, rpar_formula = ~ -1 + speed50,
                    het_mean_formula = ~ ShouldWidth04,
                    data = washington_roads, ndraws = 30, method = "BFGS",

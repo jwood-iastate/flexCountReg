@@ -2,7 +2,7 @@
 # on GitHub Actions, where NOT_CRAN is true.
 skip_on_cran()
 
-# Tests for the count distributions added in 0.1.2: discrete Weibull,
+# Tests for the count distributions added in 1.0.0: discrete Weibull,
 # double Poisson, Delaporte, generalized Hermite, hyper-Poisson, gamma count,
 # Polya-Aeppli and the negative binomial-generalized exponential mixture. Reference values are computed independently of the
 # package code (brute-force convolutions, closed forms, base R).

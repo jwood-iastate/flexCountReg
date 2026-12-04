@@ -445,16 +445,16 @@ and check that the estimates are stable as the number grows.</p>
 <span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a><span class="co">#&gt; Coefficients (standard errors: Hessian-based):</span></span>
 <span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a><span class="co">#&gt;                Estimate Std. Error z value Pr(&gt;|z|)    </span></span>
-<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a><span class="co">#&gt; (Intercept)     -8.9052     0.4595  -19.38  &lt; 2e-16 ***</span></span>
-<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a><span class="co">#&gt; lnaadt           1.1251     0.0528   21.30  &lt; 2e-16 ***</span></span>
-<span id="cb6-19"><a href="#cb6-19" tabindex="-1"></a><span class="co">#&gt; speed50:Mean    -0.6991     0.1467   -4.77  1.9e-06 ***</span></span>
-<span id="cb6-20"><a href="#cb6-20" tabindex="-1"></a><span class="co">#&gt; speed50:St.Dev   0.6413     0.1701    3.77  0.00016 ***</span></span>
-<span id="cb6-21"><a href="#cb6-21" tabindex="-1"></a><span class="co">#&gt; ln(alpha)       -1.1395     0.2794   -4.08  4.5e-05 ***</span></span>
+<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a><span class="co">#&gt; (Intercept)     -8.8995     0.4558  -19.52  &lt; 2e-16 ***</span></span>
+<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a><span class="co">#&gt; lnaadt           1.1244     0.0524   21.46  &lt; 2e-16 ***</span></span>
+<span id="cb6-19"><a href="#cb6-19" tabindex="-1"></a><span class="co">#&gt; speed50:Mean    -0.7108     0.1458   -4.88  1.1e-06 ***</span></span>
+<span id="cb6-20"><a href="#cb6-20" tabindex="-1"></a><span class="co">#&gt; speed50:St.Dev   0.5903     0.1673    3.53  0.00042 ***</span></span>
+<span id="cb6-21"><a href="#cb6-21" tabindex="-1"></a><span class="co">#&gt; ln(alpha)       -1.1255     0.2696   -4.18  3.0e-05 ***</span></span>
 <span id="cb6-22"><a href="#cb6-22" tabindex="-1"></a><span class="co">#&gt; ---</span></span>
 <span id="cb6-23"><a href="#cb6-23" tabindex="-1"></a><span class="co">#&gt; Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</span></span>
 <span id="cb6-24"><a href="#cb6-24" tabindex="-1"></a><span class="co">#&gt; Offset: lnlength (coefficient fixed at 1)</span></span>
 <span id="cb6-25"><a href="#cb6-25" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb6-26"><a href="#cb6-26" tabindex="-1"></a><span class="co">#&gt; Log-likelihood: -1087.279 | AIC: 2184.559 | BIC: 2205.701 </span></span>
+<span id="cb6-26"><a href="#cb6-26" tabindex="-1"></a><span class="co">#&gt; Log-likelihood: -1087.589 | AIC: 2185.178 | BIC: 2206.32 </span></span>
 <span id="cb6-27"><a href="#cb6-27" tabindex="-1"></a><span class="co">#&gt; N: 1501 | panels: 507</span></span></code></pre></div>
 <p><code>speed50:Mean</code> and <code>speed50:St.Dev</code> are the
 mean and standard deviation of the speed-limit effect across segments.
@@ -532,12 +532,12 @@ its own coefficient for each heterogeneity variable:</p>
 <span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">#&gt; # A tibble: 6 × 6</span></span>
 <span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">#&gt;   term                          component estimate std.error statistic   p.value</span></span>
 <span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;                         &lt;chr&gt;        &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;</span></span>
-<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="co">#&gt; 1 (Intercept)                   mean        -8.98     0.465     -19.3  5.18e- 83</span></span>
-<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="co">#&gt; 2 lnaadt                        mean         1.13     0.0534     21.2  5.51e-100</span></span>
-<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="co">#&gt; 3 speed50:Mean                  random_m…   -0.859    0.160      -5.37 7.83e-  8</span></span>
-<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="co">#&gt; 4 speed50:St.Dev                random_s…    0.551    0.170       3.24 1.21e-  3</span></span>
-<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a><span class="co">#&gt; 5 HetMean:speed50:ShouldWidth04 heteroge…    0.700    0.241       2.90 3.73e-  3</span></span>
-<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a><span class="co">#&gt; 6 ln(alpha)                     distribu…   -1.13     0.274      -4.13 3.67e-  5</span></span></code></pre></div>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="co">#&gt; 1 (Intercept)                   mean        -8.96     0.457     -19.6  8.77e- 86</span></span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="co">#&gt; 2 lnaadt                        mean         1.13     0.0525     21.6  3.51e-103</span></span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="co">#&gt; 3 speed50:Mean                  random_m…   -0.878    0.160      -5.48 4.28e-  8</span></span>
+<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="co">#&gt; 4 speed50:St.Dev                random_s…    0.502    0.160       3.13 1.73e-  3</span></span>
+<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a><span class="co">#&gt; 5 HetMean:speed50:ShouldWidth04 heteroge…    0.709    0.238       2.98 2.87e-  3</span></span>
+<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a><span class="co">#&gt; 6 ln(alpha)                     distribu…   -1.12     0.269      -4.18 2.96e-  5</span></span></code></pre></div>
 </div>
 <div id="predictions" class="section level3">
 <h3>Predictions</h3>
@@ -558,18 +558,18 @@ so it is for data with observed outcomes.</li>
 <span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>      <span class="at">simulated =</span> <span class="fu">predict</span>(rp, <span class="at">newdata =</span> nd, <span class="at">method =</span> <span class="st">&quot;Simulated&quot;</span>),</span>
 <span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>      <span class="at">individual =</span> <span class="fu">predict</span>(rp, <span class="at">newdata =</span> nd, <span class="at">method =</span> <span class="st">&quot;Individual&quot;</span>))</span>
 <span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="co">#&gt;      observed     exact simulated individual</span></span>
-<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="co">#&gt; [1,]        0 0.8546141 0.8422646  0.5316823</span></span>
-<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="co">#&gt; [2,]        2 0.7552404 0.7443269  1.0291883</span></span>
-<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="co">#&gt; [3,]        0 0.8495740 0.8372973  0.5285467</span></span>
-<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a><span class="co">#&gt; [4,]        0 0.7507863 0.7399372  1.0231186</span></span>
-<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a><span class="co">#&gt; [5,]        1 0.8957947 0.8828501  0.5573020</span></span>
-<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a><span class="co">#&gt; [6,]        3 0.7916325 0.7801931  1.0787808</span></span></code></pre></div>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="co">#&gt; [1,]        0 0.8185769 0.8084031  0.5459108</span></span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="co">#&gt; [2,]        2 0.7233935 0.7144027  0.9928805</span></span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="co">#&gt; [3,]        0 0.8137520 0.8036382  0.5426930</span></span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a><span class="co">#&gt; [4,]        0 0.7191297 0.7101919  0.9870282</span></span>
+<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a><span class="co">#&gt; [5,]        1 0.8579982 0.8473345  0.5722010</span></span>
+<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a><span class="co">#&gt; [6,]        3 0.7582310 0.7488072  1.0406960</span></span></code></pre></div>
 <p>The segment-specific coefficients from the Empirical Bayes method are
 returned as an attribute:</p>
 <div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>eb <span class="ot">&lt;-</span> <span class="fu">predict</span>(rp, <span class="at">newdata =</span> washington_roads, <span class="at">method =</span> <span class="st">&quot;Individual&quot;</span>)</span>
 <span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">attr</span>(eb, <span class="st">&quot;eb_coefficients&quot;</span>)[, <span class="st">&quot;speed50&quot;</span>])</span>
 <span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span></span>
-<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="co">#&gt; -1.3126 -0.7051 -0.7051 -0.7080 -0.7051  0.1780</span></span></code></pre></div>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="co">#&gt; -1.2928 -0.7226 -0.7126 -0.7125 -0.7052  0.1469</span></span></code></pre></div>
 <p>A caution about the expected count: with a random parameter the
 expected value of <span class="math inline">\(\exp(x\beta)\)</span> must
 exist. It is infinite when <span class="math inline">\(\beta\)</span> is
@@ -600,18 +600,15 @@ model (<code>poisLind.re()</code>) and the negative multinomial models
 <span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a>  <span class="at">NM2 =</span> <span class="fu">negmultinom</span>(Total_crashes <span class="sc">~</span> lnaadt <span class="sc">+</span> speed50, <span class="at">group_var =</span> <span class="st">&quot;ID&quot;</span>,</span>
 <span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a>                    <span class="at">data =</span> washington_roads, <span class="at">offset =</span> <span class="st">&quot;lnlength&quot;</span>)</span>
 <span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a>)</span>
-<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a><span class="co">#&gt; Warning: The Hessian is singular; standard errors use a generalized inverse and</span></span>
-<span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a><span class="co">#&gt; may be unreliable. The model may not be identified. The likelihood is flat in a</span></span>
-<span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a><span class="co">#&gt; direction involving ln(theta); their standard errors are NA.</span></span>
-<span id="cb10-13"><a href="#cb10-13" tabindex="-1"></a><span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(re_models), <span class="cf">function</span>(nm) {</span>
-<span id="cb10-14"><a href="#cb10-14" tabindex="-1"></a>  <span class="fu">cbind</span>(<span class="at">model =</span> nm,</span>
-<span id="cb10-15"><a href="#cb10-15" tabindex="-1"></a>        <span class="fu">glance</span>(re_models[[nm]])[, <span class="fu">c</span>(<span class="st">&quot;logLik&quot;</span>, <span class="st">&quot;AIC&quot;</span>, <span class="st">&quot;BIC&quot;</span>, <span class="st">&quot;nobs&quot;</span>,</span>
-<span id="cb10-16"><a href="#cb10-16" tabindex="-1"></a>                                    <span class="st">&quot;n_groups&quot;</span>)])</span>
-<span id="cb10-17"><a href="#cb10-17" tabindex="-1"></a>}))</span>
-<span id="cb10-18"><a href="#cb10-18" tabindex="-1"></a><span class="co">#&gt;        model    logLik      AIC      BIC nobs n_groups</span></span>
-<span id="cb10-19"><a href="#cb10-19" tabindex="-1"></a><span class="co">#&gt; 1       RENB -1070.458 2150.916 2172.059 1501      507</span></span>
-<span id="cb10-20"><a href="#cb10-20" tabindex="-1"></a><span class="co">#&gt; 2 PoisLindRE -1070.830 2149.660 2166.574 1501      507</span></span>
-<span id="cb10-21"><a href="#cb10-21" tabindex="-1"></a><span class="co">#&gt; 3        NM2 -1070.454 2148.908 2165.822 1501      507</span></span></code></pre></div>
+<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a><span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(re_models), <span class="cf">function</span>(nm) {</span>
+<span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a>  <span class="fu">cbind</span>(<span class="at">model =</span> nm,</span>
+<span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a>        <span class="fu">glance</span>(re_models[[nm]])[, <span class="fu">c</span>(<span class="st">&quot;logLik&quot;</span>, <span class="st">&quot;AIC&quot;</span>, <span class="st">&quot;BIC&quot;</span>, <span class="st">&quot;nobs&quot;</span>,</span>
+<span id="cb10-13"><a href="#cb10-13" tabindex="-1"></a>                                    <span class="st">&quot;n_groups&quot;</span>)])</span>
+<span id="cb10-14"><a href="#cb10-14" tabindex="-1"></a>}))</span>
+<span id="cb10-15"><a href="#cb10-15" tabindex="-1"></a><span class="co">#&gt;        model    logLik      AIC      BIC nobs n_groups</span></span>
+<span id="cb10-16"><a href="#cb10-16" tabindex="-1"></a><span class="co">#&gt; 1       RENB -1070.458 2150.916 2172.059 1501      507</span></span>
+<span id="cb10-17"><a href="#cb10-17" tabindex="-1"></a><span class="co">#&gt; 2 PoisLindRE -1070.830 2149.660 2166.574 1501      507</span></span>
+<span id="cb10-18"><a href="#cb10-18" tabindex="-1"></a><span class="co">#&gt; 3        NM2 -1070.454 2148.908 2165.822 1501      507</span></span></code></pre></div>
 <p>For panel models, <code>BIC()</code> uses the number of panels
 (<code>n_groups</code>) as the sample size, because the panels are the
 independent units.</p>
@@ -621,12 +618,12 @@ parameter space, where the likelihood is flat, so its standard error is
 not identified and is reported as <code>NA</code>:</p>
 <div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="fu">tidy</span>(re_models<span class="sc">$</span>PoisLindRE)</span>
 <span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a><span class="co">#&gt; # A tibble: 4 × 6</span></span>
-<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="co">#&gt;   term        component    estimate std.error statistic   p.value</span></span>
-<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;       &lt;chr&gt;           &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;</span></span>
-<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="co">#&gt; 1 (Intercept) mean           -8.77     0.502     -17.5   2.89e-68</span></span>
-<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a><span class="co">#&gt; 2 lnaadt      mean            1.11     0.0590     18.8   3.22e-79</span></span>
-<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a><span class="co">#&gt; 3 speed50     mean           -0.561    0.132      -4.24  2.21e- 5</span></span>
-<span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a><span class="co">#&gt; 4 ln(theta)   distribution   -7.13    NA          NA    NA</span></span></code></pre></div>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="co">#&gt;   term        component    estimate std.error statistic  p.value</span></span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;       &lt;chr&gt;           &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;</span></span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="co">#&gt; 1 (Intercept) mean           -8.77     0.497    -17.6   1.36e-69</span></span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a><span class="co">#&gt; 2 lnaadt      mean            1.11     0.0585    19.0   8.55e-81</span></span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a><span class="co">#&gt; 3 speed50     mean           -0.561    0.132     -4.24  2.21e- 5</span></span>
+<span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a><span class="co">#&gt; 4 ln(theta)   distribution   -7.13    12.0       -0.597 5.51e- 1</span></span></code></pre></div>
 <p>Its fit statistics are close to those of the other two models, but
 with one parameter not identified its reported uncertainty is
 incomplete. When models fit about equally well, prefer one whose
@@ -640,17 +637,14 @@ standard errors resample whole panels:</p>
 <div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>re_robust <span class="ot">&lt;-</span> <span class="fu">poisLind.re</span>(Total_crashes <span class="sc">~</span> lnaadt <span class="sc">+</span> speed50, <span class="at">group_var =</span> <span class="st">&quot;ID&quot;</span>,</span>
 <span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>                         <span class="at">data =</span> washington_roads, <span class="at">offset =</span> <span class="st">&quot;lnlength&quot;</span>,</span>
 <span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>                         <span class="at">method =</span> <span class="st">&quot;BFGS&quot;</span>, <span class="at">stderr =</span> <span class="st">&quot;robust&quot;</span>)</span>
-<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a><span class="co">#&gt; Warning: The Hessian is singular; standard errors use a generalized inverse and</span></span>
-<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a><span class="co">#&gt; may be unreliable. The model may not be identified. The likelihood is flat in a</span></span>
-<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a><span class="co">#&gt; direction involving ln(theta); their standard errors are NA.</span></span>
-<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a><span class="fu">tidy</span>(re_robust)</span>
-<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a><span class="co">#&gt; # A tibble: 4 × 6</span></span>
-<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a><span class="co">#&gt;   term        component    estimate std.error statistic p.value</span></span>
-<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;       &lt;chr&gt;           &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;</span></span>
-<span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a><span class="co">#&gt; 1 (Intercept) mean           -8.77         NA        NA      NA</span></span>
-<span id="cb12-12"><a href="#cb12-12" tabindex="-1"></a><span class="co">#&gt; 2 lnaadt      mean            1.11         NA        NA      NA</span></span>
-<span id="cb12-13"><a href="#cb12-13" tabindex="-1"></a><span class="co">#&gt; 3 speed50     mean           -0.561        NA        NA      NA</span></span>
-<span id="cb12-14"><a href="#cb12-14" tabindex="-1"></a><span class="co">#&gt; 4 ln(theta)   distribution   -7.13         NA        NA      NA</span></span></code></pre></div>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a><span class="fu">tidy</span>(re_robust)</span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a><span class="co">#&gt; # A tibble: 4 × 6</span></span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a><span class="co">#&gt;   term        component    estimate std.error statistic  p.value</span></span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;       &lt;chr&gt;           &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;</span></span>
+<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a><span class="co">#&gt; 1 (Intercept) mean           -8.77     0.564     -15.5  1.61e-54</span></span>
+<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a><span class="co">#&gt; 2 lnaadt      mean            1.11     0.0661     16.8  1.17e-63</span></span>
+<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a><span class="co">#&gt; 3 speed50     mean           -0.561    0.131      -4.28 1.84e- 5</span></span>
+<span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a><span class="co">#&gt; 4 ln(theta)   distribution   -7.13     0.635     -11.2  2.61e-29</span></span></code></pre></div>
 <p>Cross-sectional models can also be fitted with
 <code>stderr = &quot;robust&quot;</code> or <code>&quot;boot&quot;</code>; for repeated
 observations of the same units, prefer a panel model or clustered
@@ -674,9 +668,9 @@ separates predictions for new patients from those for known
 patients.</li>
 <li><code>vignette(&quot;predictive-validation&quot;, package = &quot;flexCountReg&quot;)</code>
 builds grouped cross-validation step by step.</li>
-<li><code>vignette(&quot;numerical-reliability&quot;, package = &quot;flexCountReg&quot;)</code>
-shows how to check the number of draws and other numerical
-settings.</li>
+<li>the <a href="https://jwood-iastate.github.io/flexCountReg/articles/numerical-reliability.html">numerical
+reliability article</a> shows how to check the number of draws and other
+numerical settings.</li>
 </ul>
 </div>
 <div id="references" class="section level2">

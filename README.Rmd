@@ -130,7 +130,7 @@ to install any that are missing. Uploaded data stay on your computer.
 - `poisLind.re()` (also `poislind_re()`) estimates the random effects Poisson-Lindley model.
 - `negmultinom()` estimates negative multinomial (random effects) panel models (NM1, NM2 and NM-P).
 - `repois()` estimates the random effects Poisson model with a gamma random effect.
-- `new_count_family()` defines a count distribution from its log probability function (with optional mean, variance, CDF and random-draw functions) for use as `family` in `countreg()`, `countreg_rp()`, `countreg_mix()` and `countreg_lc()`; `check_count_family()` tests it numerically. See `vignette("user-defined-count-distributions", package = "flexCountReg")`.
+- `new_count_family()` defines a count distribution from its log probability function (with optional mean, variance, CDF and random-draw functions) for use as `family` in `countreg()`, `countreg_rp()`, `countreg_mix()` and `countreg_lc()`; `check_count_family()` tests it numerically. See the [article on user-defined count distributions](https://jwood-iastate.github.io/flexCountReg/articles/user-defined-count-distributions.html).
 - `count_reg()` is a [parsnip](https://parsnip.tidymodels.org/) model specification with every estimator of the package as an engine, for use with tidymodels workflows, resampling and tuning (see `vignette("tidymodels", package = "flexCountReg")`).
 
 **Working with Fitted Models**
@@ -350,20 +350,28 @@ predict(fit, new_data = washington_roads[1:5, ])
 
 ## Learning more
 
-The vignettes cover the main workflows. Start with
+The vignettes cover the main workflows, and articles on the website cover
+more specialized topics. Start with
 `vignette("getting-started", package = "flexCountReg")`.
 
 ```{r vignette-list, echo = FALSE, results = "asis"}
 # Generated from the "articles" section of _pkgdown.yml and the vignette
 # titles: a new vignette appears here once it is listed in that section.
+# Entries under articles/ are only on the website, not in the installed
+# package, so they are linked instead.
 yml <- yaml::read_yaml("_pkgdown.yml")
 for (group in yml$articles) {
   cat("\n*", group$title, "*\n\n", sep = "")
   for (v in group$contents) {
     title <- rmarkdown::yaml_front_matter(
       file.path("vignettes", paste0(v, ".Rmd")))$title
-    cat("- ", title, ": `vignette(\"", v,
-        "\", package = \"flexCountReg\")`\n", sep = "")
+    if (startsWith(v, "articles/")) {
+      cat("- ", title, ": [website article](", yml$url, v,
+          ".html)\n", sep = "")
+    } else {
+      cat("- ", title, ": `vignette(\"", v,
+          "\", package = \"flexCountReg\")`\n", sep = "")
+    }
   }
 }
 ```

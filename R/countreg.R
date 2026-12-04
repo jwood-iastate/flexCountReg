@@ -654,7 +654,7 @@
 #' \eqn{\mu} and \eqn{\nu}, so the regression model provides direct predictions 
 #' for the mean.
 #' 
-#' ## Families added in version 0.1.2
+#' ## Families added in version 1.0.0
 #' All of these families are parameterized by their mean,
 #' \eqn{E[Y] = \mu = \exp(X\beta)}, so the coefficients are effects on the
 #' expected count for every family, and an offset multiplies the mean.
@@ -754,7 +754,8 @@
 #' # Estimate a Poisson-Lognormal model (integration with the poilog package)
 #' if (requireNamespace("poilog", quietly = TRUE)) {
 #'   pln <- countreg(Total_crashes ~ lnaadt + lnlength + speed50 + AADT10kplus,
-#'                   data = washington_roads, family = "PLN", engine="poilog")
+#'                   data = washington_roads, family = "PLN", engine="poilog",
+#'                   method = "BHHH")
 #'   summary(pln)
 #' }
 #' 
@@ -766,10 +767,12 @@
 #'               underreport_family = "probit")
 #' summary(plogn_underreport)
 #' 
-#' # Estimate a Conway-Maxwell-Poisson model
-#' com_model <- countreg(Total_crashes ~ lnaadt + lnlength + speed50 + 
+#' # Estimate a Conway-Maxwell-Poisson model, on every third road segment to
+#' # keep the example quick
+#' wr_sub <- washington_roads[seq(1, nrow(washington_roads), by = 3), ]
+#' com_model <- countreg(Total_crashes ~ lnaadt + lnlength + speed50 +
 #'                       AADT10kplus,
-#'                       data = washington_roads, family = "COM", method="BHHH")
+#'                       data = wr_sub, family = "COM", method="BHHH")
 #' summary(com_model)
 #' 
 #' # Estimate a Generalized-Poisson Version 1 model

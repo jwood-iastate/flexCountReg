@@ -7,10 +7,7 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r, include = FALSE}
-knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7,
-                      fig.height = 3.6)
-```
+
 
 A fitted count model can fail in different ways: the mean can have the wrong
 shape, the variance can be too small, or the model can get the zeros or the
@@ -19,7 +16,8 @@ vignette uses simulated data, where the truth is known, to show what each
 diagnostic reveals and what change it suggests, and ends with a real
 example.
 
-```{r setup}
+
+``` r
 library(flexCountReg)
 ```
 
@@ -27,7 +25,7 @@ library(flexCountReg)
 
 **Question:** where does a fitted model fail, and what change could fix it?
 
-Three counts are simulated for the same `r 600` units, each a function of
+Three counts are simulated for the same 600 units, each a function of
 one covariate `x`:
 
 | Response | True model | Problem when fitting `y ~ x` with Poisson |
@@ -36,7 +34,8 @@ one covariate `x`:
 | `y_curve` | Poisson, $\log\mu = 0.3 + 0.8x + 0.6x^2$ | the mean is missing the $x^2$ term |
 | `y_disp` | NB2, $\log\mu = 0.5 + 0.8x$, $\alpha = 0.8$ | the variance is too small (overdispersion) |
 
-```{r simulate}
+
+``` r
 set.seed(101)
 n <- 600
 x <- runif(n, -1.5, 1.5)
@@ -58,12 +57,15 @@ disp_pois <- countreg(y_disp ~ x, data = sim, family = "POISSON",
 The Pearson statistic divided by the residual degrees of freedom should be
 near 1 when the mean and variance are both right:
 
-```{r pearson}
+
+``` r
 pearson <- function(fit) {
   sum(residuals(fit, type = "pearson")^2) / (nobs(fit) - length(coef(fit)))
 }
 round(c(ok = pearson(ok), curve = pearson(curve_lin),
         dispersion = pearson(disp_pois)), 2)
+#>         ok      curve dispersion 
+#>       1.08       1.71       2.70
 ```
 
 Both problems inflate it. A large value says *that* something is wrong, not
@@ -76,7 +78,8 @@ Response residuals ($y - \hat\mu$) plotted against a covariate should
 scatter around zero with no trend. A smooth curve through them (here
 `lowess()`) makes a trend visible:
 
-```{r resid-x, fig.cap = "Response residuals against x for the curved mean, before (left) and after (right) adding x^2."}
+
+``` r
 curve_quad <- countreg(y_curve ~ x + I(x^2), data = sim, family = "POISSON",
                        method = "BFGS")
 op <- par(mfrow = c(1, 2))
@@ -87,8 +90,15 @@ for (f in list(curve_lin, curve_quad)) {
   lines(lowess(sim$x, r), lwd = 3)
   abline(h = 0, lty = 2)
 }
+```
+
+![Response residuals against x for the curved mean, before (left) and after (right) adding x^2.](figures/diagnosing-count-models-resid-x-1.png)
+
+``` r
 par(op)
 round(c(before = pearson(curve_lin), after = pearson(curve_quad)), 2)
+#> before  after 
+#>   1.71   0.98
 ```
 
 The U-shaped trend of the linear model disappears when $x^2$ is added, and
@@ -103,11 +113,17 @@ the expected curve (on a square-root scale), so a bar that ends above zero
 marks a count observed less often than expected and one that ends below zero
 a count observed more often.
 
-```{r rootogram-disp, fig.cap = "Hanging rootograms for the overdispersed count: Poisson (left) and NB2 (right)."}
+
+``` r
 disp_nb2 <- countreg(y_disp ~ x, data = sim, family = "NB2", method = "BFGS")
 op <- par(mfrow = c(1, 2))
 rootogram(disp_pois, max_count = 12, main = "Poisson")
 rootogram(disp_nb2, max_count = 12, main = "NB2")
+```
+
+![Hanging rootograms for the overdispersed count: Poisson (left) and NB2 (right).](figures/diagnosing-count-models-rootogram-disp-1.png)
+
+``` r
 par(op)
 ```
 
@@ -119,11 +135,15 @@ The display cutoff only limits what is drawn; the expected frequencies of
 the counts that are shown do not depend on it, and the probability beyond
 the cutoff is reported rather than lost:
 
-```{r rootogram-cutoff}
+
+``` r
 full <- rootogram(disp_pois, plot = FALSE)
 cut8 <- rootogram(disp_pois, max_count = 8, plot = FALSE)
 all.equal(full$expected[1:9], cut8$expected)
+#> [1] TRUE
 attr(cut8, "tail")    # observed and expected counts above 8
+#> observed expected 
+#> 25.00000  5.22389
 ```
 
 With `overflow = TRUE` that tail is added as a final bin.
@@ -138,7 +158,8 @@ is exactly standard normal when the model *and its parameters* are correct;
 with estimated parameters it is approximately so. Because of the random
 draws, set a seed, and do not read too much into a single plot:
 
-```{r qres-seeds, fig.cap = "Normal Q-Q plots of quantile residuals for the correctly specified model, with two different seeds."}
+
+``` r
 set.seed(1)
 q1 <- residuals(ok, type = "quantile")
 set.seed(2)
@@ -146,16 +167,23 @@ q2 <- residuals(ok, type = "quantile")
 op <- par(mfrow = c(1, 2))
 qqnorm(q1, main = "seed 1"); qqline(q1)
 qqnorm(q2, main = "seed 2"); qqline(q2)
+```
+
+![Normal Q-Q plots of quantile residuals for the correctly specified model, with two different seeds.](figures/diagnosing-count-models-qres-seeds-1.png)
+
+``` r
 par(op)
 cor(q1, q2)
+#> [1] 0.8907404
 ```
 
 Even for the correct model, the residuals from two seeds correlate only
-`r round(cor(q1, q2), 2)`: the randomization is substantial when counts are
+0.89: the randomization is substantial when counts are
 small. Patterns that persist across seeds are informative; a single wiggle
 is not.
 
-```{r qres-disp, fig.cap = "Quantile residuals against fitted means for the overdispersed count: Poisson (left) and NB2 (right)."}
+
+``` r
 set.seed(3)
 op <- par(mfrow = c(1, 2))
 for (f in list(disp_pois, disp_nb2)) {
@@ -163,6 +191,11 @@ for (f in list(disp_pois, disp_nb2)) {
        ylab = "Quantile residual", main = f$model$family)
   abline(h = c(-2, 0, 2), lty = c(2, 1, 2))
 }
+```
+
+![Quantile residuals against fitted means for the overdispersed count: Poisson (left) and NB2 (right).](figures/diagnosing-count-models-qres-disp-1.png)
+
+``` r
 par(op)
 ```
 
@@ -177,7 +210,8 @@ with the observed share over the same rows. `overflow = TRUE` adds the
 probability above `max_count`, so each row sums to one and the upper tail
 is not lost:
 
-```{r calibration}
+
+``` r
 calib <- function(fit, y, k = 8) {
   P <- predict(fit, type = "prob", max_count = 30, overflow = TRUE)
   c(zeros_expected = mean(P[, 1]),
@@ -186,11 +220,15 @@ calib <- function(fit, y, k = 8) {
 rbind(observed = c(mean(sim$y_disp == 0), mean(sim$y_disp > 8)),
       poisson = calib(disp_pois, sim$y_disp),
       nb2 = calib(disp_nb2, sim$y_disp))
+#>          zeros_expected above_k_expected
+#> observed      0.3983333      0.041666667
+#> poisson       0.2529679      0.008706483
+#> nb2           0.3893101      0.043015938
 ```
 
 The Poisson model expects about
-`r round(100 * calib(disp_pois, sim$y_disp)[[1]])`% zeros where
-`r round(100 * mean(sim$y_disp == 0))`% are observed, and far too few
+25% zeros where
+40% are observed, and far too few
 counts above 8. NB2 is close on both. Calibration checks like these are
 useful when zeros or large counts matter for the application.
 
@@ -232,10 +270,18 @@ this.
 For the curved mean simulated above, the linear model leaves an arch, and
 the quadratic model removes it:
 
-```{r cure, fig.cap = "CURE plots for the curved mean: linear (top) and quadratic (bottom) models.", fig.height = 3.2, message = FALSE}
+
+``` r
 cureplot(curve_lin, indvar = "x")
+```
+
+![CURE plots for the curved mean: linear (top) and quadratic (bottom) models.](figures/diagnosing-count-models-cure-1.png)
+
+``` r
 cureplot(curve_quad, indvar = "x")
 ```
+
+![CURE plots for the curved mean: linear (top) and quadratic (bottom) models.](figures/diagnosing-count-models-cure-2.png)
 
 The linear model's cumulative residuals rise, fall and rise again and leave
 the bounds: it under-predicts at both ends of `x` and over-predicts in the
@@ -247,7 +293,8 @@ stays within the bounds.
 Here the counts jump when `x` exceeds 0.5, but the model has only a linear
 term in `x`:
 
-```{r step-sim}
+
+``` r
 set.seed(102)
 step_dat <- data.frame(x = runif(n, -1.5, 1.5))
 step_dat$above <- as.numeric(step_dat$x > 0.5)
@@ -258,10 +305,18 @@ with_ind <- countreg(y ~ x + above, data = step_dat, family = "POISSON",
                      method = "BFGS")
 ```
 
-```{r cure-step, fig.cap = "CURE plots along x without (top) and with (bottom) the indicator for x > 0.5.", fig.height = 3.2, message = FALSE}
+
+``` r
 cureplot(no_ind, indvar = "x")
+```
+
+![CURE plots along x without (top) and with (bottom) the indicator for x > 0.5.](figures/diagnosing-count-models-cure-step-1.png)
+
+``` r
 cureplot(with_ind, indvar = "x")
 ```
+
+![CURE plots along x without (top) and with (bottom) the indicator for x > 0.5.](figures/diagnosing-count-models-cure-step-2.png)
 
 Without the indicator, the curve falls until about `x = 0.5` and then
 climbs steeply: the linear term is a compromise that over-predicts below
@@ -269,13 +324,17 @@ the threshold and under-predicts above it. The average residual in each
 range, which is the slope of the curve there, shows the same thing in
 numbers:
 
-```{r step-slopes}
+
+``` r
 seg_mean <- function(fit, data, v, breaks) {
   r <- data$y - predict(fit, newdata = data)
   round(tapply(r, cut(data[[v]], breaks, include.lowest = TRUE), mean), 3)
 }
 rbind(without_indicator = seg_mean(no_ind, step_dat, "x", c(-1.5, 0.5, 1.5)),
       with_indicator = seg_mean(with_ind, step_dat, "x", c(-1.5, 0.5, 1.5)))
+#>                   [-1.5,0.5] (0.5,1.5]
+#> without_indicator     -0.162     0.337
+#> with_indicator         0.000     0.000
 ```
 
 A change of direction at a particular value is a cue to try an indicator
@@ -287,7 +346,8 @@ The same reasoning applies to the Washington road segments. A negative
 binomial model for total crashes with log traffic volume (`lnaadt`), log
 length and the speed-limit indicator:
 
-```{r wa-base}
+
+``` r
 data("washington_roads")
 wa <- washington_roads
 wa$AADT10kplus <- as.numeric(wa$AADT > 10000)
@@ -295,9 +355,12 @@ nb_base <- countreg(Total_crashes ~ lnaadt + lnlength + speed50, data = wa,
                     family = "NB2", method = "BFGS")
 ```
 
-```{r cure-wa-base, fig.cap = "CURE plot along lnaadt for the model without the high-volume indicator.", fig.height = 3.2, message = FALSE}
+
+``` r
 cureplot(nb_base, indvar = "lnaadt")
 ```
+
+![CURE plot along lnaadt for the model without the high-volume indicator.](figures/diagnosing-count-models-cure-wa-base-1.png)
 
 The curve stays within the bounds up to `lnaadt` of about 8.8, then falls
 steeply below the lower bound until about 9.2 and climbs back above it:
@@ -308,7 +371,8 @@ segments with more than 10,000 vehicles per day (`AADT10kplus`) is added,
 and, to check whether the effect of volume also changes above the
 threshold, an interaction:
 
-```{r wa-updated}
+
+``` r
 nb_ind <- countreg(Total_crashes ~ lnaadt + lnlength + speed50 +
                      AADT10kplus, data = wa, family = "NB2",
                    method = "BFGS")
@@ -317,14 +381,18 @@ nb_int <- countreg(Total_crashes ~ lnaadt + lnlength + speed50 +
                    family = "NB2", method = "BFGS")
 ```
 
-```{r cure-wa-ind, fig.cap = "CURE plot along lnaadt with the high-volume indicator.", fig.height = 3.2, message = FALSE}
+
+``` r
 cureplot(nb_ind, indvar = "lnaadt")
 ```
+
+![CURE plot along lnaadt with the high-volume indicator.](figures/diagnosing-count-models-cure-wa-ind-1.png)
 
 With the indicator, the curve no longer climbs at the high end. The
 average residuals below and above the threshold, and AIC, agree:
 
-```{r wa-compare}
+
+``` r
 wa_seg <- function(fit) {
   r <- wa$Total_crashes - predict(fit, newdata = wa)
   round(tapply(r, cut(wa$lnaadt, c(-Inf, 8.5, log(10000), Inf)), mean), 3)
@@ -332,12 +400,16 @@ wa_seg <- function(fit) {
 cbind(rbind(base = wa_seg(nb_base), indicator = wa_seg(nb_ind),
             interaction = wa_seg(nb_int)),
       AIC = round(c(AIC(nb_base), AIC(nb_ind), AIC(nb_int)), 1))
+#>             (-Inf,8.5] (8.5,9.21] (9.21, Inf]    AIC
+#> base             0.008     -0.190       0.807 2179.9
+#> indicator        0.000      0.003      -0.064 2145.2
+#> interaction     -0.001      0.006      -0.061 2146.5
 ```
 
 The indicator removes most of the under-prediction above 10,000 vehicles
 per day and lowers AIC. Adding the interaction changes little and raises
 AIC, so for these data the threshold shifts the crash level rather than the
-effect of volume. Only `r sum(wa$AADT10kplus)` segments are above the
+effect of volume. Only 83 segments are above the
 threshold, so the high end of the curve rests on few segments; held-out
 evidence (next section) is a good check before settling on the change.
 
@@ -354,7 +426,8 @@ comparison asks how well each model predicts units it has not seen. Here
 the log score is the average log probability that a model assigns to the
 observed held-out counts (larger is better):
 
-```{r holdout}
+
+``` r
 set.seed(7)
 train_rows <- sample(n, 400)
 train <- sim[train_rows, ]
@@ -369,6 +442,8 @@ fit_p <- countreg(y_disp ~ x, data = train, family = "POISSON",
 fit_nb <- countreg(y_disp ~ x, data = train, family = "NB2",
                    method = "BFGS")
 round(c(poisson = log_score(fit_p, test), nb2 = log_score(fit_nb, test)), 3)
+#> poisson     nb2 
+#>  -2.307  -1.850
 ```
 
 NB2 predicts the held-out counts better, which agrees with the diagnostics.
@@ -397,7 +472,8 @@ For the insect counts of
 `vignette("getting-started", package = "flexCountReg")`, the NB1 model's
 quantile residuals show no trend with the fitted mean:
 
-```{r insects, fig.cap = "Quantile residuals of the NB1 model for InsectSprays."}
+
+``` r
 insects <- countreg(count ~ spray, data = datasets::InsectSprays,
                     family = "NB1", method = "BFGS")
 set.seed(4)
@@ -405,6 +481,8 @@ plot(predict(insects), residuals(insects, type = "quantile"),
      xlab = "Fitted mean", ylab = "Quantile residual")
 abline(h = c(-2, 0, 2), lty = c(2, 1, 2))
 ```
+
+![Quantile residuals of the NB1 model for InsectSprays.](figures/diagnosing-count-models-insects-1.png)
 
 ## Limitations to keep in mind
 

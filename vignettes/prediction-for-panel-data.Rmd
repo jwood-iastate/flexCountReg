@@ -7,10 +7,7 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r, include = FALSE}
-knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7,
-                      fig.height = 4)
-```
+
 
 With repeated measurements of the same units, "the prediction" can mean
 several things: the expected count for a new unit, a summary for a unit
@@ -19,7 +16,8 @@ observation. They condition on different information and must be evaluated
 differently. This vignette fits a random-intercept model to a clinical
 trial and shows which of these targets flexCountReg supports.
 
-```{r setup}
+
+``` r
 library(flexCountReg)
 ```
 
@@ -33,11 +31,16 @@ eight-week baseline period before treatment is a covariate (`base`, and
 `lbase`, the log of a quarter of it, centred), not a response, so it is
 not duplicated as an observation.
 
-```{r data}
+
+``` r
 epil <- MASS::epil
 table(table(epil$subject))     # rows per patient
+#> 
+#>  4 
+#> 59
 # the periods are 1 to 4 in order for every patient
 all(tapply(epil$period, epil$subject, function(p) identical(p, 1:4)))
+#> [1] TRUE
 epil$progabide <- as.numeric(epil$trt == "progabide")
 ```
 
@@ -54,12 +57,22 @@ The intercept is in `rpar_formula` and removed from `formula`, so the
 treatment enters as a 0/1 variable rather than a factor with both levels.
 `group_var = "subject"` makes the four rows of a patient share one draw:
 
-```{r fit}
+
+``` r
 fe <- y ~ -1 + progabide + lbase + lage + V4
 rp <- countreg_rp(fe, rpar_formula = ~ 1, data = epil, family = "NB2",
                   group_var = "subject", ndraws = 200, method = "BFGS")
 rp$model$converged
+#> [1] TRUE
 round(summary(rp)$coefficients[, 1:2], 3)
+#>                    Estimate Std. Error
+#> progabide            -0.319      0.150
+#> lbase                 1.031      0.099
+#> lage                  0.330      0.343
+#> V4                   -0.118      0.087
+#> (Intercept):Mean      1.840      0.110
+#> (Intercept):St.Dev   -0.485      0.064
+#> ln(alpha)            -2.007      0.237
 ```
 
 The coefficients are effects on the log of the expected count *given* the
@@ -77,12 +90,18 @@ differ in their seizure rates.
 
 For one patient:
 
-```{r one-patient}
+
+``` r
 p1 <- epil[epil$subject == 1, ]
 data.frame(period = p1$period, y = p1$y,
            new_patient = predict(rp, newdata = p1, method = "Exact"),
            simulated = predict(rp, newdata = p1, method = "Simulated"),
            empirical_bayes = predict(rp, newdata = p1, method = "Individual"))
+#>   period y new_patient simulated empirical_bayes
+#> 1      1 5    3.370838  3.340954        3.366935
+#> 2      2 3    3.370838  3.340954        3.366935
+#> 3      3 3    3.370838  3.340954        3.366935
+#> 4      4 3    2.995742  2.969184        2.992274
 ```
 
 `Exact` integrates over the random intercept with its moment-generating
@@ -95,11 +114,13 @@ their outcomes.
 A patient identifier that was not in the training data does not matter
 for the population prediction, which uses the covariates only:
 
-```{r unseen}
+
+``` r
 p_new <- p1
 p_new$subject <- 999
 all.equal(predict(rp, newdata = p_new, method = "Exact"),
           predict(rp, newdata = p1, method = "Exact"))
+#> [1] TRUE
 ```
 
 ### Profiles
@@ -107,7 +128,8 @@ all.equal(predict(rp, newdata = p_new, method = "Exact"),
 Observed counts of four patients with the population prediction (dashed)
 and the Empirical Bayes prediction (solid):
 
-```{r profiles, fig.height = 5}
+
+``` r
 show <- c(2, 10, 25, 49)
 op <- par(mfrow = c(2, 2), mar = c(4, 4, 2, 1))
 for (s in show) {
@@ -121,6 +143,11 @@ for (s in show) {
   lines(d$period, pop, lty = 2)
   lines(d$period, eb, lwd = 2, col = 4)
 }
+```
+
+![](figures/prediction-for-panel-data-profiles-1.png)
+
+``` r
 par(op)
 ```
 
@@ -134,7 +161,8 @@ To estimate how well the model predicts a *new* patient, all four rows of
 a patient must be held out together and the prediction must not use their
 counts. Five folds of patients, with a pooled NB2 model as the comparison:
 
-```{r grouped-cv}
+
+``` r
 ids <- unique(epil$subject)
 set.seed(7)
 fold_of <- setNames(sample(rep(1:5, length.out = length(ids))), ids)
@@ -153,8 +181,12 @@ held_out <- do.call(rbind, lapply(1:5, function(k) {
              converged = m_rp$model$converged)
 }))
 all(held_out$converged)
+#> [1] TRUE
 sapply(held_out[c("random_intercept", "pooled")], function(p)
   c(MAE = mean(abs(held_out$y - p)), RMSE = sqrt(mean((held_out$y - p)^2))))
+#>      random_intercept   pooled
+#> MAE          4.681604 4.693061
+#> RMSE         9.286376 9.193978
 ```
 
 For a new patient, the random-intercept model has no information beyond the
@@ -165,11 +197,14 @@ individual patients.
 
 ### Empirical Bayes is not a held-out prediction
 
-```{r in-sample}
+
+``` r
 c(empirical_bayes_in_sample = mean(abs(epil$y - predict(rp, newdata = epil,
                                                          method = "Individual"))),
   population_in_sample = mean(abs(epil$y - predict(rp, newdata = epil,
                                                     method = "Exact"))))
+#> empirical_bayes_in_sample      population_in_sample 
+#>                  2.641450                  4.321722
 ```
 
 The Empirical Bayes error is much smaller because each prediction used the
@@ -188,10 +223,24 @@ forecast. `method = "Individual"`
 uses the observed counts of all the rows it is given; a row whose count is
 missing gets `NA` rather than a forecast:
 
-```{r forecast-limit}
+
+``` r
 p1_hist <- p1
 p1_hist$y[4] <- NA
 predict(rp, newdata = p1_hist, method = "Individual")
+#> [1] 3.370376 3.370376 3.370376       NA
+#> attr(,"eb_coefficients")
+#>      (Intercept)
+#> [1,]    1.957358
+#> [2,]    1.957358
+#> [3,]    1.957358
+#> [4,]          NA
+#> attr(,"eb_sd")
+#>      (Intercept)
+#> [1,]   0.2981845
+#> [2,]   0.2981845
+#> [3,]   0.2981845
+#> [4,]          NA
 ```
 
 Computing the Empirical Bayes prediction with the period-4 count included
@@ -205,7 +254,8 @@ probability of more than 40 seizures in eight weeks, needs joint
 simulation: the four periods share one intercept, so they are positively
 correlated, and simulating them independently understates the spread.
 
-```{r totals}
+
+``` r
 co <- coef(rp)
 patient <- epil[epil$subject == 1, ]
 x_fixed <- as.vector(model.matrix(~ -1 + progabide + lbase + lage + V4,
@@ -228,7 +278,11 @@ rbind(joint = c(mean = mean(joint), sd = sd(joint),
       independent = c(mean = mean(indep), sd = sd(indep),
                       quantile(indep, c(0.05, 0.95)),
                       P_over_40 = mean(indep > 40)))
+#>                 mean       sd 5% 95% P_over_40
+#> joint       13.08775 8.126171  3  29   0.01025
+#> independent 13.06770 5.586365  5  23   0.00055
 sum(predict(rp, newdata = patient, method = "Exact"))
+#> [1] 13.10826
 ```
 
 Both simulations have the same mean, which matches the sum of the expected

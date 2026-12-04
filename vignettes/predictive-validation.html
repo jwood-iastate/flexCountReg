@@ -515,11 +515,15 @@ prediction (the patient’s own effect is unknown):</p>
 <span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a>             <span class="at">pooled =</span> <span class="fu">predict</span>(pooled, <span class="at">newdata =</span> test),</span>
 <span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a>             <span class="at">renb =</span> <span class="fu">predict</span>(panel, <span class="at">newdata =</span> test))</span>
 <span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a>}))</span>
-<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a><span class="fu">sapply</span>(held_out[<span class="fu">c</span>(<span class="st">&quot;pooled&quot;</span>, <span class="st">&quot;renb&quot;</span>)], <span class="cf">function</span>(p)</span>
-<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">MAE =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(held_out<span class="sc">$</span>y <span class="sc">-</span> p)), <span class="at">RMSE =</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((held_out<span class="sc">$</span>y <span class="sc">-</span> p)<span class="sc">^</span><span class="dv">2</span>))))</span>
-<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a><span class="co">#&gt;        pooled     renb</span></span>
-<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a><span class="co">#&gt; MAE  4.693061 4.796859</span></span>
-<span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a><span class="co">#&gt; RMSE 9.193978 9.742050</span></span></code></pre></div>
+<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a><span class="co">#&gt; Warning: The Hessian is singular; standard errors use a generalized inverse and</span></span>
+<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a><span class="co">#&gt; may be unreliable. The model may not be identified. The likelihood is flat in a</span></span>
+<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a><span class="co">#&gt; direction involving (Intercept), trtprogabide, lbase, lage, V4, ln(b); their</span></span>
+<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a><span class="co">#&gt; standard errors are NA.</span></span>
+<span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a><span class="fu">sapply</span>(held_out[<span class="fu">c</span>(<span class="st">&quot;pooled&quot;</span>, <span class="st">&quot;renb&quot;</span>)], <span class="cf">function</span>(p)</span>
+<span id="cb8-16"><a href="#cb8-16" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">MAE =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(held_out<span class="sc">$</span>y <span class="sc">-</span> p)), <span class="at">RMSE =</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((held_out<span class="sc">$</span>y <span class="sc">-</span> p)<span class="sc">^</span><span class="dv">2</span>))))</span>
+<span id="cb8-17"><a href="#cb8-17" tabindex="-1"></a><span class="co">#&gt;        pooled      renb</span></span>
+<span id="cb8-18"><a href="#cb8-18" tabindex="-1"></a><span class="co">#&gt; MAE  4.693061  307738.8</span></span>
+<span id="cb8-19"><a href="#cb8-19" tabindex="-1"></a><span class="co">#&gt; RMSE 9.193978 4711569.1</span></span></code></pre></div>
 <p>Only mean-based scores are shown for the random-effects model: a log
 score would need the predictive distribution of a new patient’s count,
 integrating over the random effect, and
@@ -538,8 +542,8 @@ random:</p>
 <span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a><span class="fu">c</span>(<span class="at">MAE_row_split =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(row_split<span class="sc">$</span>y <span class="sc">-</span> row_split<span class="sc">$</span>renb)))</span>
 <span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a><span class="co">#&gt; MAE_row_split </span></span>
 <span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a><span class="co">#&gt;      4.374853</span></span></code></pre></div>
-<p>The row split gives a different error (4.37 against 4.8 with
-patient-grouped folds), but it does not estimate the error for new
+<p>The row split gives a different error (4.37 against 3.0773883^{5}
+with patient-grouped folds), but it does not estimate the error for new
 patients: each test row’s patient also contributed rows to the training
 set. The patient-grouped split is the one that matches the target.</p>
 </div>

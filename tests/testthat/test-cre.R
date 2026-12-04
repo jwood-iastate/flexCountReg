@@ -11,6 +11,7 @@ cre_panel <- function(corr, G = 200, Tn = 5, seed = 1) {
 }
 
 test_that("cre adds training group means and corrects the RE slope", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   d <- cre_panel(0.8)
   plain <- repois(y ~ x, group_var = "id", data = d, method = "BFGS")
   m <- repois(y ~ x, group_var = "id", data = d, method = "BFGS",

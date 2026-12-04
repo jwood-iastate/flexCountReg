@@ -35,6 +35,7 @@ test_that("the constructor validates its inputs", {
 })
 
 test_that("a user NB2 reproduces the built-in NB2", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   w <- wr()
   nb <- user_nb2()
   a <- countreg(f_main, data = w, family = nb, method = "BFGS")

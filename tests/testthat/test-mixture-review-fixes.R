@@ -117,6 +117,7 @@ test_that("GP2 validity follows a dispersion regression", {
 })
 
 test_that("predictions report NA where a GP2 component is undefined", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   set.seed(3)
   d <- data.frame(x = runif(80))
   d$y <- rpois(80, exp(0.2 + 0.3 * d$x))
@@ -327,6 +328,7 @@ rf_all_perms <- function(K) {
 }
 
 test_that("the assignment solver matches exhaustive enumeration", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   set.seed(11)
   for (K in 1:6) {
     P <- rf_all_perms(K)
@@ -357,6 +359,7 @@ rf_map <- function(families, n_z = 2) {
 }
 
 test_that("label alignment equals the exhaustive search over relabelings", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   set.seed(12)
   for (fams in list(rep("POISSON", 4), c("POISSON", "NB2", "POISSON", "NB2"),
                     rep("NB2", 3))) {

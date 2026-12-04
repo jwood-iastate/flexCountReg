@@ -177,6 +177,7 @@ test_that("predict function works for renb models", {
 
 test_that(
   "predict function works for countreg_rp models (Exact vs Simulated)", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
     # Estimate a quick Random Parameter model
     # Suppress warnings for cleaner test output
     rp_mod <- suppressWarnings(

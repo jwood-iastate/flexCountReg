@@ -220,7 +220,7 @@
 #'                       data = washington_roads,
 #'                       family = "NB2",
 #'                       rpardists = c(speed50 = "n"),
-#'                       ndraws = 100)
+#'                       ndraws = 50)
 #' 
 #' # Method A: Simulated (Default)
 #' pred_sim <- predict(rp_nb2, newdata = washington_roads, method = "Simulated")
@@ -670,7 +670,7 @@ predict.flexCountReg <- function(object, newdata = NULL, ...,
 # ---- Internal helpers for predict() ------------------------------------------
 
 # Training-data blueprint (terms, factor levels, contrasts, offsets). Fits from
-# flexCountReg >= 0.1.2 store it; for older fits and for estimators that do
+# flexCountReg >= 1.0.0 store it; for older fits and for estimators that do
 # not yet store it, it is rebuilt from the training data kept in the object.
 .fcr_blueprint <- function(object, aux_formulas = list()) {
   model <- object$model
@@ -737,7 +737,7 @@ predict.flexCountReg <- function(object, newdata = NULL, ...,
     }
     return(data[[pid]])
   }
-  # Fits from flexCountReg 0.1.2 and earlier stored the vector itself; it
+  # Fits from flexCountReg 1.0.0 and earlier stored the vector itself; it
   # can only be matched to rows by position
   if (length(pid) == nrow(data)) {
     warning("The model was fit with `group_var` given as a vector, so ",

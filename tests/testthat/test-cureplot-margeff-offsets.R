@@ -10,6 +10,7 @@ offset_data <- function(n = 200, seed = 1) {
 }
 
 test_that("margEffTable() leaves out variables used only in offset()", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   d <- offset_data()
   m <- countreg(y ~ x + offset(log(e)), data = d, family = "POISSON",
                 method = "BFGS")
@@ -36,6 +37,7 @@ test_that("margEffTable() leaves out variables used only in offset()", {
 })
 
 test_that("cureplot() does not report cureplots' internal names", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   d <- offset_data()
   m <- countreg(y ~ x + offset(log(e)), data = d, family = "POISSON",
                 method = "BFGS")

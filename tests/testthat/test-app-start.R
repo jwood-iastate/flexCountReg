@@ -8,6 +8,7 @@ skip_if_not_installed("jsonlite")
 skip_if_not_installed("zip")
 
 test_that("the Start page is the first tab and names every page", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   ui <- as.character(app_ui())
   # the top tab bar (the tabs inside the pages are not page tabs)
   bar <- regmatches(ui, regexpr('<ul[^>]*id="page"[^>]*>.*?</ul>', ui))

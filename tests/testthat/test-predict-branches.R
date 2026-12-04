@@ -55,6 +55,7 @@ test_that("probit underreporting fits from older versions keep their sign", {
 })
 
 test_that("Empirical Bayes predictions work with heterogeneity formulas", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   d <- washington_roads
   d$AADT10kplus <- as.numeric(d$AADT > 10000)
   rp <- countreg_rp(Total_crashes ~ lnaadt, rpar_formula = ~ -1 + speed50,

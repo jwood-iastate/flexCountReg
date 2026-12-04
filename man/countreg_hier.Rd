@@ -162,8 +162,10 @@ non-normal distributions at one level; \code{renb()} and
 \examples{
 \donttest{
 data("washington_roads")
+# A random intercept for each road segment. With it, an NB2 model's
+# overdispersion goes to zero on these data, so a Poisson model is used.
 h <- countreg_hier(Total_crashes ~ lnaadt + speed50 + offset(lnlength) +
-                     (1 | ID), data = washington_roads, family = "NB2")
+                     (1 | ID), data = washington_roads, family = "POISSON")
 summary(h)
 VarCorr(h)
 }

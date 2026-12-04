@@ -99,7 +99,7 @@
 
 # Fitted-object schema.
 #   1 (no `fcr_schema` field): flexCountReg 0.1.1 and earlier, and
-#     development builds of 0.1.2 before the follow-up review.
+#     development builds of 1.0.0 before the follow-up review.
 #   2: adds `lr_sample` (sample evidence for likelihood-ratio tests),
 #      `panel_index` and row-aligned `weights` (bootstrap refits), and
 #      `engine` "quadrature" for the PLN, PGE, PW and PLL families.

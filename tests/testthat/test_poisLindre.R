@@ -1,5 +1,6 @@
 test_that(
   "Random Effects Poisson-Lindley model runs and returns correct output", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
     data("washington_roads")
     
     # Wrap the function call in suppressWarnings()

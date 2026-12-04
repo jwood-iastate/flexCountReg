@@ -21,6 +21,7 @@ grid_nb <- function() {
 }
 
 test_that("by, re, fs and mrf smooths reproduce mgcv", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   skip_if_not_installed("mgcv")
   w <- sd_data()
   nb <- grid_nb()
@@ -79,6 +80,7 @@ test_that("smooth_estimates and plots handle every smooth type", {
 })
 
 test_that("derivatives agree with differences of the smooth", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   skip_if_not_installed("mgcv")
   w <- sd_data()
   m <- countreg(Total_crashes ~ s(lnaadt, k = 8) + offset(lnlength),
@@ -95,6 +97,7 @@ test_that("derivatives agree with differences of the smooth", {
 })
 
 test_that("smooth_check flags a basis that is too small", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   skip_if_not_installed("mgcv")
   set.seed(2)
   d <- data.frame(x = stats::runif(1500, -2, 2))
@@ -111,6 +114,7 @@ test_that("smooth_check flags a basis that is too small", {
 })
 
 test_that("concurvity and calibration tables", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   skip_if_not_installed("mgcv")
   w <- sd_data()
   m <- countreg(Total_crashes ~ s(lnaadt, k = 6) + s(lnlength, k = 6) +

@@ -249,7 +249,7 @@ each with a regression test.
   `truncated = TRUE` each row's likelihood is divided by its marginal
   probability of a positive total. A Poisson total with the term only in
   the total reproduces the Poisson-lognormal (`PLN`) fit.
-* New vignette "Total-plus-allocation models: counts by severity".
+* New article on the website "Total-plus-allocation models: counts by severity".
 
 ## Multivariate count models
 
@@ -262,8 +262,8 @@ each with a regression test.
   the fit equals separate `countreg()` fits; one fit gives joint
   predictions, probabilities, simulations, and Wald tests across
   equations. Analytic gradients, a Newton polish after BFGS, and normal,
-  robust or cluster-robust standard errors. New vignette "Multivariate
-  count models".
+  robust or cluster-robust standard errors. New article on the website
+  "Multivariate count models".
 * `countreg_mv()` has random parameters in each equation (`rpar_formula`,
   one formula for every outcome or one per outcome), drawn per unit of
   `group_var` and correlated across equations (`correlation = "across"`,
@@ -347,7 +347,7 @@ each with a regression test.
   step, level and hinge bases, and accept a robust `vcov`.
 * `margEffTable()` does not treat the time variable of a `tv()` term as a
   predictor.
-* New vignette "Time-varying effects: temporal instability".
+* New article on the website "Time-varying effects: temporal instability".
 
 ## Sampling weights
 
@@ -515,8 +515,8 @@ each with a regression test.
   removed as not identified.
 * New `re_lrtest()`: likelihood-ratio test of a random-effect term, with
   the boundary-corrected (chi-bar-squared) p-value.
-* New vignette, "Hierarchical count models"
-  (`vignette("hierarchical-count-models")`).
+* New article on the website, "Hierarchical count models"
+  ([hierarchical-count-models](https://jwood-iastate.github.io/flexCountReg/articles/hierarchical-count-models.html)).
 * Smooth terms `s()` and `t2()` in the fixed part, fitted in their
   mixed-model form (as in gamm4): the penalized part of each smooth is a
   block of normal coefficients with variance 1 / lambda, so the smoothing
@@ -577,8 +577,8 @@ each with a regression test.
   was biased (0.63 for a true 0.5), the slope with `cre` was 0.505, equal to
   fixed effects, and the test rejected in every replication. With
   uncorrelated effects, it rejected in 7% of replications at the 5% level.
-* New vignette, "Fixed-effects count models"
-  (`vignette("fixed-effects-count-models")`), with a section on correlated
+* New article on the website, "Fixed-effects count models"
+  ([fixed-effects-count-models](https://jwood-iastate.github.io/flexCountReg/articles/fixed-effects-count-models.html)), with a section on correlated
   random effects.
 
 ## Cluster-robust standard errors and the sandwich package
@@ -626,8 +626,8 @@ each with a regression test.
   parameter values. It tests that the PMF sums to one, that `mean`,
   `variance`, `cdf` and `rand` agree with the PMF, that the function is
   vectorized, and that missing or invalid values cause no errors.
-* New vignette, "Fitting your own count distribution"
-  (`vignette("user-defined-count-distributions")`), with a one-inflated
+* New article on the website, "Fitting your own count distribution"
+  ([user-defined-count-distributions](https://jwood-iastate.github.io/flexCountReg/articles/user-defined-count-distributions.html)), with a one-inflated
   negative binomial as the worked example.
 
 ## Interactive app

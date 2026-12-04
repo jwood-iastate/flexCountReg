@@ -77,6 +77,7 @@ test_that("simulate draws from the fitted distribution", {
 })
 
 test_that("every estimator returns a subclass with working methods", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   d <- washington_roads
   fits <- list(
     countreg_rp = countreg_rp(Total_crashes ~ lnaadt,
@@ -106,6 +107,7 @@ test_that("every estimator returns a subclass with working methods", {
 })
 
 test_that("old argument names still work with a deprecation warning", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   d <- washington_roads
   rlang::reset_warning_verbosity("fcr_renb_print.level")
   expect_warning(renb(Total_crashes ~ lnaadt, group_var = "ID", data = d,
@@ -125,6 +127,7 @@ test_that("old argument names still work with a deprecation warning", {
 })
 
 test_that("robust standard errors are available for panel estimators", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   d <- washington_roads
   for (fn in list(renb, poislind_re, repois)) {
     f <- fn(Total_crashes ~ lnaadt, group_var = "ID", data = d,

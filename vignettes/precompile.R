@@ -16,19 +16,25 @@
 # To knit only some of them, name them:
 #
 #   Rscript vignettes/precompile.R smooth-effects tidymodels
+#
+# Articles in vignettes/articles/ are not part of the CRAN package (see
+# .Rbuildignore); pkgdown knits them when it builds the website, so they
+# need no precomputing.
 
 slow <- c(
-  "total-allocation-models",
   "latent-class-regression",
-  "hierarchical-count-models",
   "smooth-effects",
   "tidymodels",
-  "multivariate-count-models",
   "testing-for-excess-zeros",
-  "numerical-reliability",
-  "underreporting-and-identification",
-  "simulation-studies",
-  "user-defined-count-distributions"
+  "prediction-for-panel-data",
+  "finite-mixture-getting-started",
+  "distribution-parameter-regression",
+  "choosing-a-count-distribution",
+  "random-parameters-and-panels",
+  "predictions-and-effects",
+  "zeros-hurdles-and-sampling",
+  "diagnosing-count-models",
+  "inference-prediction-and-comparison"
 )
 
 args <- commandArgs(trailingOnly = TRUE)

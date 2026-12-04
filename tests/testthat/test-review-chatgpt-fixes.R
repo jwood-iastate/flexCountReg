@@ -103,6 +103,7 @@ test_that("the family validity hook catches GP2's coupled domain", {
 })
 
 test_that("intervals reject invalid draws and explain unresolved tails (1.4, 1.11)", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   data("washington_roads", package = "flexCountReg")
   d <- washington_roads
   set.seed(2)

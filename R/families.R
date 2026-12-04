@@ -30,7 +30,7 @@
 #             central differences of `dens` (see .fcr_family_score()).
 #
 # A complete family also needs public distribution functions, moments,
-# simulation and tests; the families added in 0.1.2 have their helpers in
+# simulation and tests; the families added in 1.0.0 have their helpers in
 # families_mp.R.
 #
 # Adding a family means adding one entry below.
@@ -345,7 +345,7 @@
     },
     rand = function(n, mu, alpha, sigma) rcom(n, mu = mu, nu = alpha)),
 
-  # ---- Families added in 0.1.2 (helpers in families_mp.R) ----
+  # ---- Families added in 1.0.0 (helpers in families_mp.R) ----
   # All are parameterized by the mean mu; see ?countreg.
 
   DW = .fcr_family(
@@ -538,7 +538,7 @@ get_probFunc <- function(family) {
 # PIG1 (dispersion proportional to the mean) the observed dispersion is
 # p * alpha, and for NBP it is alpha * p^(2 - P). GP1, GP2, COM and GW are not
 # closed under thinning, so underreporting models are not available for them.
-# Added in 0.1.2: DELAPORTE (both components thin to the same family with
+# Added in 1.0.0: DELAPORTE (both components thin to the same family with
 # the same rho and k) and NBGE (the NB2 kernel thins with the same mixing
 # distribution and alpha) keep their parameters; for HERMITE (order 2) a
 # pair of events survives as a pair with probability p^2 and as a single

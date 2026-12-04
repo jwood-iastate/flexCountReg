@@ -1,4 +1,4 @@
-flexCountReg 0.1.2
+flexCountReg 1.0.0
 R version 4.5.1 (2025-06-13 ucrt)
 RNG: L'Ecuyer-CMRG, Inversion, Rejection
 seed: 2027

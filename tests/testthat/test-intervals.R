@@ -110,6 +110,7 @@ test_that("tolerance intervals have the requested content on the set", {
 })
 
 test_that("intervals handle zero models, missing rows and errors", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   data("washington_roads", package = "flexCountReg", envir = environment())
   zi <- countreg(Animal ~ lnaadt + lnlength, data = washington_roads,
                  family = "NB2", zero_formula = ~ speed50, method = "BFGS")

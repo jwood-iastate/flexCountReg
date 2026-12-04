@@ -7,15 +7,18 @@ the previous submission, I have:
   from man/NegativeBinomialLindley.Rd. The site was timing out.
 * Reduced the check time (the previous submission took 59 minutes on
   r-devel-windows-x86_64):
-  * The 11 slowest vignettes are now precomputed, so building them only
-    formats text.
-  * The slowest test files are skipped on CRAN with `skip_on_cran()`. They
-    still run on GitHub Actions.
-  * The latent-class example in `countreg_mix()` now uses a subset of
-    the data.
+  * Ten specialized vignettes are now articles on the package website
+    only. Of the 16 vignettes that remain, the 13 slowest are
+    precomputed, so building them only formats text.
+  * The slowest test files and tests are skipped on CRAN with
+    `skip_on_cran()`. They still run on GitHub Actions.
+  * The slowest examples are faster: the latent-class example in
+    `countreg_mix()` and the Conway-Maxwell-Poisson example in `countreg()`
+    use a subset of the data, and the examples of `countreg_hier()`,
+    `countreg_rp()`, `poisLind.re()` and `predict()` use faster settings.
 
-  With these changes, `R CMD check --as-cran` takes 11 minutes locally,
-  down from about 73 minutes before.
+  With these changes, `R CMD check --as-cran` takes under 8 minutes
+  locally on Windows, down from about 73 minutes before.
 
 The possibly misspelled words reported in DESCRIPTION are explained under
 "R CMD check results" below.

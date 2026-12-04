@@ -43,7 +43,8 @@ covariance matrices of the random effects.
 \donttest{
 data("washington_roads")
 h <- countreg_hier(Total_crashes ~ lnaadt + offset(lnlength) + (1 | ID),
-                   data = washington_roads, family = "POISSON")
+                   data = washington_roads, family = "POISSON",
+                   engine = "laplace")
 fixef(h)
 head(ranef(h)$ID)
 VarCorr(h)

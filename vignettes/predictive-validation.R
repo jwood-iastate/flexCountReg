@@ -2,10 +2,8 @@
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7,
                       fig.height = 4)
 
-
 ## ----setup--------------------------------------------------------------------
 library(flexCountReg)
-
 
 ## ----folds--------------------------------------------------------------------
 q <- MASS::quine
@@ -15,14 +13,12 @@ K <- 5
 q$fold <- sample(rep(seq_len(K), length.out = nrow(q)))
 table(q$fold)
 
-
 ## ----levels-------------------------------------------------------------------
 all(sapply(seq_len(K), function(k) {
   tr <- q[q$fold != k, ]
   all(sapply(c("Eth", "Sex", "Age", "Lrn"), function(v)
     all(table(tr[[v]]) > 0)))
 }))
-
 
 ## ----cv-----------------------------------------------------------------------
 f <- Days ~ Eth + Sex + Age + Lrn
@@ -51,7 +47,6 @@ oof <- do.call(rbind, lapply(seq_len(K), function(k) {
 head(oof)
 table(oof$family, oof$status)
 
-
 ## ----scores-------------------------------------------------------------------
 scores <- do.call(rbind, lapply(split(oof, oof$family), function(d) {
   data.frame(family = d$family[1], MAE = mean(abs(d$y - d$mu)),
@@ -62,11 +57,9 @@ scores <- do.call(rbind, lapply(split(oof, oof$family), function(d) {
 }))
 scores
 
-
 ## ----score-folds--------------------------------------------------------------
 by_fold <- tapply(oof$log_p, list(oof$fold, oof$family), mean)
 round(by_fold, 2)
-
 
 ## ----epil-folds---------------------------------------------------------------
 e <- MASS::epil
@@ -76,7 +69,6 @@ patient_fold <- setNames(sample(rep(1:5, length.out = length(ids))), ids)
 e$fold <- patient_fold[as.character(e$subject)]
 # no patient is split between folds
 all(tapply(e$fold, e$subject, function(v) length(unique(v))) == 1)
-
 
 ## ----epil-cv------------------------------------------------------------------
 fe <- y ~ trt + lbase + lage + V4
@@ -92,7 +84,6 @@ held_out <- do.call(rbind, lapply(1:5, function(k) {
 sapply(held_out[c("pooled", "renb")], function(p)
   c(MAE = mean(abs(held_out$y - p)), RMSE = sqrt(mean((held_out$y - p)^2))))
 
-
 ## ----epil-rows----------------------------------------------------------------
 set.seed(7)
 e$row_fold <- sample(rep(1:5, length.out = nrow(e)))
@@ -103,7 +94,6 @@ row_split <- do.call(rbind, lapply(1:5, function(k) {
   data.frame(y = test$y, renb = predict(panel, newdata = test))
 }))
 c(MAE_row_split = mean(abs(row_split$y - row_split$renb)))
-
 
 ## ----row-vs-group, include = FALSE--------------------------------------------
 grouped_mae <- mean(abs(held_out$y - held_out$renb))

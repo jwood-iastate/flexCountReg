@@ -1,4 +1,4 @@
-# Shared machinery for the count distributions added in flexCountReg 0.1.2
+# Shared machinery for the count distributions added in flexCountReg 1.0.0
 # (discrete Weibull, double Poisson, Delaporte, generalized Hermite,
 # hyper-Poisson, gamma renewal count, and Polya-Aeppli).
 #

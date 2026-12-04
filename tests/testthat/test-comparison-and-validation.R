@@ -75,6 +75,7 @@ test_that("negmultinom() bootstrap with a dispersion formula", {
 })
 
 test_that("renb(), poisLind.re() and repois() validate their inputs", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   for (fn in list(renb, poisLind.re, repois)) {
     expect_error(fn(Total_crashes ~ lnaadt, data = d), "group_var")
     expect_error(fn(Total_crashes ~ lnaadt, group_var = "ID", data = d,

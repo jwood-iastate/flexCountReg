@@ -32,6 +32,7 @@ test_that("mixture mean and variance match the analytic oracle", {
 })
 
 test_that("prior predictions never use the outcomes in newdata", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   d <- fm_data()
   m <- countreg_lc(y ~ x, data = d, classes = 2, membership_formula = ~ z,
                    n_starts = 2, seed = 1)
@@ -142,6 +143,7 @@ test_that("Pearson residuals are refused when the variance is infinite", {
 })
 
 test_that("simulate() draws one class per unit", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   set.seed(23)
   G <- 50
   d <- data.frame(id = rep(seq_len(G), each = 4), y = rpois(4 * G, 2))
@@ -164,6 +166,7 @@ test_that("simulate() draws one class per unit", {
 })
 
 test_that("marginal effects include the membership pathway", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   d <- fm_data(400)
   m <- countreg_lc(y ~ x, data = d, classes = 2, membership_formula = ~ z,
                    n_starts = 2, seed = 1)
@@ -199,6 +202,7 @@ test_that("unsupported operations explain themselves", {
 })
 
 test_that("summary() reports classes, starts and numerical checks", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   d <- fm_data(300)
   m <- countreg_lc(y ~ x, data = d, classes = 2, membership_formula = ~ z,
                    n_starts = 3, seed = 1)

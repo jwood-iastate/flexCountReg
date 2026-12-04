@@ -4,7 +4,7 @@ skip_on_cran()
 
 # Split by run time so the parts run in parallel (see Config/testthat/start-first).
 # Regression tests for the corrections from the development review of
-# flexCountReg 0.1.2 (findings F01-F28).
+# flexCountReg 1.0.0 (findings F01-F28).
 
 test_that("F22: inner mixing draws are separate, scrambled draws reproducible", {
   d <- washington_roads

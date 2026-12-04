@@ -1,5 +1,6 @@
 # Simulation study of Poisson and NB2 estimators of a regression coefficient,
-# the full-size version of vignette("simulation-studies").
+# the full-size version of the "Simulation studies for count models"
+# article on the package website.
 #
 # Part 1 (independent rows): E[Y] = t exp(0.5 + 0.4 x), x ~ N(0, 1),
 # t ~ U(0.5, 2), with Poisson or NB2 (alpha = 0.5) counts and n = 100 or

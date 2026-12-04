@@ -188,8 +188,12 @@ mod_fit_server <- function(id, state) {
       shiny::tagList(
         shiny::p("Convergence alone is not enough: check the gradient, the ",
                  "observed information and standard errors that are not ",
-                 "available. See ", shiny::code(
-                   "vignette(\"numerical-reliability\", package = \"flexCountReg\")"),
+                 "available. See the ", shiny::a(
+                   "numerical reliability article",
+                   href = paste0("https://jwood-iastate.github.io/",
+                                 "flexCountReg/articles/",
+                                 "numerical-reliability.html"),
+                   target = "_blank"),
                  "."),
         shiny::renderTable(tab))
     })

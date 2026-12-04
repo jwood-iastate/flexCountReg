@@ -66,6 +66,7 @@ test_that("count_families documents every registered family once per table", {
 })
 
 test_that("count_families matches the registry", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   r <- count_families_rows()
   skip_if(is.null(r), "help database of the installed package not available")
   first <- !duplicated(r$fam)

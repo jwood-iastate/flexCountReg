@@ -314,7 +314,7 @@ rp_nb2 <- countreg_rp(Total_crashes ~ lnaadt + lnlength,
                       data = washington_roads,
                       family = "NB2",
                       rpardists = c(speed50 = "n"),
-                      ndraws = 100)
+                      ndraws = 50)
 summary(rp_nb2)
 
 # 2. Random Parameters with Panel Structure (if 'site_id' exists)
@@ -323,7 +323,7 @@ summary(rp_nb2)
 #                        data = washington_roads,
 #                        group_var = "site_id",
 #                        family = "NB2",
-#                        ndraws = 100)
+#                        ndraws = 50)
 
 # 3. Generalized Random Parameters Model with Heterogeneity
 rp_gen <- countreg_rp(Total_crashes ~ lnaadt,
@@ -333,7 +333,7 @@ rp_gen <- countreg_rp(Total_crashes ~ lnaadt,
                       data = washington_roads,
                       family = "NB2",
                       rpardists = c(speed50 = "n"),
-                      ndraws = 100)
+                      ndraws = 50)
 summary(rp_gen)
 
 # 4. Random Parameters Poisson Model with panel specification
@@ -343,7 +343,7 @@ rp_poisson <- countreg_rp(Total_crashes ~ lnaadt,
                       data = washington_roads,
                       family = "POISSON",
                       rpardists = c(speed50 = "n"),
-                      ndraws = 100,
+                      ndraws = 50,
                       group_var = "ID")
 summary(rp_poisson)
 }

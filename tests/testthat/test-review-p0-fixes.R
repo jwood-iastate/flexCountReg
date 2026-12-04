@@ -39,6 +39,7 @@ test_that("count quantiles are correct for tiny probabilities", {
 })
 
 test_that("Sichel variance, density and quantiles are finite at extremes", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   v <- .fcr_family_registry$SI$variance
   vv <- v(mu = 2, alpha = exp(1), sigma = c(1e-8, 0.001, 0.5))
   expect_true(all(is.finite(vv)))
@@ -170,6 +171,7 @@ test_that("quantile residuals stay finite far in the upper tail", {
 })
 
 test_that("default marginal effects include dispersion variables of hurdles", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   data("washington_roads", package = "flexCountReg")
   mh <- countreg(Total_crashes ~ lnaadt + lnlength,
                  data = washington_roads, family = "NB2",

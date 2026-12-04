@@ -7,16 +7,15 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r, include = FALSE}
-knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
-```
+
 
 This vignette covers what to do with a fitted model: which standard errors to
 use, how to predict and simulate, which residuals and diagnostics are
 available, and how to compare models, including when a likelihood-ratio
 (LR) test is valid and when it is not.
 
-```{r setup}
+
+``` r
 library(flexCountReg)
 data("washington_roads")
 d <- washington_roads
@@ -48,7 +47,8 @@ it.
   when the sample is small, when the Hessian is close to singular, or as a
   check of the other two.
 
-```{r stderr}
+
+``` r
 f <- Total_crashes ~ lnaadt + lnlength + speed50
 nb_h <- countreg(f, d, family = "NB2", method = "BFGS")
 nb_r <- countreg(f, d, family = "NB2", method = "BFGS", stderr = "robust")
@@ -58,6 +58,12 @@ nb_b <- countreg(f, d, family = "NB2", method = "BFGS", stderr = "boot",
 round(cbind(Hessian = sqrt(diag(vcov(nb_h))),
             robust = sqrt(diag(vcov(nb_r))),
             bootstrap = sqrt(diag(vcov(nb_b)))), 4)
+#>             Hessian robust bootstrap
+#> (Intercept)  0.4393 0.4855    0.4754
+#> lnaadt       0.0518 0.0558    0.0541
+#> lnlength     0.0694 0.0695    0.0674
+#> speed50      0.1078 0.1142    0.1061
+#> ln(alpha)    0.2486 0.2483    0.2304
 ```
 
 Similar standard errors, as here, are reassuring. A robust standard error
@@ -67,9 +73,16 @@ distribution or dependence between observations.
 The bootstrap uses only replicates whose refit converged and gave finite
 estimates. The number used is stored, with the reasons for any failures:
 
-```{r boot-info}
+
+``` r
 nb_b$model$n_boot_ok
+#> [1] 50
 nb_b$model$boot_failures
+#> 
+#>                error        not converged   wrong coefficients 
+#>                    0                    0                    0 
+#> non-finite estimates 
+#>                    0
 ```
 
 If many replicates fail, increase `max.iters`, try another `method`, or
@@ -95,8 +108,20 @@ delta-method standard errors, or bootstrap standard errors with
 `se = "bootstrap"`. For an indicator variable the default is the
 pseudo-elasticity, the percentage change in the expected count.
 
-```{r margeff}
+
+``` r
 margEffTable(nb_h, digits = 4)
+#> Marginal Effects / Elasticities
+#> Method: delta 
+#> 
+#>      term variable_type           effect_metric estimate std_error t_value
+#>    lnaadt    continuous Average marginal effect   0.4989    0.0350 14.2620
+#>  lnlength    continuous Average marginal effect   0.3511    0.0373  9.4042
+#>   speed50     indicator   Pseudo-elasticity (%) -41.5527    6.3016 -6.5940
+#>  p_value sig lower_ci upper_ci n_obs successful_bootstraps
+#>        0 ***   0.4304   0.5675  1501                    NA
+#>        0 ***   0.2779   0.4243  1501                    NA
+#>        0 *** -53.9035 -29.2018  1501                    NA
 ```
 
 The bootstrap of `margEffTable()` resamples the model's independent units
@@ -121,20 +146,31 @@ For `countreg()` models, `type` chooses the quantity:
 | `"prob"` | matrix of \(P(Y = k)\) for the counts in `counts` (or `0:max_count`) |
 | `"zero"` | zero-model probability (zero-inflated or hurdle models) |
 
-```{r predict}
+
+``` r
 nd <- d[1:3, ]
 predict(nb_h, newdata = nd)
+#> [1] 0.7798765 0.7097941 1.0432200
 round(predict(nb_h, newdata = nd, type = "prob", max_count = 4,
               overflow = TRUE), 3)
+#>          0     1     2     3     4    >4
+#> [1,] 0.502 0.307 0.127 0.044 0.014 0.006
+#> [2,] 0.531 0.301 0.116 0.037 0.011 0.004
+#> [3,] 0.411 0.314 0.162 0.070 0.028 0.015
 ```
 
 With `overflow = TRUE` the last column holds \(P(Y > \) `max_count`\()\), so
 each row sums to one. `counts` gives any other set or range of counts, and
 `underflow = TRUE` the probability below it:
 
-```{r predict-counts}
+
+``` r
 round(predict(nb_h, newdata = nd, type = "prob", counts = 3:5,
               overflow = TRUE, underflow = TRUE), 4)
+#>          <3      3      4      5     >5
+#> [1,] 0.9363 0.0442 0.0139 0.0041 0.0016
+#> [2,] 0.9478 0.0373 0.0109 0.0030 0.0010
+#> [3,] 0.8869 0.0701 0.0275 0.0101 0.0053
 ```
 
 `type = "prob"` and `interval` are available for the other estimators too
@@ -166,11 +202,20 @@ Three intervals answer three different questions, and are easily confused:
 | Confidence interval for the expected count | How uncertain is the estimated mean at given covariates? | `predict(interval = "confidence")` |
 | Prediction interval for a new count | Where is one new observation at given covariates likely to fall? | `predict(interval = "prediction")` |
 
-```{r intervals}
+
+``` r
 confint(nb_h)["speed50", ]
+#>      2.5 %     97.5 % 
+#> -0.7483606 -0.3257283
 nd2 <- data.frame(lnaadt = log(c(3000, 15000)), lnlength = 0, speed50 = 1)
 predict(nb_h, newdata = nd2, interval = "confidence")
+#>         fit      lwr       upr
+#> 1 0.5258891 0.428403 0.6438896
+#> 2 3.0025638 2.313604 3.9167160
 predict(nb_h, newdata = nd2, interval = "prediction", level = 0.9)
+#>         fit lwr upr
+#> 1 0.5258891   0   2
+#> 2 3.0025638   0   8
 ```
 
 The confidence interval for the mean narrows as the sample grows; the
@@ -199,9 +244,12 @@ with these characteristics) with a stated confidence; see
   are standard normal when the model is correct; use them for residual
   plots and normality checks.
 
-```{r residuals}
+
+``` r
 r <- residuals(nb_h, type = "quantile")
 c(mean = mean(r), sd = sd(r))
+#>        mean          sd 
+#> -0.00566378  0.97827719
 ```
 
 `simulate()` draws new responses from the fitted distribution for the same
@@ -211,11 +259,14 @@ plug-in simulation), so the spread of simulated statistics reflects the
 randomness of the counts, not the uncertainty of the estimates. It is the
 basis of parametric-bootstrap checks:
 
-```{r simulate}
+
+``` r
 sims <- simulate(nb_h, nsim = 200, seed = 1)
 # Observed share of zeros against its simulated distribution
 c(observed = mean(d$Total_crashes == 0),
   simulated = mean(colMeans(sims == 0)))
+#>  observed simulated 
+#> 0.7335110 0.7307528
 ```
 
 `tidy()`, `glance()` and `augment()` return tidy data frames, and
@@ -231,12 +282,20 @@ and are always reported. BIC uses the number of independent units: rows,
 panels for panel models, and the sum of the frequency weights when weights
 are used.
 
-```{r glance}
+
+``` r
 po <- countreg(f, d, family = "POISSON", method = "BFGS")
 nb1 <- countreg(f, d, family = "NB1", method = "BFGS")
 pl <- countreg(f, d, family = "PL", method = "BFGS")
 do.call(rbind, lapply(list(Poisson = po, NB1 = nb1, NB2 = nb_h, PL = pl),
                       function(m) glance(m)[, c("logLik", "AIC", "BIC")]))
+#> # A tibble: 4 × 3
+#>   logLik   AIC   BIC
+#> *  <dbl> <dbl> <dbl>
+#> 1 -1101. 2209. 2230.
+#> 2 -1089. 2188. 2215.
+#> 3 -1085. 2180. 2206.
+#> 4 -1086. 2182. 2209.
 ```
 
 ### Likelihood-ratio tests
@@ -299,9 +358,25 @@ of the LR statistic using `simulate()`.
 
 `summary()` reports a test against Poisson when it is valid:
 
-```{r summary-lr}
+
+``` r
 summary(nb_h)$lr_test
+#> $statistic
+#> [1] 31.31106
+#> 
+#> $df
+#> [1] 1
+#> 
+#> $p.value
+#> [1] 1.099119e-08
+#> 
+#> $logLik_poisson
+#> [1] -1100.597
+#> 
+#> $boundary
+#> [1] TRUE
 is.null(summary(pl)$lr_test)   # no test: PL does not nest Poisson
+#> [1] TRUE
 ```
 
 When a condition fails, `regCompTest()` reports no LR test and gives the
@@ -312,12 +387,35 @@ matrices, so `y ~ x` is nested in `y ~ I(2 * x) + z`.
 fewer parameters is the restricted model) or to a model and a base model it
 fits on the same rows:
 
-```{r regcomptest}
+
+``` r
 r <- regCompTest(po, model2 = nb_h)
 r[c("LR", "LRdof", "LR_type", "LR_pvalue")]
+#> $LR
+#> [1] 31.31106
+#> 
+#> $LRdof
+#> [1] 1
+#> 
+#> $LR_type
+#> [1] "boundary"
+#> 
+#> $LR_pvalue
+#> [1] 1.099119e-08
 r <- regCompTest(nb1, model2 = countreg(f, d, family = "NBP",
                                         method = "BFGS"))
 r[c("LR", "LRdof", "LR_type", "LR_pvalue")]
+#> $LR
+#> [1] 9.828597
+#> 
+#> $LRdof
+#> [1] 1
+#> 
+#> $LR_type
+#> [1] "interior"
+#> 
+#> $LR_pvalue
+#> [1] 0.001718194
 ```
 
 When the larger model has the lower log-likelihood, the larger model did
@@ -330,8 +428,22 @@ not reach its maximum (check its convergence), and no p-value is given.
 rows by default, so it is comparable across families. `basemodel` and
 `variables` choose another baseline.
 
-```{r table}
+
+``` r
 regCompTable(list(Poisson = po, NB2 = nb_h))
+#> # A tibble: 10 × 3
+#>    Parameter    Poisson           NB2              
+#>    <chr>        <chr>             <chr>            
+#>  1 (Intercept)  -9.011 (0.417)*** -8.772 (0.439)***
+#>  2 lnaadt       1.108 (0.048)***  1.082 (0.052)*** 
+#>  3 lnlength     0.739 (0.059)***  0.762 (0.069)*** 
+#>  4 speed50      -0.516 (0.097)*** -0.537 (0.108)***
+#>  5 ln(alpha)    ---               -1.045 (0.249)***
+#>  6 N Obs.       1501              1501             
+#>  7 LL           -1100.597         -1084.942        
+#>  8 AIC          2209.195          2179.884         
+#>  9 BIC          2230.45           2206.453         
+#> 10 Pseudo-R-Sq. 0.278             0.288
 ```
 
 ## Next steps

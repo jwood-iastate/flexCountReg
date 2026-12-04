@@ -77,6 +77,7 @@ test_that("variables from auxiliary formulas are included and validated", {
 })
 
 test_that("bootstrap standard errors resample rows or clusters", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   m <- nb2()
   set.seed(1)
   delta <- margEffTable(m, vars = "lnaadt", digits = 8)
@@ -106,6 +107,7 @@ test_that("bootstrap standard errors resample rows or clusters", {
 })
 
 test_that("random-parameter models use Exact predictions by default", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   rp <- countreg_rp(Total_crashes ~ lnaadt, rpar_formula = ~ -1 + speed50,
                     data = washington_roads, ndraws = 50, method = "BFGS",
                     max.iters = 100)

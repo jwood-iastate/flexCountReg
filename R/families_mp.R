@@ -1,4 +1,4 @@
-# Helpers for the regression families added in 0.1.2 (registry entries in
+# Helpers for the regression families added in 1.0.0 (registry entries in
 # families.R). Every family is parameterized by its mean mu = exp(X beta)
 # (times the reporting probability), so coefficients are effects on the
 # expected count. Families whose mean has no closed form (DW, DPO,

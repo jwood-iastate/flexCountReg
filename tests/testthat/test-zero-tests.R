@@ -158,6 +158,7 @@ test_that("the single-model workflow does not test a zero component", {
 })
 
 test_that("bootstrap tests run, are reproducible and count failures", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   d <- zt_data(300)
   nb2 <- countreg(y ~ x, data = d, family = "NB2", method = "BFGS")
   zinb <- suppressWarnings(countreg(y ~ x, data = d, family = "NB2",

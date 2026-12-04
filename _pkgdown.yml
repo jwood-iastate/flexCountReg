@@ -19,15 +19,15 @@ articles:
   - choosing-a-count-distribution
   - distribution-parameter-regression
   - smooth-effects
-  - temporal-instability
+  - articles/temporal-instability
   - zeros-hurdles-and-sampling
   - testing-for-excess-zeros
-  - underreporting-and-identification
+  - articles/underreporting-and-identification
   - random-parameters-and-panels
-  - hierarchical-count-models
-  - fixed-effects-count-models
-  - total-allocation-models
-  - multivariate-count-models
+  - articles/hierarchical-count-models
+  - articles/fixed-effects-count-models
+  - articles/total-allocation-models
+  - articles/multivariate-count-models
 - title: Finite mixtures and latent classes
   contents:
   - finite-mixture-getting-started
@@ -39,10 +39,10 @@ articles:
   - prediction-for-panel-data
 - title: Advanced
   contents:
-  - numerical-reliability
-  - simulation-studies
-  - user-defined-count-distributions
-  - extending-count-distributions
+  - articles/numerical-reliability
+  - articles/simulation-studies
+  - articles/user-defined-count-distributions
+  - articles/extending-count-distributions
 
 reference:
 - title: Count regression models

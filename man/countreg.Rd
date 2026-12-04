@@ -748,7 +748,7 @@ Note that the COM distribution parameter \eqn{\lambda} is solved for using
 for the mean.
 }
 
-\subsection{Families added in version 0.1.2}{
+\subsection{Families added in version 1.0.0}{
 
 All of these families are parameterized by their mean,
 \eqn{E[Y] = \mu = \exp(X\beta)}, so the coefficients are effects on the
@@ -836,7 +836,8 @@ summary(nb2)
 # Estimate a Poisson-Lognormal model (integration with the poilog package)
 if (requireNamespace("poilog", quietly = TRUE)) {
   pln <- countreg(Total_crashes ~ lnaadt + lnlength + speed50 + AADT10kplus,
-                  data = washington_roads, family = "PLN", engine="poilog")
+                  data = washington_roads, family = "PLN", engine="poilog",
+                  method = "BHHH")
   summary(pln)
 }
 
@@ -848,10 +849,12 @@ plogn_underreport <- countreg(Total_crashes ~ lnaadt + lnlength + speed50 +
               underreport_family = "probit")
 summary(plogn_underreport)
 
-# Estimate a Conway-Maxwell-Poisson model
-com_model <- countreg(Total_crashes ~ lnaadt + lnlength + speed50 + 
+# Estimate a Conway-Maxwell-Poisson model, on every third road segment to
+# keep the example quick
+wr_sub <- washington_roads[seq(1, nrow(washington_roads), by = 3), ]
+com_model <- countreg(Total_crashes ~ lnaadt + lnlength + speed50 +
                       AADT10kplus,
-                      data = washington_roads, family = "COM", method="BHHH")
+                      data = wr_sub, family = "COM", method="BHHH")
 summary(com_model)
 
 # Estimate a Generalized-Poisson Version 1 model

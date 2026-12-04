@@ -257,8 +257,8 @@ ROOT Forum, \emph{Problem in Hypergeometric functions with GSL}, including
 the April 19, 2010 correction and October 3, 2014 follow-up:
 \url{https://root-forum.cern.ch/t/problem-in-hypergeometric-functions-with-gsl/9507}.
 
-GNU Scientific Library Reference Manual, Hypergeometric Functions:
-\url{https://www.gnu.org/software/gsl/doc/html/specfunc.html}.
+GNU Scientific Library Reference Manual, section "Hypergeometric
+Functions".
 }
 \seealso{
 \code{\link[gsl:Hyperg]{hyperg_U}}, \code{\link[stats]{integrate}},

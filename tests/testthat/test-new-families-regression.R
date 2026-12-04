@@ -2,7 +2,7 @@
 # on GitHub Actions, where NOT_CRAN is true.
 skip_on_cran()
 
-# The count families added to countreg() and countreg_rp() in 0.1.2. All are
+# The count families added to countreg() and countreg_rp() in 1.0.0. All are
 # parameterized by the mean mu = exp(X beta); the registry passes the
 # distribution parameters as exp(W delta).
 

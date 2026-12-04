@@ -57,6 +57,7 @@ test_that("missing values in an auxiliary formula drop the same rows", {
 })
 
 test_that("bootstrapped SEs are stored by parameter name", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   set.seed(42)
   m <- countreg(Total_crashes ~ lnaadt + lnlength, washington_roads,
                 method = "BFGS", stderr = "boot", bootstraps = 20)
@@ -72,6 +73,7 @@ test_that("bootstrapped SEs are stored by parameter name", {
 })
 
 test_that("stderr options are validated and stored", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   d <- washington_roads
   r <- countreg(Total_crashes ~ lnaadt, d, method = "BFGS", stderr = "Robust")
   expect_equal(r$model$stderr, "robust")
@@ -87,6 +89,7 @@ test_that("stderr options are validated and stored", {
 })
 
 test_that("probit and logit underreporting share the same sign convention", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   set.seed(3)
   n <- 3000
   x <- rnorm(n)

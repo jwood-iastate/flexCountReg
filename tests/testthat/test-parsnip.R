@@ -8,6 +8,7 @@ test_that("count_family() is a dials parameter over count distributions", {
 })
 
 test_that("parsnip engine fits and predicts with the tidymodels contract", {
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   skip_if_not_installed("parsnip")
   spec <- count_reg(family = "NB2") |>
     parsnip::set_engine("flexCountReg", method = "BFGS")

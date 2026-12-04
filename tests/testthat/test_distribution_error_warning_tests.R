@@ -51,6 +51,7 @@ test_that("Correlated Halton Draws",{
 
 
 test_that("Countreg Bootstrapping",{
+  skip_on_cran() # slow: keeps R CMD check short on CRAN
   data("washington_roads")
   washington_roads$AADT10kplus <- ifelse(washington_roads$AADT > 10000, 1, 0)
 

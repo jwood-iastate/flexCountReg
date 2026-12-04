@@ -51,7 +51,7 @@ the documentation (`?count_families`) as well as in the code.
 
 ## 2. Source-file map
 
-| Piece | Where | NB2 | A family added in 0.1.2 (DPO) |
+| Piece | Where | NB2 | A family added in 1.0.0 (DPO) |
 |---|---|---|---|
 | Public d/p/q/r functions | `R/<name>.R` | base R `dnbinom()` etc. | `R/dpo.R`: `ddpo()`, `pdpo()`, `qdpo()`, `rdpo()` |
 | Shared argument handling | `R/count_dist_utils.R` | -- | `.fcr_d()`, `.fcr_p()`, `.fcr_q()`, `.fcr_r()` |
@@ -63,7 +63,7 @@ the documentation (`?count_families`) as well as in the code.
 | Overview documentation | `R/count_families.R` (`?count_families`) | row in each table | row in each table |
 | Reference index | `_pkgdown.yml` "Count distributions" (also lists them in the README) | -- | `DoublePoisson` |
 | Tests | `tests/testthat/` | several | `test-new-distributions.R`, `test-new-families-regression.R`, `test-count-families-doc.R` |
-| News | `NEWS.md` | -- | entry for 0.1.2 |
+| News | `NEWS.md` | -- | entry for 1.0.0 |
 
 ## 3. The regression family entry
 
@@ -122,7 +122,7 @@ capabilities
 ## 4. Public distribution functions
 
 A family is more than a likelihood: users need its d/p/q/r functions. The
-families added in 0.1.2 implement four small internal functions and pass
+families added in 1.0.0 implement four small internal functions and pass
 them to shared wrappers in `R/count_dist_utils.R`, which give every
 distribution the argument conventions of base R: recycling, zero-length
 inputs, `NA` and `NaN`, `NaN` with a warning for invalid parameters,

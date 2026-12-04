@@ -158,8 +158,7 @@ poislind.mod <- poisLind.re(
     ShouldWidth04 + AADTover10k,
   data      = washington_roads,
   group_var = "ID",
-  method    = "NM",
-  max.iters = 1000
+  method    = "BFGS"
 )
 summary(poislind.mod)
 }

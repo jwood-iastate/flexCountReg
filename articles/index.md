@@ -69,3 +69,8 @@
   distribution](https://jwood-iastate.github.io/flexCountReg/articles/user-defined-count-distributions.md):
 - [Adding a count distribution to
   flexCountReg](https://jwood-iastate.github.io/flexCountReg/articles/extending-count-distributions.md):
+
+### Release posts
+
+- [flexCountReg
+  1.0.0](https://jwood-iastate.github.io/flexCountReg/articles/flexCountReg-1-0-0.md):

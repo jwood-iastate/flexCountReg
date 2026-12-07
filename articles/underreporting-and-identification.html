@@ -41,7 +41,15 @@
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="active nav-item"><a class="nav-link" href="../articles/index.html">Articles</a></li>
-<li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-news" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">News</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-news">
+<li><h6 class="dropdown-header" data-toc-skip>Releases</h6></li>
+    <li><a class="dropdown-item" href="../articles/flexCountReg-1-0-0.html">flexCountReg 1.0.0</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="../news/index.html">Changelog</a></li>
+  </ul>
+</li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item"><form class="form-inline" role="search">
@@ -215,7 +223,7 @@ complete reporting, down to 0.12.</p>
 <span><span class="co">#&gt; (Intercept)                   1.089      0.337</span></span>
 <span><span class="co">#&gt; x                             0.541      0.024</span></span>
 <span><span class="co">#&gt; ln(alpha)                    -0.711      0.075</span></span>
-<span><span class="co">#&gt; Underreporting:(Intercept)    1.201      1.237</span></span>
+<span><span class="co">#&gt; Underreporting:(Intercept)    1.201      1.236</span></span>
 <span><span class="co">#&gt; Underreporting:w             -1.936      0.836</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $strong</span></span>
@@ -281,8 +289,8 @@ a full simulation study):</p>
 <span><span class="co">#&gt;   design       parameter truth   mean median    sd converged warned</span></span>
 <span><span class="co">#&gt; 1   weak     (Intercept)   1.0  1.167  1.019 0.525        20     11</span></span>
 <span><span class="co">#&gt; 2   weak               x   0.5  0.501  0.505 0.024        20     11</span></span>
-<span><span class="co">#&gt; 3   weak Rep:(Intercept)   1.5  1.501  1.295 1.573        20     11</span></span>
-<span><span class="co">#&gt; 4   weak           Rep:w  -2.0 -2.217 -1.820 1.063        20     11</span></span>
+<span><span class="co">#&gt; 3   weak Rep:(Intercept)   1.5  1.498  1.295 1.571        20     11</span></span>
+<span><span class="co">#&gt; 4   weak           Rep:w  -2.0 -2.214 -1.820 1.061        20     11</span></span>
 <span><span class="co">#&gt; 5 strong     (Intercept)   1.0  0.990  0.974 0.084        20      0</span></span>
 <span><span class="co">#&gt; 6 strong               x   0.5  0.504  0.508 0.024        20      0</span></span>
 <span><span class="co">#&gt; 7 strong Rep:(Intercept)   3.0  3.102  2.977 0.671        20      0</span></span>

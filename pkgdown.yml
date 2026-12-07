@@ -9,6 +9,7 @@ articles:
   articles/extending-count-distributions: extending-count-distributions.html
   finite-mixture-getting-started: finite-mixture-getting-started.html
   articles/fixed-effects-count-models: fixed-effects-count-models.html
+  articles/flexCountReg-1-0-0: flexCountReg-1-0-0.html
   getting-started: getting-started.html
   articles/hierarchical-count-models: hierarchical-count-models.html
   inference-prediction-and-comparison: inference-prediction-and-comparison.html
@@ -28,7 +29,7 @@ articles:
   articles/underreporting-and-identification: underreporting-and-identification.html
   articles/user-defined-count-distributions: user-defined-count-distributions.html
   zeros-hurdles-and-sampling: zeros-hurdles-and-sampling.html
-last_built: 2026-12-04T20:17Z
+last_built: 2026-12-07T22:05Z
 urls:
   reference: https://jwood-iastate.github.io/flexCountReg/reference
   article: https://jwood-iastate.github.io/flexCountReg/articles

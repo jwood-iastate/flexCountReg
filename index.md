@@ -77,7 +77,14 @@ parsnip model.
 
 ## Installation
 
-You can install the development version of flexCountReg using:
+Install the released version of flexCountReg from CRAN:
+
+``` r
+
+install.packages("flexCountReg")
+```
+
+Or install the development version from GitHub:
 
 ``` r
 

@@ -1,0 +1,294 @@
+---
+title: "flexCountReg 1.0.0"
+author: "Jonathan Wood and Guillermo Basulto-Elias"
+date: "2026-12-07"
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.width = 7,
+  fig.height = 4
+)
+```
+
+<!--
+Release blog post for flexCountReg 1.0.0, following section 10.3 of the
+tidyverse style guide: highlight the major user-facing changes, show them
+with examples, skip minor improvements and bug fixes, and point to NEWS
+for the rest.
+-->
+
+We're happy to announce that flexCountReg 1.0.0 is now on CRAN.
+flexCountReg
+fits regression models for count data with flexible distributions. It
+goes well beyond the Poisson and negative binomial, can model any
+distribution parameter as a function of covariates, and offers
+zero-inflated, hurdle, underreporting, random-parameter, panel and
+mixture versions of every family.
+
+You can install it from CRAN with:
+
+```{r, eval = FALSE}
+install.packages("flexCountReg")
+```
+
+This is the first release since 0.1.1, and it's a big one, which is why
+we're calling it 1.0.0. Most of the package has been rewritten for
+numerical stability. It now works with tidymodels, it adds many new kinds
+of models, and the set of count distributions has grown substantially,
+including the option to define your own.
+
+This post covers the biggest changes. You can see the full list in the
+[release notes](https://jwood-iastate.github.io/flexCountReg/news/index.html).
+
+```{r setup}
+library(flexCountReg)
+data("washington_roads")
+```
+
+## Breaking changes
+
+A few changes may affect existing code or results:
+
+* `summary()` now returns a `summary.flexCountReg` object with its own
+  print method, instead of a tibble. Use `summary(m)$coefficients` for the
+  coefficient matrix, or `tibble::as_tibble(summary(m))` for the tibble
+  `summary()` used to return.
+
+* Standard errors may differ from 0.1.1. The final Hessian is now computed
+  adaptively, with Richardson extrapolation, instead of with a fixed tiny
+  step that let rounding error into the standard errors of weakly
+  determined parameters. Each fit stores `model$hessian_accuracy` and
+  warns if the standard errors are not stable to 1%.
+
+* `countreg_rp()` gives each unit its own simulation draws by default,
+  so random-parameter estimates change slightly. Use `draws = "shared"`
+  for the old behavior.
+
+## More distributions, and your own
+
+flexCountReg now has 28 count families. They include the negative
+binomial (NB-1, NB-2 and NB-P), generalized Poisson,
+Conway-Maxwell-Poisson, Poisson-lognormal, Poisson-inverse-Gaussian,
+Sichel, generalized Waring, Delaporte, Hermite, double Poisson,
+hyper-Poisson, discrete Weibull, gamma count and Pólya-Aeppli, each with
+density, distribution, quantile and random-generation functions. Switching
+families means changing one argument:
+
+```{r families}
+f <- Total_crashes ~ lnaadt + lnlength + speed50
+fams <- c("POISSON", "NB2", "NBP", "PIG", "DW")
+fits <- lapply(fams, function(fam)
+  countreg(f, data = washington_roads, family = fam, method = "BFGS"))
+data.frame(family = fams, AIC = round(sapply(fits, AIC), 1))
+```
+
+If none of these fit your data, you can define a family yourself from
+its log probability mass function with `new_count_family()`. Here is a
+one-inflated negative binomial, with a log link for the dispersion and a
+logit link for the extra probability of a one:
+
+```{r user-family}
+oinb <- new_count_family(
+  name = "OINB",
+  params = list(alpha = count_param("log", start = -1),
+                omega = count_param("logit", start = -3)),
+  logpmf = function(y, mu, par) {
+    lnb <- dnbinom(y, size = 1 / par$alpha, mu = mu, log = TRUE)
+    ifelse(y == 1,
+           log((1 - par$omega) * exp(lnb) + par$omega),
+           log1p(-par$omega) + lnb)
+  },
+  mean_is_mu = FALSE,
+  mean = function(mu, par) (1 - par$omega) * mu + par$omega
+)
+
+m_oinb <- countreg(f, data = washington_roads, family = oinb,
+                   method = "BFGS")
+coef(m_oinb)
+```
+
+A user-defined family works everywhere a built-in family does. You can
+use it in distribution-parameter formulas, zero-inflated and hurdle
+models, random-parameter models and mixtures, and with predictions,
+rootograms, `simulate()` and robust standard errors.
+`check_count_family()` checks a definition before you fit it. See
+`vignette("user-defined-count-distributions")` for details.
+
+## Modeling more than the mean
+
+In 1.0.0, any distribution parameter can depend on covariates, through
+smooth (generalized additive) terms as well as linear ones. Effects can
+also change over time.
+
+The `s()` and `te()` terms from mgcv work in the mean, in the
+distribution parameters, in the zero model and in random-parameter
+heterogeneity. Smoothing parameters are chosen automatically:
+
+```{r smooth}
+m_smooth <- countreg(Total_crashes ~ s(lnaadt) + speed50 + offset(lnlength),
+                     data = washington_roads, family = "NB2",
+                     dis_param_formula_1 = ~ s(lnlength, k = 5))
+plot_smooths(m_smooth)
+```
+
+To let an effect change from year to year (temporal instability), wrap
+it in `tv()`. `temporal_effects()` gives the effect in each period, and
+`temporal_tests()` tests whether the effect actually changes over time:
+
+```{r tv}
+m_tv <- countreg(Total_crashes ~ tv(lnaadt, time = Year) + speed50 +
+                   offset(lnlength),
+                 data = washington_roads, family = "NB2", method = "BFGS")
+temporal_effects(m_tv)
+temporal_tests(m_tv)
+```
+
+See `vignette("distribution-parameter-regression")`,
+`vignette("smooth-effects")` and `vignette("temporal-instability")` for
+more.
+
+## New kinds of models
+
+Version 0.1.1 had `countreg()`, `countreg_rp()` and random-effects panel
+models. 1.0.0 adds:
+
+* `countreg_hier()`: hierarchical (mixed-effects) models, with nested or
+  crossed normal random effects and lme4-style terms such as
+  `(1 + x | site) + (1 | year)`, for every count family.
+* `countreg_fe()`: fixed-effects count models. These are Poisson models
+  with any number of fixed-effect dimensions, or any family with one.
+* `countreg_mix()` and `countreg_lc()`: finite mixtures and latent-class
+  regressions. Class membership can depend on covariates, and you can
+  have one class per panel, random parameters within classes, and
+  different families in different classes.
+* `countreg_mv()`: multivariate models of several count outcomes on the
+  same units, linked by copulas or by correlated random parameters.
+* `countreg_alloc()`: joint models of a total count and its allocation
+  across ordered or unordered categories, such as crashes by severity.
+
+They all share the interface of `countreg()`. For example, here is a
+negative binomial model of salamander counts with a random intercept for
+each site:
+
+```{r hier}
+data("stream_salamanders")
+h <- countreg_hier(count ~ spp + mined + (1 | site),
+                   data = stream_salamanders, family = "NB2")
+summary(h)
+```
+
+And here is a bivariate model of property-damage-only and injury crashes.
+Each outcome has its own family, and a Clayton copula captures the
+dependence between them:
+
+```{r mv}
+w <- washington_roads
+w$pdo <- w$Total_crashes - w$Injury_crashes
+w$injury <- w$Injury_crashes
+m_mv <- countreg_mv(cbind(pdo, injury) ~ lnaadt + speed50 + offset(lnlength),
+                    data = w, family = c(pdo = "NB2", injury = "PIG"),
+                    copula = "clayton")
+summary(m_mv)
+```
+
+Each model type has its own article, under "Model structure" and "Finite
+mixtures and latent classes" on the
+[articles page](https://jwood-iastate.github.io/flexCountReg/articles/).
+
+## Predictions and inference for every model
+
+Every estimator now gives the full predicted distribution of the count,
+not just its expected value. `predict(type = "prob")` returns the
+probabilities of whichever counts you ask for. In random-parameter and
+panel models, it integrates out the random terms:
+
+```{r probs}
+nb2 <- countreg(f, data = washington_roads, family = "NB2",
+                method = "BFGS")
+nd <- washington_roads[1:3, ]
+round(predict(nb2, newdata = nd, type = "prob", counts = 0:3,
+              overflow = TRUE), 3)
+```
+
+Confidence intervals for the expected count, and prediction intervals for
+a new observation, are available for every estimator except
+`countreg_fe()`:
+
+```{r intervals}
+predict(nb2, newdata = nd, interval = "prediction", level = 0.9)
+```
+
+There are also new tests. `zero_test()` checks whether a fitted model
+predicts the right number of zeros, without having to fit a zero-inflated
+model. `bootstrap_lrtest()` is a parametric bootstrap likelihood-ratio
+test for nested models when the chi-square reference distribution is not
+valid. `regCompTest()` now corrects for parameters on the boundary of the
+parameter space.
+
+```{r zero-test}
+zero_test(nb2)
+```
+
+`vignette("testing-for-excess-zeros")` explains why the Vuong test should
+not be used to compare a model with its zero-inflated version, and what
+to use instead.
+
+## tidymodels
+
+`count_reg()` is a parsnip model specification, and every flexCountReg
+estimator is available as an engine. That means you can use flexCountReg
+models with recipes, workflows, resampling, workflow sets and tuning:
+
+```{r tidymodels, message = FALSE}
+library(parsnip)
+
+nb_spec <- count_reg(family = "NB2") |>
+  set_engine("flexCountReg", method = "BFGS")
+
+nb_fit <- fit(nb_spec, Total_crashes ~ lnaadt + lnlength + speed50,
+              data = washington_roads)
+tidy(nb_fit)
+predict(nb_fit, nd, type = "conf_int")
+```
+
+The new tuning parameters `count_components()`, `count_zero_type()`,
+`count_correlated()` and `count_re_dist()` let `tune_grid()` choose, for
+example, the number of mixture components. `fit_resamples_counts()`
+computes the out-of-sample log score of the predicted distribution for
+any engine. See `vignette("tidymodels")`.
+
+## An interactive app
+
+If you prefer to work without writing code, or want a quick way to try
+out models before you script them, `launch_app()` opens an interactive
+interface in your browser:
+
+```{r app, eval = FALSE}
+launch_app()
+```
+
+The app walks you through an analysis one step at a time:
+
+* **Data**: load an example or a CSV file, and create new variables.
+* **Build**: specify a count, random-parameter, panel, mixture or
+  latent-class model.
+* **Fit**: estimate the model in the background.
+* **Diagnose**: inspect rootograms, quantile residuals and CURE plots.
+* **Compare**: compare the log-likelihood, AIC and BIC of several fits.
+* **Predict**: compute expected counts with confidence, prediction or
+  tolerance intervals for scenarios you enter or for a CSV file.
+* **Export**: download the analysis.
+
+Every step is recorded, and the Export tab gives you an R script that
+reproduces the whole analysis. It works as a teaching tool, and as a
+starting point for an analysis you'll later script.
+
+## Feedback
+
+This release touches nearly every part of the package, so we'd love to
+hear how it works for you. If you find a bug, or there's a model you'd
+like flexCountReg to fit, please open an issue on
+[GitHub](https://github.com/jwood-iastate/flexCountReg/issues).

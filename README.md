@@ -7,6 +7,7 @@
 
 <!-- badges: start -->
 
+[![CRAN status](https://www.r-pkg.org/badges/version/flexCountReg)](https://CRAN.R-project.org/package=flexCountReg)
 [![codecov](https://codecov.io/gh/jwood-iastate/flexCountReg/graph/badge.svg?token=BX2FJQNPK2)](https://app.codecov.io/gh/jwood-iastate/flexCountReg)
 <!-- badges: end -->
 
@@ -65,7 +66,13 @@ through the `count_reg()` parsnip model.
 
 ## Installation
 
-You can install the development version of flexCountReg using:
+Install the released version of flexCountReg from CRAN:
+
+``` r
+install.packages("flexCountReg")
+```
+
+Or install the development version from GitHub:
 
 ``` r
 # install.packages("devtools")

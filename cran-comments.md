@@ -10,18 +10,18 @@ the previous submission, I have:
   without usage information.
 * Reduced the check time (the previous submission took 59 minutes on
   r-devel-windows-x86_64):
-  * Ten specialized vignettes are now articles on the package website
+* Ten specialized vignettes are now articles on the package website
     only. Of the 16 vignettes that remain, the 13 slowest are
     precomputed, so building them only formats text.
-  * The slowest test files and tests are skipped on CRAN with
+* The slowest test files and tests are skipped on CRAN with
     `skip_on_cran()`. They still run on GitHub Actions.
-  * The slowest examples are faster: the latent-class example in
+* The slowest examples are faster: the latent-class example in
     `countreg_mix()` and the Conway-Maxwell-Poisson example in `countreg()`
     use a subset of the data, and the examples of `countreg_hier()`,
     `countreg_rp()`, `poisLind.re()` and `predict()` use faster settings.
 
-  With these changes, `R CMD check --as-cran` takes under 8 minutes
-  locally on Windows, down from about 73 minutes before.
+With these changes, `R CMD check --as-cran` takes under 8 minutes
+locally on Windows, down from about 73 minutes before.
 
 The possibly misspelled words reported in DESCRIPTION are explained under
 "R CMD check results" below.

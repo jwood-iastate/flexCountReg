@@ -164,30 +164,15 @@ pgwar <- function(q, mu, k, rho, lower.tail = TRUE, log.p = FALSE) {
       # Calculate parameter 'a' derived from the mean formula
       a_i <- mu_i * (rho_i - 1) / k_i
       
-      # Double check a_i valid just in case
-      if (a_i <= 0) {
+      # dgwar() needs a finite, positive a
+      if (!is.finite(a_i) || a_i <= 0) {
         cdf[i] <- NaN
         next
       }
       
-      # Compute log-PMF for y in 0..q_i
-      # We calculate vectorially for 0:q_i to avoid inner loops overhead
-      y_seq <- 0:q_i
-      
-      # Prepare terms for lgamma
-      # Numerator terms: Gamma(a+y) + Gamma(k+y) + Gamma(k+rho) + Gamma(a+rho)
-      log_num <- lgamma(a_i + y_seq) + lgamma(k_i + y_seq) + 
-        lgamma(k_i + rho_i) + lgamma(a_i + rho_i)
-      
-      # Denominator terms: 
-      # Gamma(a) + Gamma(k) + Gamma(rho) + Gamma(a+k+rho+y) + y!
-      # Note: 
-      # (a+k+rho)_y in denominator combines with 
-      # Gamma(a+k+rho) to form Gamma(a+k+rho+y)
-      log_den <- lgamma(a_i) + lgamma(k_i) + lgamma(rho_i) + 
-        lgamma(a_i + k_i + rho_i + y_seq) + lgamma(y_seq + 1)
-      
-      log_pmf <- log_num - log_den
+      # Log-PMF for y in 0..q_i, from the kernel that stays accurate when a,
+      # k or rho is large
+      log_pmf <- dgwar(0:q_i, mu_i, k_i, rho_i, log = TRUE)
       
       # Log-sum-exp for stability
       max_log <- max(log_pmf)

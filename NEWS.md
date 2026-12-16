@@ -1,3 +1,14 @@
+# flexCountReg (development version)
+
+* `dgwar()` and `pgwar()` are now accurate for very large means and for very
+  large `k` or `rho` (the negative binomial and Poisson limits). The density
+  was computed from differences of `lgamma()` values that lost all precision
+  there, and could return a probability of 1 (for example at `mu = 1e20`) or
+  more. As a result, `countreg(family = "GW", method = "BFGS")` could drift
+  to enormous means and report a log-likelihood of 0, or a large positive
+  one, as a converged best fit. Results at ordinary parameter values are
+  unchanged.
+
 # flexCountReg 1.0.0
 
 ## Tests for excess zeros

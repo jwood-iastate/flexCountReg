@@ -1,7 +1,37 @@
 #include <Rcpp.h>
+#include <algorithm>
 #include <cmath>
 
 using Rcpp::NumericVector;
+
+// Stirling correction lgamma(x) - [(x - 0.5) log(x) - x + 0.5 log(2 pi)],
+// for x >= 15 (truncation error below 1e-15)
+static double stirling_corr(double x) {
+  const double z = 1.0 / x;
+  const double z2 = z * z;
+  return z * (1.0 / 12.0 - z2 * (1.0 / 360.0 - z2 * (1.0 / 1260.0 -
+    z2 * (1.0 / 1680.0 - z2 / 1188.0))));
+}
+
+// lgamma(r + p) + lgamma(r + q) - lgamma(r) - lgamma(r + p + q) for r > 0
+// and p, q >= 0. The four lgamma values can each be far larger than the
+// result (about 1e20 * log(1e20) when an argument is 1e20), so their direct
+// sum loses every digit. Here r is first shifted to at least 15 with
+// lgamma(x) = lgamma(x + 1) - log(x), and in Stirling's formula for the
+// shifted terms the large parts cancel algebraically, which leaves log1p()
+// terms of the size of the result.
+static double lgamma_cross_diff(double r, double p, double q) {
+  double out = 0.0;
+  while (r < 15.0) {
+    out -= std::log1p((p / r) * (q / (r + p + q)));
+    r += 1.0;
+  }
+  out += (r - 0.5) * std::log1p((p / r) * (q / (r + p + q))) -
+    p * std::log1p(q / (r + p)) - q * std::log1p(p / (r + q));
+  out += (stirling_corr(r + p) - stirling_corr(r)) +
+    (stirling_corr(r + q) - stirling_corr(r + p + q));
+  return out;
+}
 
 // PMF of the generalized Waring distribution
 // [[Rcpp::export]]
@@ -66,19 +96,21 @@ NumericVector genWaring_cpp(NumericVector x, NumericVector mean, NumericVector k
       );
     }
     
-    double ay = a + x[i];
-    double ky = current_k + x[i];
-    double pk = current_k + current_p;
-    double ap = a + current_p;
-    double akpy = ay + pk;
-    
-    double log_numerator = std::lgamma(ay) + std::lgamma(ky) + 
-      std::lgamma(pk) + std::lgamma(ap);
-    double log_denominator = std::lgamma(a) +
-      std::lgamma(current_k) + std::lgamma(current_p) +
-      std::lgamma(akpy) + std::lgamma(x[i] + 1.0);
-    
-    double lp = log_numerator - log_denominator;
+    // The PMF is symmetric in a and k. With lo <= hi the smaller and larger
+    // of the two, it is grouped so that no term is a small difference of
+    // large ones, whatever the size of a, k and rho:
+    //   P(0) = G(r + a) G(r + k) / [G(r) G(r + a + k)], with r = rho, and
+    //   P(y) / P(0) = (hi)_y / (a + k + rho)_y * (lo)_y / y!
+    // where (lo)_y / y! = 1 / [y B(lo, y)] for y > 0.
+    const double lo = std::min(a, current_k);
+    const double hi = std::max(a, current_k);
+    const double y = x[i];
+
+    double lp = lgamma_cross_diff(current_p, hi, lo);
+    if (y > 0.0) {
+      lp += lgamma_cross_diff(hi, y, lo + current_p) -
+        R::lbeta(lo, y) - std::log(y);
+    }
     result[i] = log_prob ? lp : std::exp(lp);
   }
   

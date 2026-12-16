@@ -45,6 +45,11 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="flexcountreg-development-version">flexCountReg (development version)<a class="anchor" aria-label="anchor" href="#flexcountreg-development-version"></a></h2>
+<ul><li>
+<code><a href="../reference/Generalized-Waring.html">dgwar()</a></code> and <code><a href="../reference/Generalized-Waring.html">pgwar()</a></code> are now accurate for very large means and for very large <code>k</code> or <code>rho</code> (the negative binomial and Poisson limits). The density was computed from differences of <code><a href="https://rdrr.io/r/base/Special.html" class="external-link">lgamma()</a></code> values that lost all precision there, and could return a probability of 1 (for example at <code>mu = 1e20</code>) or more. As a result, <code>countreg(family = "GW", method = "BFGS")</code> could drift to enormous means and report a log-likelihood of 0, or a large positive one, as a converged best fit. Results at ordinary parameter values are unchanged.</li>
+</ul></div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.0.0" id="flexcountreg-100">flexCountReg 1.0.0<a class="anchor" aria-label="anchor" href="#flexcountreg-100"></a></h2>
 <div class="section level3">
 <h3 id="tests-for-excess-zeros-1-0-0">Tests for excess zeros<a class="anchor" aria-label="anchor" href="#tests-for-excess-zeros-1-0-0"></a></h3>
